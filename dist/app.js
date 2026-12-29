@@ -207,10 +207,36 @@ function updateDiscovery(force=false){
  $('#shuffleFilm').disabled=pool.length<2
 }
 $('#shuffleFilm').onclick=()=>{updateDiscovery(true);persist()}
-function poster(f,detail=false){
- const visual=f.posterMissing?`<span class="poster placeholder-poster" aria-hidden="true"><small>${f.year}</small><b>${escapeText(f.title)}</b></span>`:`<img ${detail?'':'loading="lazy" decoding="async"'} class="poster" width="88" height="132" src="${f.posterPath||'posters/'+f.id+'.webp'}" alt="${detail?escapeText(f.title+' afişi'):''}">`;
- return `<button type="button" class="poster-button" data-poster="${f.id}" aria-label="${escapeText(f.title)} görselini büyüt">${visual}</button>`
+// Exact IMDb IDs avoid ambiguous titles and remakes. Keep bundled posters first.
+const failedLocalPosters=new Set(),failedRemotePosters=new Set()
+function remotePosterURL(f){
+ return /^tt\d{7,10}$/.test(f.imdbId||'')?'https://images.metahub.space/poster/medium/'+f.imdbId+'/img':''
 }
+function posterURL(f){
+ if(!f.posterMissing&&!failedLocalPosters.has(f.id))return f.posterPath||'posters/'+f.id+'.webp'
+ return failedRemotePosters.has(f.id)?'':remotePosterURL(f)
+}
+function posterPlaceholder(f){return `<span class="poster placeholder-poster" aria-hidden="true"><small>${f.year}</small><b>${escapeText(f.title)}</b></span>`}
+function posterImage(f,detail=false,large=false){
+ const src=posterURL(f)
+ if(!src)return large?`<div><div class="large-placeholder"><span>${f.year}</span><strong>${escapeText(f.title)}</strong></div><p>Afiş şu anda yüklenemedi. <a href="${escapeText(f.imdbUrl)}" target="_blank" rel="noopener noreferrer">IMDb sayfası</a></p></div>`:posterPlaceholder(f)
+ const remote=src===remotePosterURL(f)
+ return `<img ${!detail&&!large?'loading="lazy" ':''}decoding="async" ${remote?'referrerpolicy="no-referrer" ':''}data-poster-film="${f.id}" data-poster-provider="${remote?'metahub':'local'}" data-poster-large="${large?1:0}" class="${large?'large-poster':'poster'}" ${large?'':'width="88" height="132"'} src="${escapeText(src)}" alt="${detail||large?escapeText(f.title+' afişi'):''}">`
+}
+function poster(f,detail=false){
+ return `<button type="button" class="poster-button" data-poster="${f.id}" aria-label="${escapeText(f.title)} görselini büyüt">${posterImage(f,detail)}</button>`
+}
+// A failed image retries via the remote provider once; no persistent failure cache.
+document.addEventListener('error',e=>{
+ const img=e.target
+ if(img.tagName!=='IMG'||!img.dataset.posterFilm)return
+ const f=get(Number(img.dataset.posterFilm));if(!f)return
+ if(img.dataset.posterProvider==='metahub')failedRemotePosters.add(f.id)
+ else failedLocalPosters.add(f.id)
+ const template=document.createElement('template')
+ template.innerHTML=posterImage(f,Boolean(img.alt),img.dataset.posterLarge==='1')
+ img.replaceWith(template.content)
+},true)
 const star=f=>f.recommended?`<span class="pick" title="Önerilen · ${recommendationText}" role="img" aria-label="Önerilen">${icon('star')}</span>`:''
 const score=(f,k)=>`<button type="button" data-score="${k}" class="score ${k}" aria-label="${labels[k]} ${format(f[k])} / 10"><span>${labels[k]}</span><strong>${format(f[k])}</strong><i><u style="width:${f[k]*10}%"></u></i></button>`
 const scores=f=>`<div class="scores">${keys.filter(k=>!['imdbRating','aiScore'].includes(k)).map(k=>score(f,k)).join('')}</div>`
@@ -360,7 +386,7 @@ function details(id){
  ${scores(f)} <div class="rating-centered">${ratingPair(f)} <span class="ratings-date">29.12.2026</span></div>
  <h3>${f.theme}</h3><p>${f.story}</p><h3>İzlerken</h3><p>${f.note}</p>
  <div class="links"><span>Senaryo içi gerçekçilik: ${format(f.realism)}/10</span>
- <a href="${escapeText(f.src)}" target="_blank" rel="noreferrer noopener">${f.posterMissing?'Film kaynağı (IMDb)':'Afiş kaynağı'}</a></div>${controls(f,true)}`,'detail')
+ <a href="${escapeText(f.src)}" target="_blank" rel="noreferrer noopener">${f.posterMissing?'Film kaynağı (IMDb)':'Afiş kaynağı'}</a>${f.posterMissing&&remotePosterURL(f)?` · <a href="${escapeText(remotePosterURL(f))}" target="_blank" rel="noreferrer noopener">Afiş (MetaHub)</a>`:''}</div>${controls(f,true)}`,'detail')
  currentMovie=id
 }
 function info(){
@@ -369,7 +395,7 @@ function info(){
  <h3 class="action">Aksiyon</h3><p>Çatışmaların, takiplerin ve operasyonların yoğunluğu ile sahnelerin büyüklüğü.</p>
  <h3 class="depth">Alt metin</h3><p>Politik, kişisel ve felsefi temaların, simgelerin ve görsel anlatımın ağırlığı.</p>
  <h3>Önerilenler ve varsayılan sıralama</h3><p>${recommendationText}. Dört koşulu da sağlayan filmler yıldız alır. Varsayılan Öneri uyumu sıralaması önce bu filmleri, ardından diğerlerini AI puanı, çap, aksiyon ve gerçekçiliğin eşit ağırlıklı ortalamasına göre sıralar. Sıralama eşitliğinde AI, sonra gerçekçilik ve IMDb puanı önceliklidir.</p><h3 class="aiScore">Kadraj AI puanı</h3><p>${scoreDefinitions.aiScore} Turuncu alt metin, sinematografi, senaryo ve AI puanı aynı grubu gösterir. Çap, aksiyon ve gerçekçilik ortalamaya girmez.</p><h3>IMDb</h3><p>IMDb film sayfalarındaki 29.12.2026 tarihli kullanıcı puanları; zamanla değişebilir. Kadraj puanları editoryal değerlendirmedir, IMDb alt puanı değildir.</p><h3>Gerçekçilik (senaryo içi)</h3><p>${scoreDefinitions.realism} 9–10: tutarlı neden-sonuç ve karakter davranışları; 7–8: küçük kolaylıklar; 5–6: belirgin mantık boşlukları; 1–4: kendi kurallarıyla sık çelişen anlatım. Gerçekçi filtresi 7 ve üzerini gösterir.</p>
- <h3>Listeler ve görseller</h3><p>Listem ve İzlediklerim bu tarayıcıda saklanır. Keşfet, izlenmemiş önerilen filmler arasından günün filmini seçer; başka film seçerek seçkiyi dolaşabilirsin. Arşiv ve Listem filtreleri, görünümü ve sayfa konumu bu tarayıcıda ayrı ayrı hatırlanır. Afiş kaynaklarına film detaylarından ulaşabilirsin. Henüz afişi eklenmemiş filmlerde geçici başlık görseli kullanılır.</p>`,'about')
+ <h3>Listeler ve görseller</h3><p>Listem ve İzlediklerim bu tarayıcıda saklanır. Keşfet, izlenmemiş önerilen filmler arasından günün filmini seçer; başka film seçerek seçkiyi dolaşabilirsin. Arşiv ve Listem filtreleri, görünümü ve sayfa konumu bu tarayıcıda ayrı ayrı hatırlanır. Afiş kaynaklarına film detaylarından ulaşabilirsin. Yerel afişler önceliklidir; diğer filmlerin kapakları IMDb kimlikleriyle <a href="https://stremio.github.io/stremio-addon-guide/step3" target="_blank" rel="noopener noreferrer">MetaHub / Stremio</a> görsel servisinden yüklenir. Dış servis yanıt vermezse geçici başlık görseli gösterilir.</p>`,'about')
 }
 $('#info').onclick=$('#footInfo').onclick=info
 function advanced(){
@@ -496,5 +522,5 @@ function openAux(html){auxBody.innerHTML=html;if(!aux.open)aux.showModal();aux.s
 $('#auxClose').onclick=()=>aux.close();
 aux.addEventListener('click',e=>{if(e.target===aux){const r=aux.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)aux.close()}});
 function showScore(k){if(!scoreDefinitions[k])return;openAux(`<h2 id="auxTitle" class="${k}">${labels[k]}</h2><p>${scoreDefinitions[k]}</p>${k==='realism'?'<p><b>9–10:</b> çok tutarlı · <b>7–8:</b> küçük kolaylıklar · <b>5–6:</b> belirgin mantık boşlukları · <b>1–4:</b> sık çelişkiler.</p>':''}<p class="muted">Kadraj editoryal puanı · 10 üzerinden</p>`)}
-function showPoster(id){const f=get(id);openAux(`<h2 id="auxTitle">${escapeText(f.title)}</h2>${f.posterMissing?`<div class="large-placeholder"><span>${f.year}</span><strong>${escapeText(f.title)}</strong></div><p>Geçici başlık görseli.</p>`:`<img class="large-poster" src="${f.posterPath||'posters/'+id+'.webp'}" alt="${escapeText(f.title)} afişi">`}`)}
+function showPoster(id){const f=get(id);openAux(`<h2 id="auxTitle">${escapeText(f.title)}</h2>${posterImage(f,true,true)}`)}
 function confirmIMDb(id){const f=get(id);openAux(`<h2 id="auxTitle">IMDb sayfasına geçilsin mi?</h2><p>${escapeText(f.title)} (${f.year}) · IMDb ${format(f.imdbRating)}</p><div class="aux-actions"><button type="button" class="button outline" id="cancelIMDb">Vazgeç</button><a class="button accent" href="${f.imdbUrl}" target="_blank" rel="noopener noreferrer" id="confirmIMDb">IMDb'yi aç</a></div>`);$('#cancelIMDb').onclick=()=>aux.close();$('#confirmIMDb').onclick=()=>aux.close()}

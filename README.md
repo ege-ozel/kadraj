@@ -2,7 +2,7 @@
 
 410 film içeren seçkili aksiyon, casusluk, politik/askerî gerilim ve suç arşivi. Türkçe/İngilizce arama, URL ile kalıcı filtreleme, yerel izleme listesi, IMDb kaynak bağlantıları ve editoryal puanlar.
 
-IMDb puanları 29.12.2026 tarihli anlık değerlerdir. Kadraj AI puanı alt metin, sinematografi ve senaryonun ortalamasıdır; gerçekçilik, çap ve aksiyon ayrı değerlendirilir. Eksik afişler tipografik yer tutucuyla gösterilir. Yeni eklenen filmlerin yönetmen derecelendirmeleri arşiv örneklemiyle sınırlı olabilir.
+IMDb puanları 29.12.2026 tarihli anlık değerlerdir. Kadraj AI puanı alt metin, sinematografi ve senaryonun ortalamasıdır; gerçekçilik, çap ve aksiyon ayrı değerlendirilir. 79 yerel afiş önceliklidir. Kalan 331 film, Stremio geliştirici kılavuzunda belgelenen [MetaHub görsel adresi](https://stremio.github.io/stremio-addon-guide/step3) üzerinden tam IMDb kimliğiyle afiş yükler. Uzak servise bağımlıdır; yüklenemeyen afişlerde tipografik yer tutucu gösterilir. API anahtarı gerekmez. Yerel afiş stokuna ekleme yapılırsa `posterMissing: false` ve `posterPath` yeterlidir. Yeni eklenen filmlerin yönetmen derecelendirmeleri arşiv örneklemiyle sınırlı olabilir.
 
 Yerel kullanım: `python -m http.server 8000 --directory dist`.
 

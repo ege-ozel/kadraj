@@ -2,7 +2,7 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const base=process.argv[2]||'dist'
 const html=fs.readFileSync(path.join(base,'index.html'),'utf8'),opts=[...html.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(m=>({value:m[1],textContent:m[2]}))
 const elements=new Map()
-function node(s){if(!elements.has(s))elements.set(s,{value:'',hidden:false,innerHTML:'',textContent:'',content:'2026.12.29.5',classList:{add(){},toggle(){},remove(){}},setAttribute(){},removeAttribute(){},addEventListener(){},getBoundingClientRect(){return {top:0}},options:opts,selectedOptions:[],querySelector(){return null},focus(){},blur(){},scrollIntoView(){}});return elements.get(s)}
+function node(s){if(!elements.has(s))elements.set(s,{value:'',hidden:false,innerHTML:'',textContent:'',content:'2026.12.29.6',classList:{add(){},toggle(){},remove(){}},setAttribute(){},removeAttribute(){},addEventListener(){},getBoundingClientRect(){return {top:0}},options:opts,selectedOptions:[],querySelector(){return null},focus(){},blur(){},scrollIntoView(){}});return elements.get(s)}
 const loc={href:'https://example.test/dist/?page=all&view=table&p=2'}
 Object.defineProperty(loc,'search',{get(){return new URL(loc.href).search}})
 let local=JSON.stringify({saved:[74],seen:[1],view:'table'}),timer=0,timers=new Map()
@@ -35,4 +35,10 @@ assert.deepEqual(JSON.parse(local).saved,[74]);assert.deepEqual(JSON.parse(local
 assert.equal(run("keys.slice(0,6).join(',')"),'scale,action,realism,depth,cinema,script')
 assert.match(run('directorBadge(8.1)'),/director-high/)
 assert.equal(new URL(loc.href).searchParams.get('page'),'all')
+assert.equal(run("films.filter(f=>f.posterMissing&&remotePosterURL(f)).length"),331)
+assert.equal(run("new Set(films.filter(f=>f.posterMissing).map(f=>remotePosterURL(f))).size"),331)
+assert.equal(run("posterURL(get(74))").startsWith('posters/'),true)
+assert.match(run("posterURL(films.find(f=>f.posterMissing))"),/^https:\/\/images\.metahub\.space\/poster\/medium\/tt\d+\/img$/)
+run("failedRemotePosters.add(films.find(f=>f.posterMissing).id)")
+assert.match(run("posterImage(films.find(f=>f.posterMissing))"),/placeholder-poster/)
 console.log('PASS: 410 records, 16/page, URL restore, global row indices, 300ms debounce, minimum query, clear, bilingual search, recommendation filter, localStorage migration and independent collection state, varied discovery, score grouping.')
