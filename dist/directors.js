@@ -1,4 +1,4 @@
-/* Verified IMDb title-page rating snapshot; researched candidates, not an exhaustive career census. */
+/* IMDb snapshot; researched candidates, not an exhaustive career census. New profiles archive-only. */
 const directorScores = {
   "Phil Alden Robinson": {
     "films": [
@@ -365,7 +365,7 @@ const directorScores = {
       {
         "title": "Casino Royale",
         "year": 2006,
-        "rating": 8,
+        "rating": 8.0,
         "source": "https://www.imdb.com/title/tt0381061/"
       },
       {
@@ -377,7 +377,7 @@ const directorScores = {
       {
         "title": "The Foreigner",
         "year": 2017,
-        "rating": 7,
+        "rating": 7.0,
         "source": "https://www.imdb.com/title/tt1615160/"
       },
       {
@@ -791,7 +791,7 @@ const directorScores = {
       {
         "title": "Escape from Mogadishu",
         "year": 2021,
-        "rating": 7,
+        "rating": 7.0,
         "source": "https://www.imdb.com/title/tt14810692/"
       },
       {
@@ -1697,5 +1697,436 @@ const directorScores = {
     ],
     "average": 8.36,
     "checked": 7
+  },
+  "Alfred Hitchcock": {
+    "films": [
+      {
+        "title": "North by Northwest",
+        "year": 1959,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt0053125/"
+      },
+      {
+        "title": "Notorious",
+        "year": 1946,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0038787/"
+      },
+      {
+        "title": "The 39 Steps",
+        "year": 1935,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0026029/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "Carol Reed": {
+    "films": [
+      {
+        "title": "The Third Man",
+        "year": 1949,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0041959/"
+      }
+    ],
+    "average": 8.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Sidney Lumet": {
+    "films": [
+      {
+        "title": "Fail Safe",
+        "year": 1964,
+        "rating": 8.0,
+        "source": "https://www.imdb.com/title/tt0058083/"
+      }
+    ],
+    "average": 8.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Stanley Kubrick": {
+    "films": [
+      {
+        "title": "Dr. Strangelove",
+        "year": 1964,
+        "rating": 8.3,
+        "source": "https://www.imdb.com/title/tt0057012/"
+      }
+    ],
+    "average": 8.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Martin Ritt": {
+    "films": [
+      {
+        "title": "The Spy Who Came in from the Cold",
+        "year": 1965,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0059749/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Sidney J. Furie": {
+    "films": [
+      {
+        "title": "The Ipcress File",
+        "year": 1965,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0059319/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Ben Affleck": {
+    "films": [
+      {
+        "title": "Argo",
+        "year": 2012,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt1024648/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Roland Emmerich": {
+    "films": [
+      {
+        "title": "White House Down",
+        "year": 2013,
+        "rating": 6.3,
+        "source": "https://www.imdb.com/title/tt2334879/"
+      }
+    ],
+    "average": 6.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Anthony Russo, Joe Russo": {
+    "films": [
+      {
+        "title": "Captain America: The Winter Soldier",
+        "year": 2014,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt1843866/"
+      },
+      {
+        "title": "The Gray Man",
+        "year": 2022,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt1649418/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Gareth Evans": {
+    "films": [
+      {
+        "title": "The Raid 2",
+        "year": 2014,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt2265171/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Chad Stahelski": {
+    "films": [
+      {
+        "title": "John Wick: Chapter 4",
+        "year": 2023,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt10366206/"
+      },
+      {
+        "title": "John Wick",
+        "year": 2014,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt2911666/"
+      }
+    ],
+    "average": 7.55,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Denis Villeneuve": {
+    "films": [
+      {
+        "title": "Sicario",
+        "year": 2015,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt3397884/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Christopher McQuarrie": {
+    "films": [
+      {
+        "title": "Mission: Impossible – Fallout",
+        "year": 2018,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt4912910/"
+      },
+      {
+        "title": "Mission: Impossible – Dead Reckoning Part One",
+        "year": 2023,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt9603212/"
+      },
+      {
+        "title": "Mission: Impossible – Rogue Nation",
+        "year": 2015,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt2381249/"
+      },
+      {
+        "title": "Mission: Impossible – The Final Reckoning",
+        "year": 2025,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt9603208/"
+      }
+    ],
+    "average": 7.45,
+    "checked": 4,
+    "archiveOnly": true
+  },
+  "Gavin Hood": {
+    "films": [
+      {
+        "title": "Eye in the Sky",
+        "year": 2015,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt2057392/"
+      },
+      {
+        "title": "Official Secrets",
+        "year": 2019,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt5431890/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Babak Najafi": {
+    "films": [
+      {
+        "title": "London Has Fallen",
+        "year": 2016,
+        "rating": 5.9,
+        "source": "https://www.imdb.com/title/tt3300542/"
+      }
+    ],
+    "average": 5.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Gavin O'Connor": {
+    "films": [
+      {
+        "title": "The Accountant",
+        "year": 2016,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt2140479/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Oliver Stone": {
+    "films": [
+      {
+        "title": "Snowden",
+        "year": 2016,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt3774114/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Stefano Sollima": {
+    "films": [
+      {
+        "title": "Sicario: Day of the Soldado",
+        "year": 2018,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt5052474/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Ric Roman Waugh": {
+    "films": [
+      {
+        "title": "Angel Has Fallen",
+        "year": 2019,
+        "rating": 6.4,
+        "source": "https://www.imdb.com/title/tt6189022/"
+      },
+      {
+        "title": "Shelter",
+        "year": 2026,
+        "rating": 6.2,
+        "source": "https://www.imdb.com/title/tt32357218/"
+      }
+    ],
+    "average": 6.3,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Scott Z. Burns": {
+    "films": [
+      {
+        "title": "The Report",
+        "year": 2019,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt8236336/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Christopher Nolan": {
+    "films": [
+      {
+        "title": "Tenet",
+        "year": 2020,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt6723592/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Dominic Cooke": {
+    "films": [
+      {
+        "title": "The Courier",
+        "year": 2020,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt8368512/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Cary Joji Fukunaga": {
+    "films": [
+      {
+        "title": "No Time to Die",
+        "year": 2021,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt2382320/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "David Fincher": {
+    "films": [
+      {
+        "title": "The Killer",
+        "year": 2023,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt1136617/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Alex Garland": {
+    "films": [
+      {
+        "title": "Civil War",
+        "year": 2024,
+        "rating": 7.0,
+        "source": "https://www.imdb.com/title/tt17279496/"
+      }
+    ],
+    "average": 7.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Jeremy Saulnier": {
+    "films": [
+      {
+        "title": "Rebel Ridge",
+        "year": 2024,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt11301886/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Steven Soderbergh": {
+    "films": [
+      {
+        "title": "Black Bag",
+        "year": 2025,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt30988739/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "James Hawes": {
+    "films": [
+      {
+        "title": "The Amateur",
+        "year": 2025,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt0899043/"
+      }
+    ],
+    "average": 6.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Kathryn Bigelow": {
+    "films": [
+      {
+        "title": "A House of Dynamite",
+        "year": 2025,
+        "rating": 6.4,
+        "source": "https://www.imdb.com/title/tt32376165/"
+      }
+    ],
+    "average": 6.4,
+    "checked": 1,
+    "archiveOnly": true
   }
 };
