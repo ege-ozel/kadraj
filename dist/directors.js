@@ -365,7 +365,7 @@ const directorScores = {
       {
         "title": "Casino Royale",
         "year": 2006,
-        "rating": 8.0,
+        "rating": 8,
         "source": "https://www.imdb.com/title/tt0381061/"
       },
       {
@@ -377,7 +377,7 @@ const directorScores = {
       {
         "title": "The Foreigner",
         "year": 2017,
-        "rating": 7.0,
+        "rating": 7,
         "source": "https://www.imdb.com/title/tt1615160/"
       },
       {
@@ -791,7 +791,7 @@ const directorScores = {
       {
         "title": "Escape from Mogadishu",
         "year": 2021,
-        "rating": 7.0,
+        "rating": 7,
         "source": "https://www.imdb.com/title/tt14810692/"
       },
       {
@@ -1741,12 +1741,24 @@ const directorScores = {
       {
         "title": "Fail Safe",
         "year": 1964,
-        "rating": 8.0,
+        "rating": 8,
         "source": "https://www.imdb.com/title/tt0058083/"
+      },
+      {
+        "title": "Dog Day Afternoon",
+        "year": 1975,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0072890/"
+      },
+      {
+        "title": "Serpico",
+        "year": 1973,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0070666/"
       }
     ],
-    "average": 8.0,
-    "checked": 1,
+    "average": 7.9,
+    "checked": 3,
     "archiveOnly": true
   },
   "Stanley Kubrick": {
@@ -1756,10 +1768,16 @@ const directorScores = {
         "year": 1964,
         "rating": 8.3,
         "source": "https://www.imdb.com/title/tt0057012/"
+      },
+      {
+        "title": "Full Metal Jacket",
+        "year": 1987,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt0093058/"
       }
     ],
-    "average": 8.3,
-    "checked": 1,
+    "average": 8.25,
+    "checked": 2,
     "archiveOnly": true
   },
   "Martin Ritt": {
@@ -1795,10 +1813,16 @@ const directorScores = {
         "year": 2012,
         "rating": 7.7,
         "source": "https://www.imdb.com/title/tt1024648/"
+      },
+      {
+        "title": "The Town",
+        "year": 2010,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0840361/"
       }
     ],
-    "average": 7.7,
-    "checked": 1,
+    "average": 7.6,
+    "checked": 2,
     "archiveOnly": true
   },
   "Roland Emmerich": {
@@ -1840,10 +1864,16 @@ const directorScores = {
         "year": 2014,
         "rating": 7.9,
         "source": "https://www.imdb.com/title/tt2265171/"
+      },
+      {
+        "title": "The Raid: Redemption",
+        "year": 2011,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt1899353/"
       }
     ],
-    "average": 7.9,
-    "checked": 1,
+    "average": 7.75,
+    "checked": 2,
     "archiveOnly": true
   },
   "Chad Stahelski": {
@@ -1859,14 +1889,32 @@ const directorScores = {
         "year": 2014,
         "rating": 7.5,
         "source": "https://www.imdb.com/title/tt2911666/"
+      },
+      {
+        "title": "John Wick: Chapter 2",
+        "year": 2017,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt4425200/"
+      },
+      {
+        "title": "John Wick: Chapter 3 – Parabellum",
+        "year": 2019,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt6146586/"
       }
     ],
-    "average": 7.55,
-    "checked": 2,
+    "average": 7.48,
+    "checked": 4,
     "archiveOnly": true
   },
   "Denis Villeneuve": {
     "films": [
+      {
+        "title": "Prisoners",
+        "year": 2013,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt1392214/"
+      },
       {
         "title": "Sicario",
         "year": 2015,
@@ -1874,8 +1922,8 @@ const directorScores = {
         "source": "https://www.imdb.com/title/tt3397884/"
       }
     ],
-    "average": 7.7,
-    "checked": 1,
+    "average": 7.95,
+    "checked": 2,
     "archiveOnly": true
   },
   "Christopher McQuarrie": {
@@ -1903,10 +1951,16 @@ const directorScores = {
         "year": 2025,
         "rating": 7.1,
         "source": "https://www.imdb.com/title/tt9603208/"
+      },
+      {
+        "title": "Jack Reacher",
+        "year": 2012,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0790724/"
       }
     ],
-    "average": 7.45,
-    "checked": 4,
+    "average": 7.36,
+    "checked": 6,
     "archiveOnly": true
   },
   "Gavin Hood": {
@@ -1948,14 +2002,32 @@ const directorScores = {
         "year": 2016,
         "rating": 7.3,
         "source": "https://www.imdb.com/title/tt2140479/"
+      },
+      {
+        "title": "The Accountant 2",
+        "year": 2025,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt7068946/"
       }
     ],
-    "average": 7.3,
-    "checked": 1,
+    "average": 6.95,
+    "checked": 2,
     "archiveOnly": true
   },
   "Oliver Stone": {
     "films": [
+      {
+        "title": "Platoon",
+        "year": 1986,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0091763/"
+      },
+      {
+        "title": "JFK",
+        "year": 1991,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0102138/"
+      },
       {
         "title": "Snowden",
         "year": 2016,
@@ -1963,8 +2035,8 @@ const directorScores = {
         "source": "https://www.imdb.com/title/tt3774114/"
       }
     ],
-    "average": 7.2,
-    "checked": 1,
+    "average": 7.73,
+    "checked": 3,
     "archiveOnly": true
   },
   "Stefano Sollima": {
@@ -2015,14 +2087,20 @@ const directorScores = {
   "Christopher Nolan": {
     "films": [
       {
+        "title": "Dunkirk",
+        "year": 2017,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt5013056/"
+      },
+      {
         "title": "Tenet",
         "year": 2020,
         "rating": 7.3,
         "source": "https://www.imdb.com/title/tt6723592/"
       }
     ],
-    "average": 7.3,
-    "checked": 1,
+    "average": 7.55,
+    "checked": 2,
     "archiveOnly": true
   },
   "Dominic Cooke": {
@@ -2054,14 +2132,32 @@ const directorScores = {
   "David Fincher": {
     "films": [
       {
+        "title": "Se7en",
+        "year": 1995,
+        "rating": 8.6,
+        "source": "https://www.imdb.com/title/tt0114369/"
+      },
+      {
+        "title": "Zodiac",
+        "year": 2007,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0443706/"
+      },
+      {
+        "title": "Panic Room",
+        "year": 2002,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt0258000/"
+      },
+      {
         "title": "The Killer",
         "year": 2023,
         "rating": 6.7,
         "source": "https://www.imdb.com/title/tt1136617/"
       }
     ],
-    "average": 6.7,
-    "checked": 1,
+    "average": 7.48,
+    "checked": 4,
     "archiveOnly": true
   },
   "Alex Garland": {
@@ -2069,11 +2165,11 @@ const directorScores = {
       {
         "title": "Civil War",
         "year": 2024,
-        "rating": 7.0,
+        "rating": 7,
         "source": "https://www.imdb.com/title/tt17279496/"
       }
     ],
-    "average": 7.0,
+    "average": 7,
     "checked": 1,
     "archiveOnly": true
   },
@@ -2119,13 +2215,1629 @@ const directorScores = {
   "Kathryn Bigelow": {
     "films": [
       {
+        "title": "The Hurt Locker",
+        "year": 2008,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0887912/"
+      },
+      {
+        "title": "Zero Dark Thirty",
+        "year": 2012,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt1790885/"
+      },
+      {
+        "title": "Point Break",
+        "year": 1991,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0102685/"
+      },
+      {
+        "title": "K-19: The Widowmaker",
+        "year": 2002,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0267626/"
+      },
+      {
         "title": "A House of Dynamite",
         "year": 2025,
         "rating": 6.4,
         "source": "https://www.imdb.com/title/tt32376165/"
       }
     ],
+    "average": 7.06,
+    "checked": 5,
+    "archiveOnly": true
+  },
+  "Sam Hargrave": {
+    "films": [
+      {
+        "title": "Extraction 2",
+        "year": 2023,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt12263384/"
+      },
+      {
+        "title": "Extraction",
+        "year": 2020,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt8936646/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Pierre Morel": {
+    "films": [
+      {
+        "title": "Taken",
+        "year": 2008,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0936501/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Olivier Megaton": {
+    "films": [
+      {
+        "title": "Taken 2",
+        "year": 2012,
+        "rating": 6.2,
+        "source": "https://www.imdb.com/title/tt1397280/"
+      },
+      {
+        "title": "Transporter 3",
+        "year": 2008,
+        "rating": 6.1,
+        "source": "https://www.imdb.com/title/tt1129442/"
+      },
+      {
+        "title": "Taken 3",
+        "year": 2014,
+        "rating": 6,
+        "source": "https://www.imdb.com/title/tt2446042/"
+      }
+    ],
+    "average": 6.1,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "Brian De Palma": {
+    "films": [
+      {
+        "title": "Mission: Impossible",
+        "year": 1996,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0117060/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "J. J. Abrams": {
+    "films": [
+      {
+        "title": "Mission: Impossible III",
+        "year": 2006,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt0317919/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Tony Gilroy": {
+    "films": [
+      {
+        "title": "Michael Clayton",
+        "year": 2007,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0465538/"
+      },
+      {
+        "title": "The Bourne Legacy",
+        "year": 2012,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt1194173/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Michael Caton-Jones": {
+    "films": [
+      {
+        "title": "The Jackal",
+        "year": 1997,
+        "rating": 6.4,
+        "source": "https://www.imdb.com/title/tt0119395/"
+      }
+    ],
     "average": 6.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Terence Young": {
+    "films": [
+      {
+        "title": "From Russia with Love",
+        "year": 1963,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0057076/"
+      },
+      {
+        "title": "Dr. No",
+        "year": 1962,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0055928/"
+      },
+      {
+        "title": "Thunderball",
+        "year": 1965,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt0059800/"
+      }
+    ],
+    "average": 7.13,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "Guy Hamilton": {
+    "films": [
+      {
+        "title": "Goldfinger",
+        "year": 1964,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0058150/"
+      },
+      {
+        "title": "Live and Let Die",
+        "year": 1973,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0070328/"
+      },
+      {
+        "title": "The Man with the Golden Gun",
+        "year": 1974,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0071807/"
+      },
+      {
+        "title": "Diamonds Are Forever",
+        "year": 1971,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt0066995/"
+      },
+      {
+        "title": "Force 10 from Navarone",
+        "year": 1978,
+        "rating": 6.4,
+        "source": "https://www.imdb.com/title/tt0077572/"
+      }
+    ],
+    "average": 6.78,
+    "checked": 5,
+    "archiveOnly": true
+  },
+  "Lewis Gilbert": {
+    "films": [
+      {
+        "title": "The Spy Who Loved Me",
+        "year": 1977,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0076752/"
+      },
+      {
+        "title": "You Only Live Twice",
+        "year": 1967,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0062512/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Peter R. Hunt": {
+    "films": [
+      {
+        "title": "On Her Majesty's Secret Service",
+        "year": 1969,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0064757/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "John Glen": {
+    "films": [
+      {
+        "title": "For Your Eyes Only",
+        "year": 1981,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0082398/"
+      },
+      {
+        "title": "The Living Daylights",
+        "year": 1987,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0093428/"
+      },
+      {
+        "title": "Licence to Kill",
+        "year": 1989,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0097742/"
+      },
+      {
+        "title": "Octopussy",
+        "year": 1983,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt0086034/"
+      },
+      {
+        "title": "A View to a Kill",
+        "year": 1985,
+        "rating": 6.3,
+        "source": "https://www.imdb.com/title/tt0090264/"
+      }
+    ],
+    "average": 6.58,
+    "checked": 5,
+    "archiveOnly": true
+  },
+  "Michael Apted": {
+    "films": [
+      {
+        "title": "The World Is Not Enough",
+        "year": 1999,
+        "rating": 6.4,
+        "source": "https://www.imdb.com/title/tt0143145/"
+      }
+    ],
+    "average": 6.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Lee Tamahori": {
+    "films": [
+      {
+        "title": "Die Another Day",
+        "year": 2002,
+        "rating": 6.1,
+        "source": "https://www.imdb.com/title/tt0246460/"
+      }
+    ],
+    "average": 6.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Marc Forster": {
+    "films": [
+      {
+        "title": "Quantum of Solace",
+        "year": 2008,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt0830515/"
+      }
+    ],
+    "average": 6.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Irvin Kershner": {
+    "films": [
+      {
+        "title": "Never Say Never Again",
+        "year": 1983,
+        "rating": 6.1,
+        "source": "https://www.imdb.com/title/tt0086006/"
+      }
+    ],
+    "average": 6.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Jan de Bont": {
+    "films": [
+      {
+        "title": "Speed",
+        "year": 1994,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0111257/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Louis Leterrier, Corey Yuen": {
+    "films": [
+      {
+        "title": "The Transporter",
+        "year": 2002,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0293662/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Louis Leterrier": {
+    "films": [
+      {
+        "title": "Transporter 2",
+        "year": 2005,
+        "rating": 6.3,
+        "source": "https://www.imdb.com/title/tt0388482/"
+      }
+    ],
+    "average": 6.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Peter Collinson": {
+    "films": [
+      {
+        "title": "The Italian Job",
+        "year": 1969,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0064505/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Fernando Meirelles": {
+    "films": [
+      {
+        "title": "The Constant Gardener",
+        "year": 2005,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0387131/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Rod Lurie": {
+    "films": [
+      {
+        "title": "The Contender",
+        "year": 2000,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt0208874/"
+      },
+      {
+        "title": "The Outpost",
+        "year": 2019,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt3833480/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Robert De Niro": {
+    "films": [
+      {
+        "title": "The Good Shepherd",
+        "year": 2006,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0343737/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Florian Henckel von Donnersmarck": {
+    "films": [
+      {
+        "title": "The Lives of Others",
+        "year": 2006,
+        "rating": 8.4,
+        "source": "https://www.imdb.com/title/tt0405094/"
+      }
+    ],
+    "average": 8.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Anton Corbijn": {
+    "films": [
+      {
+        "title": "A Most Wanted Man",
+        "year": 2014,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt1972571/"
+      },
+      {
+        "title": "The American",
+        "year": 2010,
+        "rating": 6.3,
+        "source": "https://www.imdb.com/title/tt1440728/"
+      }
+    ],
+    "average": 6.5,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "John Madden": {
+    "films": [
+      {
+        "title": "The Debt",
+        "year": 2010,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt1226753/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "John Boorman": {
+    "films": [
+      {
+        "title": "The Tailor of Panama",
+        "year": 2001,
+        "rating": 6.1,
+        "source": "https://www.imdb.com/title/tt0236784/"
+      }
+    ],
+    "average": 6.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Fred Schepisi": {
+    "films": [
+      {
+        "title": "The Russia House",
+        "year": 1990,
+        "rating": 6.1,
+        "source": "https://www.imdb.com/title/tt0100530/"
+      }
+    ],
+    "average": 6.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Michael Brandt": {
+    "films": [
+      {
+        "title": "The Double",
+        "year": 2011,
+        "rating": 5.9,
+        "source": "https://www.imdb.com/title/tt1646980/"
+      }
+    ],
+    "average": 5.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Jeffrey Nachmanoff": {
+    "films": [
+      {
+        "title": "Traitor",
+        "year": 2008,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt0988047/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Billy Ray": {
+    "films": [
+      {
+        "title": "Breach",
+        "year": 2007,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0401997/"
+      }
+    ],
+    "average": 7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Christian Duguay": {
+    "films": [
+      {
+        "title": "The Assignment",
+        "year": 1997,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0118647/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "John Schlesinger": {
+    "films": [
+      {
+        "title": "Marathon Man",
+        "year": 1976,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt0074860/"
+      },
+      {
+        "title": "The Falcon and the Snowman",
+        "year": 1985,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0087231/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Sam Peckinpah": {
+    "films": [
+      {
+        "title": "The Osterman Weekend",
+        "year": 1983,
+        "rating": 5.8,
+        "source": "https://www.imdb.com/title/tt0086058/"
+      }
+    ],
+    "average": 5.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Franklin J. Schaffner": {
+    "films": [
+      {
+        "title": "The Boys from Brazil",
+        "year": 1978,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0077269/"
+      }
+    ],
+    "average": 7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "James Bridges": {
+    "films": [
+      {
+        "title": "The China Syndrome",
+        "year": 1979,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt0078966/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Costa-Gavras": {
+    "films": [
+      {
+        "title": "Z",
+        "year": 1969,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0065234/"
+      },
+      {
+        "title": "Missing",
+        "year": 1982,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0084335/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Gillo Pontecorvo": {
+    "films": [
+      {
+        "title": "The Battle of Algiers",
+        "year": 1966,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0058946/"
+      }
+    ],
+    "average": 8.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "John Mackenzie": {
+    "films": [
+      {
+        "title": "The Fourth Protocol",
+        "year": 1987,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt0093044/"
+      }
+    ],
+    "average": 6.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "George Roy Hill": {
+    "films": [
+      {
+        "title": "The Little Drummer Girl",
+        "year": 1984,
+        "rating": 6.1,
+        "source": "https://www.imdb.com/title/tt0087629/"
+      }
+    ],
+    "average": 6.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Yoon Jong-bin": {
+    "films": [
+      {
+        "title": "The Spy Gone North",
+        "year": 2018,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt8290698/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Woo Min-ho": {
+    "films": [
+      {
+        "title": "The Man Standing Next",
+        "year": 2020,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt11358398/"
+      }
+    ],
+    "average": 7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Lee Jung-jae": {
+    "films": [
+      {
+        "title": "Hunt",
+        "year": 2022,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt6931658/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "J. C. Chandor": {
+    "films": [
+      {
+        "title": "A Most Violent Year",
+        "year": 2014,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt2937898/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Henri Verneuil": {
+    "films": [
+      {
+        "title": "Mille milliards de dollars",
+        "year": 1982,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0082749/"
+      }
+    ],
+    "average": 7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "George Clooney": {
+    "films": [
+      {
+        "title": "The Ides of March",
+        "year": 2011,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt1124035/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Larysa Kondracki": {
+    "films": [
+      {
+        "title": "The Whistleblower",
+        "year": 2010,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0896872/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Clark Johnson": {
+    "films": [
+      {
+        "title": "The Sentinel",
+        "year": 2006,
+        "rating": 6.1,
+        "source": "https://www.imdb.com/title/tt0443632/"
+      }
+    ],
+    "average": 6.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Peter Berg": {
+    "films": [
+      {
+        "title": "Lone Survivor",
+        "year": 2013,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt1091191/"
+      },
+      {
+        "title": "The Kingdom",
+        "year": 2007,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0431197/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Clint Eastwood": {
+    "films": [
+      {
+        "title": "American Sniper",
+        "year": 2014,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt2179136/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Nicolai Fuglsig": {
+    "films": [
+      {
+        "title": "12 Strong",
+        "year": 2018,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt1413492/"
+      }
+    ],
+    "average": 6.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Mike McCoy, Scott Waugh": {
+    "films": [
+      {
+        "title": "Act of Valor",
+        "year": 2012,
+        "rating": 6.4,
+        "source": "https://www.imdb.com/title/tt1591479/"
+      }
+    ],
+    "average": 6.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Guy Ritchie": {
+    "films": [
+      {
+        "title": "Snatch",
+        "year": 2000,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt0208092/"
+      },
+      {
+        "title": "Lock, Stock and Two Smoking Barrels",
+        "year": 1998,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0120735/"
+      },
+      {
+        "title": "The Gentlemen",
+        "year": 2019,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt8367814/"
+      },
+      {
+        "title": "Guy Ritchie's The Covenant",
+        "year": 2023,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt4873118/"
+      },
+      {
+        "title": "RocknRolla",
+        "year": 2008,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt1032755/"
+      }
+    ],
+    "average": 7.76,
+    "checked": 6,
+    "archiveOnly": true
+  },
+  "John Dahl": {
+    "films": [
+      {
+        "title": "The Great Raid",
+        "year": 2005,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt0326905/"
+      }
+    ],
+    "average": 6.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "John Moore": {
+    "films": [
+      {
+        "title": "Behind Enemy Lines",
+        "year": 2001,
+        "rating": 6.4,
+        "source": "https://www.imdb.com/title/tt0159273/"
+      }
+    ],
+    "average": 6.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Richie Smyth": {
+    "films": [
+      {
+        "title": "The Siege of Jadotville",
+        "year": 2016,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt3922798/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Brian G. Hutton": {
+    "films": [
+      {
+        "title": "Where Eagles Dare",
+        "year": 1968,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0065207/"
+      },
+      {
+        "title": "Kelly's Heroes",
+        "year": 1970,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0065938/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "J. Lee Thompson": {
+    "films": [
+      {
+        "title": "The Guns of Navarone",
+        "year": 1961,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0054953/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Robert Aldrich": {
+    "films": [
+      {
+        "title": "The Dirty Dozen",
+        "year": 1967,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0061578/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "David Lean": {
+    "films": [
+      {
+        "title": "The Bridge on the River Kwai",
+        "year": 1957,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0050212/"
+      }
+    ],
+    "average": 8.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "John Sturges": {
+    "films": [
+      {
+        "title": "The Great Escape",
+        "year": 1963,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt0057115/"
+      },
+      {
+        "title": "The Eagle Has Landed",
+        "year": 1976,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt0074452/"
+      }
+    ],
+    "average": 7.55,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Andrew V. McLaglen": {
+    "films": [
+      {
+        "title": "The Wild Geese",
+        "year": 1978,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0078492/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "John Irvin": {
+    "films": [
+      {
+        "title": "The Dogs of War",
+        "year": 1980,
+        "rating": 6.3,
+        "source": "https://www.imdb.com/title/tt0080641/"
+      }
+    ],
+    "average": 6.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "David O. Russell": {
+    "films": [
+      {
+        "title": "Three Kings",
+        "year": 1999,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0120188/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Jean-Jacques Annaud": {
+    "films": [
+      {
+        "title": "Enemy at the Gates",
+        "year": 2001,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0215750/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "David Ayer": {
+    "films": [
+      {
+        "title": "End of Watch",
+        "year": 2012,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt1855199/"
+      },
+      {
+        "title": "Fury",
+        "year": 2014,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt2713180/"
+      },
+      {
+        "title": "Street Kings",
+        "year": 2008,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0421073/"
+      }
+    ],
+    "average": 7.33,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "Terrence Malick": {
+    "films": [
+      {
+        "title": "The Thin Red Line",
+        "year": 1998,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0120863/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Richard Attenborough": {
+    "films": [
+      {
+        "title": "A Bridge Too Far",
+        "year": 1977,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt0075784/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Richard Fleischer, Kinji Fukasaku, Toshio Masuda": {
+    "films": [
+      {
+        "title": "Tora! Tora! Tora!",
+        "year": 1970,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0066473/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Ken Annakin, Andrew Marton, Bernhard Wicki": {
+    "films": [
+      {
+        "title": "The Longest Day",
+        "year": 1962,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0056197/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Edward Dmytryk": {
+    "films": [
+      {
+        "title": "The Caine Mutiny",
+        "year": 1954,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0046816/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "James B. Harris": {
+    "films": [
+      {
+        "title": "The Bedford Incident",
+        "year": 1965,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0058962/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Dick Powell": {
+    "films": [
+      {
+        "title": "The Enemy Below",
+        "year": 1957,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt0050356/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Robert Wise": {
+    "films": [
+      {
+        "title": "Run Silent, Run Deep",
+        "year": 1958,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0052151/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Martin Scorsese": {
+    "films": [
+      {
+        "title": "The Departed",
+        "year": 2006,
+        "rating": 8.5,
+        "source": "https://www.imdb.com/title/tt0407887/"
+      }
+    ],
+    "average": 8.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Curtis Hanson": {
+    "films": [
+      {
+        "title": "L.A. Confidential",
+        "year": 1997,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt0119488/"
+      }
+    ],
+    "average": 8.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Bryan Singer": {
+    "films": [
+      {
+        "title": "The Usual Suspects",
+        "year": 1995,
+        "rating": 8.5,
+        "source": "https://www.imdb.com/title/tt0114814/"
+      }
+    ],
+    "average": 8.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Joel Coen, Ethan Coen": {
+    "films": [
+      {
+        "title": "No Country for Old Men",
+        "year": 2007,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt0477348/"
+      }
+    ],
+    "average": 8.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "William Friedkin": {
+    "films": [
+      {
+        "title": "The French Connection",
+        "year": 1971,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0067116/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Peter Yates": {
+    "films": [
+      {
+        "title": "Bullitt",
+        "year": 1968,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt0062765/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Spike Lee": {
+    "films": [
+      {
+        "title": "Inside Man",
+        "year": 2006,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0454848/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Joel Schumacher": {
+    "films": [
+      {
+        "title": "Phone Booth",
+        "year": 2002,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0183649/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Florent-Emilio Siri": {
+    "films": [
+      {
+        "title": "Hostage",
+        "year": 2005,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt0340163/"
+      }
+    ],
+    "average": 6.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Asger Leth": {
+    "films": [
+      {
+        "title": "Man on a Ledge",
+        "year": 2012,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt1568338/"
+      }
+    ],
+    "average": 6.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Dominic Sena": {
+    "films": [
+      {
+        "title": "Swordfish",
+        "year": 2001,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt0244244/"
+      }
+    ],
+    "average": 6.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Joseph Sargent": {
+    "films": [
+      {
+        "title": "The Taking of Pelham One Two Three",
+        "year": 1974,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0072251/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Paul Haggis": {
+    "films": [
+      {
+        "title": "The Next Three Days",
+        "year": 2010,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt1458175/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Neil Jordan": {
+    "films": [
+      {
+        "title": "The Brave One",
+        "year": 2007,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0476964/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Christian Gudegast": {
+    "films": [
+      {
+        "title": "Den of Thieves",
+        "year": 2018,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt1259528/"
+      },
+      {
+        "title": "Den of Thieves 2: Pantera",
+        "year": 2025,
+        "rating": 6.3,
+        "source": "https://www.imdb.com/title/tt8008948/"
+      }
+    ],
+    "average": 6.65,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Joe Carnahan": {
+    "films": [
+      {
+        "title": "Narc",
+        "year": 2002,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0272207/"
+      },
+      {
+        "title": "The A-Team",
+        "year": 2010,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0429493/"
+      },
+      {
+        "title": "The Grey",
+        "year": 2011,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt1601913/"
+      },
+      {
+        "title": "Smokin' Aces",
+        "year": 2006,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt0475394/"
+      }
+    ],
+    "average": 6.78,
+    "checked": 4,
+    "archiveOnly": true
+  },
+  "Timo Tjahjanto": {
+    "films": [
+      {
+        "title": "The Night Comes for Us",
+        "year": 2018,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt6116856/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Kimo Stamboel, Timo Tjahjanto": {
+    "films": [
+      {
+        "title": "Headshot",
+        "year": 2016,
+        "rating": 6.3,
+        "source": "https://www.imdb.com/title/tt5147214/"
+      }
+    ],
+    "average": 6.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Nikhil Nagesh Bhat": {
+    "films": [
+      {
+        "title": "Kill",
+        "year": 2023,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt28259207/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "S. S. Rajamouli": {
+    "films": [
+      {
+        "title": "RRR",
+        "year": 2022,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt8178634/"
+      }
+    ],
+    "average": 7.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Wilson Yip": {
+    "films": [
+      {
+        "title": "SPL: Kill Zone",
+        "year": 2005,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt0478024/"
+      },
+      {
+        "title": "Flash Point",
+        "year": 2007,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0992911/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Jackie Chan": {
+    "films": [
+      {
+        "title": "Police Story",
+        "year": 1985,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0089374/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Andrew Lau, Alan Mak": {
+    "films": [
+      {
+        "title": "Infernal Affairs",
+        "year": 2002,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0338564/"
+      },
+      {
+        "title": "Infernal Affairs II",
+        "year": 2003,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0369060/"
+      },
+      {
+        "title": "Infernal Affairs III",
+        "year": 2003,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0374339/"
+      }
+    ],
+    "average": 7.33,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "Johnnie To": {
+    "films": [
+      {
+        "title": "Election 2",
+        "year": 2006,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt0491244/"
+      },
+      {
+        "title": "Exiled",
+        "year": 2006,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0796212/"
+      },
+      {
+        "title": "Election",
+        "year": 2005,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0434008/"
+      },
+      {
+        "title": "Drug War",
+        "year": 2012,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt2165735/"
+      }
+    ],
+    "average": 7.18,
+    "checked": 4,
+    "archiveOnly": true
+  },
+  "Na Hong-jin": {
+    "films": [
+      {
+        "title": "The Chaser",
+        "year": 2008,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt1190539/"
+      },
+      {
+        "title": "The Yellow Sea",
+        "year": 2010,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt1230385/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Bong Joon-ho": {
+    "films": [
+      {
+        "title": "Memories of Murder",
+        "year": 2003,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0353969/"
+      }
+    ],
+    "average": 8.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Park Hoon-jung": {
+    "films": [
+      {
+        "title": "New World",
+        "year": 2013,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt2625030/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Kang Yoon-sung": {
+    "films": [
+      {
+        "title": "The Outlaws",
+        "year": 2017,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt7468056/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Lee Sang-yong": {
+    "films": [
+      {
+        "title": "The Roundup",
+        "year": 2022,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt15838850/"
+      },
+      {
+        "title": "The Roundup: No Way Out",
+        "year": 2023,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt21364552/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Heo Myeong-haeng": {
+    "films": [
+      {
+        "title": "The Roundup: Punishment",
+        "year": 2024,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt27811040/"
+      }
+    ],
+    "average": 6.6,
     "checked": 1,
     "archiveOnly": true
   }

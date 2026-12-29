@@ -1,7 +1,7 @@
 # Kadraj · Aksiyon ve Komplo
 
-ChatGPT Sites kaynak kodu yedeği. 58 film, afişler, arayüz ve Site yapılandırması dahil.
+320 film içeren seçkili aksiyon, casusluk, politik/askerî gerilim ve suç arşivi. Türkçe/İngilizce arama, URL ile kalıcı filtreleme, yerel izleme listesi, IMDb kaynak bağlantıları ve editoryal puanlar.
 
-Orijinal kaynak commit: `003d772eac551d8c0d75c6d0bb4c2f626a546de1`.
+IMDb puanları 29.12.2026 tarihli anlık değerlerdir. Kadraj AI puanı alt metin, sinematografi ve senaryonun ortalamasıdır; gerçekçilik, çap ve aksiyon ayrı değerlendirilir. Eksik afişler tipografik yer tutucuyla gösterilir. Yeni eklenen filmlerin yönetmen derecelendirmeleri arşiv örneklemiyle sınırlı olabilir.
 
-Yerel kullanım: `dist/index.html` dosyasını açın veya `python -m http.server 8000 --directory dist` komutunu çalıştırın.
+Yerel kullanım: `python -m http.server 8000 --directory dist`.
