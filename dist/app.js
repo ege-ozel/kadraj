@@ -18,6 +18,8 @@ const art={
  eyeOff:'<path d="m3 3 18 18M9 5.7a11 11 0 0 1 3-.4c5 0 8.2 4.1 10 6.7a21 21 0 0 1-3 3.8M6.1 6.9A20 20 0 0 0 2 12c2 3 5 6.7 10 6.7 2 0 3.6-.5 5-1.4M10 10a3 3 0 0 0 4 4"/>',
  check:'<path d="m4 12 5 5L20 6"/>',
  order:'<path d="M12 3v17m-6-6 6 6 6-6"/>',
+ shuffle:'<path d="M3 7h3c4.8 0 7.2 10 12 10h3m-4-4 4 4-4 4M3 17h3c1.6 0 3-1.1 4.4-3m3.2-4C15 8.2 16.4 7 18 7h3m-4-4 4 4-4 4"/>',
+ refresh:'<path d="M20 7v5h-5M4 17v-5h5M5.5 8a7.5 7.5 0 0 1 12.4-2.4L20 12M4 12l2.1 6.4A7.5 7.5 0 0 0 18.5 16"/>',
  film:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18m10-18v18M3 8h4m10 0h4M3 16h4m10 0h4M7 12h10"/>'
 }
 const icon=(name,cls='')=>`<svg aria-hidden="true" class="svg ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${art[name]}</svg>`
@@ -31,14 +33,14 @@ const recommendationText='AI ≥ 8 · Çap ≥ 7 · Aksiyon ≥ 6 · Gerçekçil
 const isRecommended=f=>Object.entries(recommendationLimits).every(([k,min])=>f[k]>=min)
 const recommendationScore=f=>(f.aiScore+f.scale+f.action+f.realism)/4
 const recommendationCompare=(a,b)=>Number(b.recommended)-Number(a.recommended)||b.recommendationScore-a.recommendationScore||b.aiScore-a.aiScore||b.realism-a.realism||b.imdbRating-a.imdbRating||a.id-b.id
-const keys=['scale','action','depth','cinema','script','realism','imdbRating','aiScore']
+const keys=['scale','action','realism','depth','cinema','script','imdbRating','aiScore']
 const labels={scale:'Çap',action:'Aksiyon',depth:'Alt metin',cinema:'Sinematografi',script:'Senaryo',realism:'Gerçekçilik',imdbRating:'IMDb',aiScore:'AI puanı',recommendationScore:'Öneri uyumu',directorScore:'Yönetmen puanı',director:'Yönetmen',title:'Film',year:'Yıl'}
 const pageNames={all:'Film arşivi',saved:'Listem',seen:'İzlediklerim'}
 const get=id=>films[id-1]
 const minYear=Math.min(...films.map(f=>f.year)), maxYear=Math.max(...films.map(f=>f.year))
 const periods=[...new Set(films.map(f=>Math.floor(f.year/10)*10))].sort((a,b)=>a-b)
 const scoreDefinitions={aiScore:'Kadraj AI puanı, alt metin, sinematografi ve senaryonun eşit ağırlıklı ortalamasıdır. Çap, aksiyon, gerçekçilik ve IMDb bu ortalamaya dahil değildir.',scale:'Olayların coğrafi, toplumsal ve kurumsal etki alanı.',action:'Aksiyonun yoğunluğu, çeşitliliği ve sahne ölçeği.',depth:'Politik, kişisel ve felsefi alt metinlerin derinliği.',cinema:'Kadraj, ışık, renk, kamera hareketleri ve görsel anlatımın niteliği.',script:'Dramatik yapı, karakter gelişimi, diyalog, tempo ve anlatımın niteliği.',realism:'Filmin kendi kurduğu dünya içinde olayların neden-sonuç ilişkisi, karakterlerin motivasyonları, kuralların sürekliliği ve sonuçların inandırıcılığı. Gerçek hayatta mümkün olup olmaması puanlanmaz.'}
-films.forEach(f=>{Object.assign(f,imdbRatings[f.id]);[f.cinema,f.script,f.realism]=editorialRatings[f.id-1];f.directorScore=directorScores[f.director]?.average??null;f.aiScore=Math.round(editorialKeys.reduce((sum,k)=>sum+f[k],0)/editorialKeys.length*10)/10;f.recommended=isRecommended(f);f.recommendationScore=recommendationScore(f);f.titleSearch=clean([f.title,f.alias].join(' '));f.search=clean([f.title,f.year,f.director,f.alias,f.cast,f.genre,f.theme,f.story,f.note].join(' '))})
+films.forEach(f=>{Object.assign(f,imdbRatings[f.id]);[f.cinema,f.script,f.realism]=editorialRatings[f.id-1];f.directorScore=directorScores[f.director]?.average??null;f.aiScore=Math.round(editorialKeys.reduce((sum,k)=>sum+f[k],0)/editorialKeys.length*10)/10;f.recommended=isRecommended(f);f.recommendationScore=recommendationScore(f);f.titleSearch=clean([f.title,f.alias].join(' '));f.peopleSearch=clean([f.director,f.cast].join(' '));f.search=clean([f.title,f.year,f.director,f.alias,f.cast,f.genre,f.theme,f.story,f.note].join(' '))})
 const exactTitleIndex=new Map()
 for(const f of films){
  for(const t of [f.title,...(f.alias||'').split('|')].map(clean).filter(Boolean)){
@@ -48,60 +50,126 @@ for(const f of films){
 }
 const mobile=matchMedia('(max-width: 720px)')
 const storage='kadraj.1'
-let personal={}, memoryOnly=false
-try{personal=JSON.parse(localStorage.getItem(storage))||{}}catch{memoryOnly=true}
-const saved=new Set(personal.saved||[]), seen=new Set(personal.seen||[])
+const PAGE_SIZE=16, SEARCH_DELAY=300, MIN_SEARCH=2
+let personal={}, memoryOnly=false, lastStored=''
+try{
+ lastStored=localStorage.getItem(storage)||''
+ const parsed=JSON.parse(lastStored||'{}')
+ if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))personal=parsed
+}catch{memoryOnly=true}
+const validIds=ids=>Array.isArray(ids)?ids.filter(id=>Number.isInteger(id)&&!!get(id)):[]
+const saved=new Set(validIds(personal.saved)), seen=new Set(validIds(personal.seen))
 const blank=()=>({big:false,real:false,star:false,unseen:false,genre:'',director:'',period:'',scale:0,action:0,depth:0,cinema:0,script:0,realism:0,imdbRating:0,aiScore:0})
-let chipsExpanded=false;
-let criteria=blank(), page='all', order=DEFAULT_ORDER, view=personal.view||'', search='', currentMovie=0
+const validPage=p=>Object.hasOwn(pageNames,p)?p:'all'
+let chipsExpanded=false, searchTimer=0, composing=false
+let criteria=blank(), page='all', order=DEFAULT_ORDER, view='', appliedQuery='', search='', resultPage=1, currentMovie=0
 const query=$('#query'),modal=$('#modal'), body=$('#modalBody')
-const urlFields=['q','page','sort','view',...Object.keys(blank())]
-function restoreURL(){
- const p=new URLSearchParams(window.location.search), c=blank()
+const urlFields=['q','page','p','sort','view',...Object.keys(blank())]
+const validOrders=new Set([...$('#sorting').options].map(o=>o.value))
+const genres=new Set(films.map(f=>f.genre)), directors=new Set(films.map(f=>f.director))
+const collectionStates=personal.collections&&typeof personal.collections==='object'&&!Array.isArray(personal.collections)?personal.collections:{}
+const sortCache=new Map(), resultsCache=new Map()
+function cancelSearch(){clearTimeout(searchTimer);searchTimer=0}
+function updateSearchHint(){
+ $('#clearQuery').hidden=!query.value
+ const short=!!query.value.trim()&&clean(query.value).length<MIN_SEARCH
+ $('#searchStatus').hidden=!short
+ $('#searchStatus').textContent=short?'En az 2 karakter yaz.':''
+}
+function snapshot(){
+ return {q:appliedQuery,sort:order,view,p:resultPage,...criteria}
+}
+function useState(p,state){
+ page=validPage(p)
+ const read=k=>state instanceof URLSearchParams?state.get(k):state?.[k]
+ const c=blank()
  for(const k of Object.keys(c)){
-  if(typeof c[k]==='boolean')c[k]=p.get(k)==='1'||p.get(k)==='true'
-  else if(typeof c[k]==='number'){const n=Number(p.get(k));c[k]=Number.isFinite(n)?Math.max(0,Math.min(10,n)):0}
-  else c[k]=p.get(k)||''
+  const v=read(k)
+  if(typeof c[k]==='boolean')c[k]=v===true||v==='1'||v==='true'
+  else if(typeof c[k]==='number'){const n=Number(v);c[k]=Number.isFinite(n)?Math.max(0,Math.min(10,n)):0}
+  else c[k]=typeof v==='string'?v:''
  }
- if(c.genre&&!films.some(f=>f.genre===c.genre))c.genre=''
- if(c.director&&!films.some(f=>f.director===c.director))c.director=''
+ if(c.genre&&!genres.has(c.genre))c.genre=''
+ if(c.director&&!directors.has(c.director))c.director=''
  if(c.period&&!periods.includes(Number(c.period)))c.period=''
- page=Object.hasOwn(pageNames,p.get('page'))?p.get('page'):'all'
  if(page==='seen')c.unseen=false
  criteria=c
- const validSort=[...$('#sorting').options].map(o=>o.value)
- order=validSort.includes(p.get('sort'))?p.get('sort'):DEFAULT_ORDER
- view=['cards','table'].includes(p.get('view'))?p.get('view'):(personal.view||'')
- query.value=p.get('q')||'';search=clean(query.value)
- $('#clearQuery').hidden=!query.value
- if(search&&mobile.matches){$('#searchWrap').classList.add('open');$('#showSearch').setAttribute('aria-expanded','true');$('#showSearch').innerHTML=icon('x')}
+ order=validOrders.has(read('sort'))?read('sort'):DEFAULT_ORDER
+ view=['cards','table'].includes(read('view'))?read('view'):['cards','table'].includes(personal.view)?personal.view:''
+ const q=typeof read('q')==='string'?read('q').trim().slice(0,160):''
+ appliedQuery=clean(q).length>=MIN_SEARCH?q:''
+ search=clean(appliedQuery);query.value=appliedQuery
+ const n=Number(read('p'));resultPage=Number.isSafeInteger(n)&&n>0?n:1
+ chipsExpanded=false;updateSearchHint()
 }
-function syncURL(){
+function restoreURL(){
+ cancelSearch()
+ const p=new URLSearchParams(window.location.search)
+ const explicit=urlFields.some(k=>p.has(k))
+ const selected=explicit?validPage(p.get('page')):validPage(personal.lastPage||'all')
+ useState(selected,explicit?p:collectionStates[selected]||{})
+}
+function syncURL(push=false){
  const url=new URL(window.location.href),p=url.searchParams
  urlFields.forEach(k=>p.delete(k))
- if(query.value.trim())p.set('q',query.value.trim())
- if(page!=='all')p.set('page',page)
+ p.set('page',page)
+ if(appliedQuery)p.set('q',appliedQuery)
+ if(resultPage>1)p.set('p',String(resultPage))
  if(order!==DEFAULT_ORDER)p.set('sort',order)
  if(view)p.set('view',view)
  for(const [k,v] of Object.entries(criteria))if(v)p.set(k,typeof v==='boolean'?'1':String(v))
- if(url.href!==window.location.href)history.replaceState(history.state,'',url.href)
+ if(url.href!==window.location.href)history[push?'pushState':'replaceState'](history.state,'',url.href)
+}
+function persist(){
+ collectionStates[page]=snapshot()
+ personal={...personal,saved:[...saved],seen:[...seen],view,lastPage:page,collections:collectionStates}
+ try{
+  const encoded=JSON.stringify(personal)
+  if(encoded!==lastStored){localStorage.setItem(storage,encoded);lastStored=encoded}
+  memoryOnly=false
+ }catch{memoryOnly=true}
 }
 restoreURL()
 window.addEventListener('popstate',()=>{restoreURL();render()})
-const persist=()=>{try{localStorage.setItem(storage,JSON.stringify({saved:[...saved],seen:[...seen],view}));memoryOnly=false}catch{memoryOnly=true}}
+window.addEventListener('storage',e=>{
+ if(e.key!==storage||!e.newValue)return
+ try{
+  const p=JSON.parse(e.newValue)
+  if(!p||typeof p!=='object')return
+  lastStored=e.newValue
+  saved.clear();validIds(p.saved).forEach(id=>saved.add(id))
+  seen.clear();validIds(p.seen).forEach(id=>seen.add(id))
+  if(p.collections&&typeof p.collections==='object')for(const k of Object.keys(pageNames))if(k!==page&&p.collections[k])collectionStates[k]=p.collections[k]
+  resultsCache.clear();render({persistState:false})
+ }catch{}
+})
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const toast=(s)=>{const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2500)}
-function matches(f,c=criteria){
+function matches(f,c=criteria,words=search.split(' ')){
  return (page==='all'||(page==='seen'?seen:saved).has(f.id))&&
  (!c.big||f.scale>=9)&&(!c.star||f.recommended)&&(!c.real||f.realism>=7)&&(!c.unseen||!seen.has(f.id))&&
  (!c.genre||f.genre===c.genre)&&(!c.director||f.director===c.director)&&(!c.period||f.year>=Number(c.period)&&f.year<Number(c.period)+10)&&
- keys.every(k=>f[k]>=c[k])&&(!search||(exactTitleIndex.has(search)?f.titleSearch.includes(search):search.split(' ').every(w=>f.search.includes(w))))
+ keys.every(k=>!c[k]||f[k]>=c[k])&&(!search||(exactTitleIndex.has(search)?f.titleSearch.includes(search):words.every(w=>f.search.includes(w))))
+}
+function orderedArchive(){
+ if(sortCache.has(order))return sortCache.get(order)
+ const key=order.slice(0,-1),d=order.endsWith('-')?-1:1,rows=films.slice()
+ if(key==='recommendationScore')rows.sort(recommendationCompare)
+ else rows.sort((a,b)=>d*(key==='title'||key==='director'?a[key].localeCompare(b[key],'tr'):(a[key]??-1)-(b[key]??-1))||a.id-b.id)
+ sortCache.set(order,rows);return rows
 }
 function sorted(){
- const key=order.slice(0,-1), d=order.endsWith('-')?-1:1
- const rows=films.filter(f=>matches(f))
- if(key==='recommendationScore')return rows.sort(recommendationCompare)
- return rows.sort((a,b)=>d*(key==='title'||key==='director'?a[key].localeCompare(b[key],'tr'):(a[key]??-1)-(b[key]??-1))||a.id-b.id)
+ const signature=JSON.stringify([page,order,search,criteria])
+ if(resultsCache.has(signature))return resultsCache.get(signature)
+ const words=search.split(' '),rows=orderedArchive().filter(f=>matches(f,criteria,words))
+ if(search&&order===DEFAULT_ORDER){
+  const exact=exactTitleIndex.get(search)
+  const rank=f=>exact?.has(f.id)?0:f.titleSearch.includes(search)?1:words.every(w=>f.titleSearch.includes(w))?2:words.every(w=>f.peopleSearch.includes(w))?3:4
+  const ranks=new Map(rows.map(f=>[f.id,rank(f)]))
+  rows.sort((a,b)=>ranks.get(a.id)-ranks.get(b.id)||recommendationCompare(a,b))
+ }
+ if(resultsCache.size>=32)resultsCache.delete(resultsCache.keys().next().value)
+ resultsCache.set(signature,rows);return rows
 }
 function action(f,type,full=false,hero=false){
  const mark=type==='saved',on=(mark?saved:seen).has(f.id)
@@ -110,31 +178,37 @@ function action(f,type,full=false,hero=false){
  return `<button data-toggle="${type}" data-id="${f.id}" title="${hint}" aria-label="${escapeText(f.title+' · '+hint)}" aria-pressed="${on}" class="toggle ${type} ${full?'button outline':'icon'}" data-full="${full?1:0}" data-hero="${hero?1:0}">${icon(mark?(hero&&!on?'plus':'mark'):'seen')}${full?text:''}</button>`
 }
 const controls=(f,full=false)=>`<div class="actions">${action(f,'saved',full)}${action(f,'seen',full)}</div>`
-let featureIds=[]
-function updateFeatured(){
- const current=featureIds[index];featureIds=films.filter(f=>!seen.has(f.id)).slice(0,3).map(f=>f.id);
- if(!featureIds.length){$('#feature').innerHTML='<h2>Tüm filmler izlendi</h2><p>Arşive göz atabilirsin.</p>';$('#pages').innerHTML='';$('.switcher').hidden=true;$('.backdrops').innerHTML='';return}
- $('.switcher').hidden=false;$('.backdrops').innerHTML=featureIds.map(id=>!get(id).posterMissing?`<img src="${[1,3,10].includes(id)?id+'.webp':get(id).posterPath||'posters/'+id+'.webp'}" alt="" class="${[1,3,10].includes(id)?'':'posterBackdrop'}">`:'<img class="blankBackdrop" alt="">').join('');
- slide(Math.max(0,featureIds.indexOf(current)))
+let discoveryId=Number(personal.discovery?.id)||0
+const localDate=()=>new Date().toLocaleDateString('sv-SE')
+function discoveryPool(){
+ const unseen=films.filter(f=>!seen.has(f.id))
+ const recommended=unseen.filter(f=>f.recommended)
+ return recommended.length?recommended:unseen
 }
-let index=0
-function slide(n){
- if(!featureIds.length)return
- index=(n+featureIds.length)%featureIds.length
- const f=get(featureIds[index])
- $$('.backdrops img').forEach((img,k)=>img.classList.toggle('current',k===index))
- $('#feature').innerHTML=`<div class="brow"><span>${icon('star')}ÖNE ÇIKAN</span><b></b>${f.year}<em></em>${f.genre}</div>
- <h2>${f.title}</h2><p>${f.story}</p>
- <div class="call"><button class="button accent" data-details="${f.id}">${icon('info')}Film detayları</button>${action(f,'saved',true,true)}</div>`
- $('#pages').innerHTML=featureIds.map((id,i)=>`<button data-slide="${i}" aria-label="${get(id).title}" aria-pressed="${i===index}"></button>`).join('')
+function updateDiscovery(force=false){
+ const area=$('#discover'),pool=discoveryPool()
+ const show=page==='all'&&!search&&order===DEFAULT_ORDER&&resultPage===1&&!Object.values(criteria).some(Boolean)&&pool.length>0
+ area.hidden=!show
+ if(!show)return
+ const date=localDate(),current=get(discoveryId)
+ if(force||personal.discovery?.date!==date||!current||!pool.some(f=>f.id===current.id)){
+  const history=validIds(personal.discovery?.recent)
+  let choices=pool.filter(f=>f.id!==discoveryId&&!saved.has(f.id)&&!history.includes(f.id))
+  if(!choices.length)choices=pool.filter(f=>f.id!==discoveryId&&!history.includes(f.id))
+  if(!choices.length)choices=pool.filter(f=>f.id!==discoveryId)
+  if(!choices.length)choices=pool
+  discoveryId=choices[Math.floor(Math.random()*choices.length)].id
+  personal.discovery={id:discoveryId,date,recent:[...history.filter(id=>id!==discoveryId),discoveryId].slice(-40)}
+ }
+ const f=get(discoveryId)
+ $('#discoverFilm').innerHTML=poster(f)+
+  '<div class="discover-info"><span class="discover-label">'+icon('star')+' KEŞFET</span><button class="discover-title" data-details="'+f.id+'">'+escapeText(f.title)+'</button><span class="discover-meta">'+f.year+' · '+escapeText(f.genre)+' · AI '+format(f.aiScore.toFixed(1))+'</span></div>'+
+  action(f,'saved')
+ $('#shuffleFilm').disabled=pool.length<2
 }
-$('#previous').onclick=()=>slide(index-1)
-$('#next').onclick=()=>slide(index+1)
-let touch
-$('#hero').addEventListener('touchstart',e=>{touch=e.changedTouches[0]},{passive:true})
-$('#hero').addEventListener('touchend',e=>{if(!touch)return;let end=e.changedTouches[0],dx=end.clientX-touch.clientX,dy=end.clientY-touch.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)slide(index-Math.sign(dx));touch=null},{passive:true})
+$('#shuffleFilm').onclick=()=>{updateDiscovery(true);persist()}
 function poster(f,detail=false){
- const visual=f.posterMissing?`<span class="poster placeholder-poster" aria-hidden="true"><small>${f.year}</small><b>${escapeText(f.title)}</b></span>`:`<img ${detail?'':'loading="lazy"'} class="poster" width="88" height="132" src="${f.posterPath||'posters/'+f.id+'.webp'}" alt="${detail?escapeText(f.title+' afişi'):''}">`;
+ const visual=f.posterMissing?`<span class="poster placeholder-poster" aria-hidden="true"><small>${f.year}</small><b>${escapeText(f.title)}</b></span>`:`<img ${detail?'':'loading="lazy" decoding="async"'} class="poster" width="88" height="132" src="${f.posterPath||'posters/'+f.id+'.webp'}" alt="${detail?escapeText(f.title+' afişi'):''}">`;
  return `<button type="button" class="poster-button" data-poster="${f.id}" aria-label="${escapeText(f.title)} görselini büyüt">${visual}</button>`
 }
 const star=f=>f.recommended?`<span class="pick" title="Önerilen · ${recommendationText}" role="img" aria-label="Önerilen">${icon('star')}</span>`:''
@@ -143,18 +217,23 @@ const scores=f=>`<div class="scores">${keys.filter(k=>!['imdbRating','aiScore'].
 const imdbLink=f=>`<a data-imdb="${f.id}" class="imdb-link" href="${f.imdbUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escapeText(f.title)} IMDb sayfası">IMDb <strong>${format(f.imdbRating)}</strong></a>`
 const aiBadge=f=>`<button type="button" data-score="aiScore" class="ai-badge" title="Kadraj AI · editoryal ortalama" aria-label="Kadraj AI puanı ${format(f.aiScore.toFixed(1))} / 10; hesaplamayı göster">AI <strong>${format(f.aiScore.toFixed(1))}</strong></button>`
 const ratingPair=f=>`${imdbLink(f)}${aiBadge(f)}`
+function directorBadge(value){
+ if(value==null)return '<span class="director-rating director-unrated" aria-label="Yönetmen puanı yok">—</span>'
+ const tier=value<7?'low':value<8?'mid':'high'
+ return '<span class="director-rating director-'+tier+'" title="Yönetmen puanı '+format(value.toFixed(2))+' / 10">'+format(value.toFixed(2))+'</span>'
+}
 const heading=k=>{
  const active=order.startsWith(k),desc=order.endsWith('-')
  return `<th scope="col" class="col-${k}" aria-sort="${active?desc?'descending':'ascending':'none'}"><button data-order="${k}">${labels[k]}${active?icon('order',desc?'':'reverse'):''}</button></th>`
 }
-function table(rows){
+function table(rows,offset=0){
  return `<div class="wide-table" tabindex="0" aria-label="Film karşılaştırma tablosu"><table><caption class="sr">Film değerlendirmeleri ve IMDb puanları</caption><thead><tr><th scope="col" class="num">#</th>${heading('title')}${heading('year')}<th scope="col" class="theme">Konu</th>${keys.map(heading).join('')}<th scope="col" class="end"><span class="sr">Liste ve izleme durumu</span></th></tr></thead>
- <tbody>${rows.map((f,i)=>`<tr data-row="${f.id}"><td class="num">${i+1}</td><td class="film"><div class="film-cell">${poster(f)}<button data-details="${f.id}"><span class="cell"><strong>${f.title} ${star(f)}</strong><small><span class="miniYear">${f.year} · </span>${f.genre} · ${f.director}</small></span></button></div></td>
+ <tbody>${rows.map((f,i)=>`<tr data-row="${f.id}"><td class="num">${offset+i+1}</td><td class="film"><div class="film-cell">${poster(f)}<button data-details="${f.id}"><span class="cell"><strong>${f.title} ${star(f)}</strong><small><span class="miniYear">${f.year} · </span>${f.genre} · ${f.director} ${directorBadge(f.directorScore)}</small></span></button></div></td>
  <td class="col-year">${f.year}</td><td class="theme">${f.theme}</td>${keys.map(k=>`<td class="col-${k}">${k==='imdbRating'?imdbLink(f):k==='aiScore'?aiBadge(f):score(f,k)}</td>`).join('')}<td class="end">${controls(f)}</td></tr>`).join('')}</tbody></table></div>`
 }
 function cards(rows){
  return `<div class="cards">${rows.map(f=>`<article data-row="${f.id}"><div class="cardtop">${poster(f)}<div class="cardtxt"><button data-details="${f.id}">${f.title} ${star(f)}</button>
- <div class="meta">${f.year} · ${f.genre}</div><p>${f.director} · ${f.directorScore==null?'—':format(f.directorScore.toFixed(2))}</p><p>${f.theme}</p></div>${controls(f)}</div>${scores(f)}<div class="rating-centered">${ratingPair(f)}</div></article>`).join('')}</div>`
+ <div class="meta">${f.year} · ${f.genre}</div><p>${f.director} ${directorBadge(f.directorScore)}</p><p>${f.theme}</p></div>${controls(f)}</div>${scores(f)}<div class="rating-centered">${ratingPair(f)}</div></article>`).join('')}</div>`
 }
 function activeFilters(){
  const c=criteria, out=[]
@@ -163,7 +242,7 @@ function activeFilters(){
   let label=keys.includes(key)?labels[key]+' '+format(c[key])+'+':key==='period'?c[key]+'–'+(Number(c[key])+9):({big:'Büyük çaplı',real:'Gerçekçi',star:'Önerilenler',unseen:'İzlemediklerim'})[key]||c[key]
   out.push(`<button data-remove="${key}">${label} ${icon('x')}</button>`)
  }
- if(search)out.push(`<button data-clear-search>Arama: ${escapeText(query.value)} ${icon('x')}</button>`)
+ if(search)out.push(`<button data-clear-search>Arama: ${escapeText(appliedQuery)} ${icon('x')}</button>`)
  if(order!==DEFAULT_ORDER)out.push(`<button data-clear-sort>Sıralama: ${escapeText($('#sorting').selectedOptions[0]?.textContent||order)} ${icon('x')}</button>`)
  const compact=out.length>3; if(!compact)chipsExpanded=false;
  $('#active').innerHTML=(compact?`<button id="chipToggle" aria-expanded="${chipsExpanded}">Aktif filtreler (${out.length}) ${icon('down')}</button>`:'')+(!compact||chipsExpanded?`<div class="individual-chips">${out.join('')}</div>`:'');
@@ -177,41 +256,86 @@ function activeFilters(){
 function updateCounters(){
  $('#nsave').textContent=saved.size||''
  $('#nseen').textContent=seen.size||''
+ $('#savedCount').textContent=saved.size||''
 }
-function render(){
- syncURL()
- const style=view||(mobile.matches?'cards':'table')
- const rows=sorted()
- $('#hero').hidden=page!=='all'||!!search
+function paginationMarkup(total){
+ const pages=Math.max(1,Math.ceil(total/PAGE_SIZE))
+ const first=(resultPage-1)*PAGE_SIZE+1,last=Math.min(resultPage*PAGE_SIZE,total)
+ return '<span class="page-range">'+first+'–'+last+' / '+total+'</span><div class="page-controls">'+
+  '<button type="button" class="page-arrow" data-paginate="'+(resultPage-1)+'" aria-label="Önceki sayfa" '+(resultPage===1?'disabled':'')+'>'+icon('left')+'</button>'+
+  '<label class="page-select"><select data-page-select aria-label="Sayfaya git">'+Array.from({length:pages},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===resultPage?'selected':'')+'>'+(i+1)+' / '+pages+'</option>').join('')+'</select>'+icon('down')+'</label>'+
+  '<button type="button" class="page-arrow" data-paginate="'+(resultPage+1)+'" aria-label="Sonraki sayfa" '+(resultPage===pages?'disabled':'')+'>'+icon('right')+'</button></div>'
+}
+function render({push=false,persistState=true,keepTableScroll=false}={}){
+ const style=view||(mobile.matches?'cards':'table'),rows=sorted()
+ const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE))
+ resultPage=Math.max(1,Math.min(resultPage,pages))
+ const offset=(resultPage-1)*PAGE_SIZE,visible=rows.slice(offset,offset+PAGE_SIZE)
+ const left=keepTableScroll?$('.wide-table')?.scrollLeft||0:0
+ updateDiscovery()
+ syncURL(push)
  $('#pageTitle').textContent=pageNames[page]
  $('#total').textContent=rows.length+' film'
  $('#sorting').value=order
  $('#sortLabel').textContent=({ 'year+':'En eski','year-':'En yeni','title+':'A–Z','title-':'Z–A' })[order]||labels[order.slice(0,-1)]
  $('.sort').classList.toggle('asc',order.endsWith('+'))
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',style===b.dataset.view))
- $$('[data-page]').forEach(b=>b.setAttribute('aria-pressed',page===b.dataset.page))
+ $$('nav [data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===(page==='all'?'all':'saved')))
+ $('#listViews').hidden=page==='all'
+ $$('[data-list-page]').forEach(b=>b.setAttribute('aria-pressed',page===b.dataset.listPage))
  activeFilters();updateCounters()
  const emptyTab=(page==='saved'&&!saved.size)||(page==='seen'&&!seen.size)
  const title=emptyTab?(page==='saved'?'Listen henüz boş':'Henüz film işaretlemedin'):'Eşleşen film bulunamadı'
  const desc=emptyTab?(page==='saved'?'İzlemek istediğin filmleri yer imiyle buraya ekleyebilirsin.':'İzlediğin filmleri onay simgesiyle işaretleyebilirsin.'):'Aramayı veya seçtiğin filtreleri değiştirmeyi dene.'
- $('#results').innerHTML=rows.length?(style==='cards'?cards(rows):table(rows)):`<div class="empty">${icon(emptyTab?(page==='saved'?'mark':'seen'):'search')}<h2>${title}</h2><p>${desc}</p><button class="button outline" id="again">${emptyTab?'Arşive dön':'Aramayı ve filtreleri temizle'}</button></div>`
+ $('#results').innerHTML=rows.length?(style==='cards'?cards(visible):table(visible,offset)):'<div class="empty">'+icon(emptyTab?(page==='saved'?'mark':'seen'):'search')+'<h2>'+title+'</h2><p>'+desc+'</p><button class="button outline" id="again">'+(emptyTab?'Arşive dön':'Aramayı ve filtreleri temizle')+'</button></div>'
+ if(keepTableScroll&&$('.wide-table'))$('.wide-table').scrollLeft=left
+ for(const el of [$('#paginationTop'),$('#paginationBottom')]){
+  el.hidden=pages<=1
+  el.innerHTML=pages>1?paginationMarkup(rows.length):''
+ }
  if(!rows.length)$('#again').onclick=()=>{if(emptyTab)go('all');else resetFilters()}
+ if(persistState)persist()
 }
-function setSearchMobile(open){
- $('#searchWrap').classList.toggle('open',open)
- $('#showSearch').setAttribute('aria-expanded',open)
- $('#showSearch').innerHTML=icon(open?'x':'search')
- if(open)query.focus()
+function changeResultPage(n,trigger){
+ const max=Math.max(1,Math.ceil(sorted().length/PAGE_SIZE))
+ const next=Math.min(max,Math.max(1,Math.trunc(Number(n))||1))
+ if(next===resultPage)return
+ const fromBottom=trigger?.closest('#paginationBottom')
+ const keyboard=trigger===document.activeElement
+ resultPage=next
+ render({push:true,keepTableScroll:true})
+ if(fromBottom||$('#paginationTop').getBoundingClientRect().top<0)$('#paginationTop').scrollIntoView({block:'start',behavior:'auto'})
+ if(keyboard)$('#paginationTop [data-page-select]')?.focus({preventScroll:true})
 }
 function clearSearch(){
- query.value='';search='';$('#clearQuery').hidden=true
+ cancelSearch();query.value='';appliedQuery='';search='';resultPage=1;updateSearchHint()
+}
+function commitSearch(){
+ cancelSearch()
+ const raw=query.value.trim().slice(0,160),normalized=clean(raw)
+ const next=normalized.length>=MIN_SEARCH?normalized:''
+ const nextRaw=next?raw:''
+ updateSearchHint()
+ if(search===next&&appliedQuery===nextRaw)return
+ search=next;appliedQuery=nextRaw;resultPage=1;chipsExpanded=false
+ render()
+ if($('#catalogue').getBoundingClientRect().top<0)window.scrollTo(0,0)
+}
+function scheduleSearch(){
+ updateSearchHint();cancelSearch()
+ if(composing)return
+ if(clean(query.value).length<MIN_SEARCH){commitSearch();return}
+ searchTimer=setTimeout(commitSearch,SEARCH_DELAY)
 }
 function go(p){
- page=p; if(p==='seen')criteria.unseen=false; setSearchMobile(false)
- render();window.scrollTo(0,0);$('.quick').scrollLeft=0
+ cancelSearch();persist()
+ const next=validPage(p)
+ if(next===page)return
+ useState(next,collectionStates[next]||{})
+ render({push:true});window.scrollTo(0,0);$('.quick').scrollLeft=0
 }
 function refresh(){
- render()
+ resultPage=1;render()
  const y=$('#catalogue').getBoundingClientRect().top
  if(y<0)window.scrollBy(0,y)
 }
@@ -232,7 +356,7 @@ modal.addEventListener('click',e=>{
 })
 function details(id){
  const f=get(id)
- openPanel(`<div class="movieTop">${poster(f,true)}<div><div class="meta">${f.year} · ${f.genre}</div><h2 id="dialogTitle">${f.title} ${star(f)}</h2><p>${f.director} · Yönetmen ${f.directorScore==null?'—':format(f.directorScore.toFixed(2))}</p><small>${f.cast}</small></div></div>
+ openPanel(`<div class="movieTop">${poster(f,true)}<div><div class="meta">${f.year} · ${f.genre}</div><h2 id="dialogTitle">${f.title} ${star(f)}</h2><p>${f.director} ${directorBadge(f.directorScore)}</p><small>${f.cast}</small></div></div>
  ${scores(f)} <div class="rating-centered">${ratingPair(f)} <span class="ratings-date">29.12.2026</span></div>
  <h3>${f.theme}</h3><p>${f.story}</p><h3>İzlerken</h3><p>${f.note}</p>
  <div class="links"><span>Senaryo içi gerçekçilik: ${format(f.realism)}/10</span>
@@ -240,12 +364,12 @@ function details(id){
  currentMovie=id
 }
 function info(){
- openPanel(`<h2 id="dialogTitle">Arşiv hakkında</h2><p>${minYear}–${maxYear} arasından seçilmiş ${films.length} aksiyon, komplo, suç ve casusluk filmi. Yıl sınırı yoktur. Puanlar 10 üzerinden. Yıldızlı filmler öneri koşullarını karşılar. IMDb puanı kullanıcıların değerlendirmesidir, mavi AI puanı Kadraj’ın kendi ortalamasıdır.</p>
+ openPanel(`<h2 id="dialogTitle">Arşiv hakkında</h2><p>${minYear}–${maxYear} arasından seçilmiş ${films.length} aksiyon, komplo, suç ve casusluk filmi. Yıl sınırı yoktur. Puanlar 10 üzerinden. Yıldızlı filmler öneri koşullarını karşılar. IMDb puanı kullanıcıların değerlendirmesidir, turuncu AI puanı Kadraj’ın kendi ortalamasıdır.</p>
  <h3 class="scale">Çap</h3><p>Ekranda gördüğün olayların ne kadar geniş bir alanı ve kaç kişiyi etkilediği. “Büyük çaplı” filtresinin alt sınırı 9 puan.</p>
  <h3 class="action">Aksiyon</h3><p>Çatışmaların, takiplerin ve operasyonların yoğunluğu ile sahnelerin büyüklüğü.</p>
  <h3 class="depth">Alt metin</h3><p>Politik, kişisel ve felsefi temaların, simgelerin ve görsel anlatımın ağırlığı.</p>
- <h3>Önerilenler ve varsayılan sıralama</h3><p>${recommendationText}. Dört koşulu da sağlayan filmler yıldız alır. Varsayılan Öneri uyumu sıralaması önce bu filmleri, ardından diğerlerini AI puanı, çap, aksiyon ve gerçekçiliğin eşit ağırlıklı ortalamasına göre sıralar. Sıralama eşitliğinde AI, sonra gerçekçilik ve IMDb puanı önceliklidir.</p><h3 class="aiScore">Kadraj AI puanı</h3><p>${scoreDefinitions.aiScore} Renkler kriter gruplarını ayırt etmek içindir; AI puanı formülü değişmez.</p><h3>IMDb</h3><p>IMDb film sayfalarındaki 29.12.2026 tarihli kullanıcı puanları; zamanla değişebilir. Kadraj puanları editoryal değerlendirmedir, IMDb alt puanı değildir.</p><h3>Gerçekçilik (senaryo içi)</h3><p>${scoreDefinitions.realism} 9–10: tutarlı neden-sonuç ve karakter davranışları; 7–8: küçük kolaylıklar; 5–6: belirgin mantık boşlukları; 1–4: kendi kurallarıyla sık çelişen anlatım. Gerçekçi filtresi 7 ve üzerini gösterir.</p>
- <h3>Listeler ve görseller</h3><p>Listem ve İzlediklerim bu tarayıcıda saklanır. Öne çıkan üç kapak film temalarından esinlenerek yapay zekâyla hazırlandı. Afiş kaynaklarına film detaylarından ulaşabilirsin. Henüz afişi eklenmemiş filmlerde geçici başlık görseli kullanılır.</p>`,'about')
+ <h3>Önerilenler ve varsayılan sıralama</h3><p>${recommendationText}. Dört koşulu da sağlayan filmler yıldız alır. Varsayılan Öneri uyumu sıralaması önce bu filmleri, ardından diğerlerini AI puanı, çap, aksiyon ve gerçekçiliğin eşit ağırlıklı ortalamasına göre sıralar. Sıralama eşitliğinde AI, sonra gerçekçilik ve IMDb puanı önceliklidir.</p><h3 class="aiScore">Kadraj AI puanı</h3><p>${scoreDefinitions.aiScore} Turuncu alt metin, sinematografi, senaryo ve AI puanı aynı grubu gösterir. Çap, aksiyon ve gerçekçilik ortalamaya girmez.</p><h3>IMDb</h3><p>IMDb film sayfalarındaki 29.12.2026 tarihli kullanıcı puanları; zamanla değişebilir. Kadraj puanları editoryal değerlendirmedir, IMDb alt puanı değildir.</p><h3>Gerçekçilik (senaryo içi)</h3><p>${scoreDefinitions.realism} 9–10: tutarlı neden-sonuç ve karakter davranışları; 7–8: küçük kolaylıklar; 5–6: belirgin mantık boşlukları; 1–4: kendi kurallarıyla sık çelişen anlatım. Gerçekçi filtresi 7 ve üzerini gösterir.</p>
+ <h3>Listeler ve görseller</h3><p>Listem ve İzlediklerim bu tarayıcıda saklanır. Keşfet, izlenmemiş önerilen filmler arasından günün filmini seçer; başka film seçerek seçkiyi dolaşabilirsin. Arşiv ve Listem filtreleri, görünümü ve sayfa konumu bu tarayıcıda ayrı ayrı hatırlanır. Afiş kaynaklarına film detaylarından ulaşabilirsin. Henüz afişi eklenmemiş filmlerde geçici başlık görseli kullanılır.</p>`,'about')
 }
 $('#info').onclick=$('#footInfo').onclick=info
 function advanced(){
@@ -277,7 +401,7 @@ $('#filterButton').onclick=advanced
 function toggleMovie(id,type){
  const f=get(id),set=type==='saved'?saved:seen,add=!set.has(id)
  if(add)set.add(id);else set.delete(id)
- persist()
+ resultsCache.clear();persist()
  updateCounters()
  const focused=document.activeElement
  const buttons=$$('button[data-toggle="'+type+'"][data-id="'+id+'"]')
@@ -287,8 +411,8 @@ function toggleMovie(id,type){
   b.replaceWith(next)
   if(focused===b)next.focus({preventScroll:true})
  })
- if(type==='seen')updateFeatured()
  if(page===type||type==='seen'&&criteria.unseen)render()
+ else if(type==='seen'){updateDiscovery();persist()}
  if(!modal.open||memoryOnly)toast(memoryOnly?'Tarayıcı kayda izin vermedi. Değişiklik bu oturumda geçerli.':type==='saved'?(add?'Listeme eklendi':'Listemden çıkarıldı'):(add?'İzlendi olarak işaretlendi':'İzlendi işareti kaldırıldı'))
 }
 document.addEventListener('click',e=>{
@@ -301,8 +425,9 @@ document.addEventListener('click',e=>{
  }
  const d=b.dataset
  if(d.page)go(d.page)
- else if(d.view){view=d.view;persist();render()}
- else if(d.slide!==undefined)slide(+d.slide)
+ else if(d.listPage)go(d.listPage)
+ else if(d.paginate!==undefined)changeResultPage(d.paginate,b)
+ else if(d.view){view=d.view;render()}
  else if(d.details)details(+d.details)
  else if(d.poster)showPoster(+d.poster)
  else if(d.score)showScore(d.score)
@@ -314,26 +439,28 @@ document.addEventListener('click',e=>{
  else if(d.order){
   const k=d.order
   order=k+(order.startsWith(k)?order.endsWith('-')?'+':'-':k==='title'?'+':'-')
-  render();$('[data-order="'+k+'"]').focus({preventScroll:true})
+  resultPage=1;render();$('[data-order="'+k+'"]')?.focus({preventScroll:true})
  }
 })
-$('#logo').onclick=e=>{e.preventDefault();resetFilters();updateFeatured();go('all')}
+$('#logo').onclick=e=>{e.preventDefault();if(page!=='all')go('all');else{resetFilters();window.scrollTo(0,0)}}
 function resetFilters(){criteria=blank();order=DEFAULT_ORDER;chipsExpanded=false;clearSearch();refresh()}
 $('#clearFilters').onclick=resetFilters
 $('#sorting').onchange=e=>{order=e.target.value;refresh()}
-$('#showSearch').onclick=()=>{const open=!$('#searchWrap').classList.contains('open');if(!open){clearSearch();render()}setSearchMobile(open)}
-query.oninput=()=>{search=clean(query.value);$('#clearQuery').hidden=!query.value;render();if(window.scrollY>0)window.scrollTo(0,0)}
-query.onkeydown=e=>{if(e.key==='Enter')query.blur()}
+query.oninput=scheduleSearch
+query.oncompositionstart=()=>{composing=true;cancelSearch()}
+query.oncompositionend=()=>{composing=false;scheduleSearch()}
+query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();commitSearch();query.blur()}}
 $('#clearQuery').onclick=()=>{clearSearch();render();query.focus()}
+document.addEventListener('change',e=>{if(e.target.matches('[data-page-select]'))changeResultPage(e.target.value,e.target)})
 document.addEventListener('keydown',e=>{
  if(modal.open)return
- if(e.key==='Escape'&&(search||document.activeElement===query||$('#searchWrap').classList.contains('open'))){clearSearch();render();query.blur();setSearchMobile(false)}
+ if(e.key==='Escape'&&(query.value||document.activeElement===query)){clearSearch();render();query.blur()}
  if(e.target.matches('input,select'))return
- if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();window.scrollTo(0,0);setSearchMobile(true)}
+ if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();window.scrollTo(0,0);query.focus()}
 })
 function showDirectors(){
  const entries=Object.entries(directorScores).sort((a,b)=>(b[1].average??-1)-(a[1].average??-1)||a[0].localeCompare(b[0],'tr'))
- openPanel(`<h2 id="dialogTitle">Yönetmenler</h2><p>IMDb'de puanı doğrulanan araştırılmış uzun metraj kurmaca filmler içinden en yüksek puanlı beşinin ortalaması. Bu, tüm kariyerin eksiksiz IMDb sıralaması değildir. Kısa film, dizi, belgesel ve konser kaydı dahil edilmez. Puanlar 29.12.2026 tarihinde derlendi. Arşiv örneklemi etiketli yeni yönetmenlerde yalnızca arşivde doğrulanan filmler kullanıldı.</p><label class="director-search-label" for="directorQuery">Yönetmen ara</label><input id="directorQuery" class="director-search" type="search" placeholder="Yönetmen adı" autocomplete="off"><div class="director-list">${entries.map(([name,d])=>`<article class="director-entry"><div class="director-heading"><h3>${escapeText(name)}</h3><strong>${d.average==null?'—':format(d.average.toFixed(2))}</strong></div><small>${d.films.length}/5 film · ${d.checked} doğrulanmış aday ${d.archiveOnly?'· Arşiv örneklemi':''}</small><ol>${d.films.map(f=>`<li><a href="${f.source}" target="_blank" rel="noopener noreferrer">${escapeText(f.title)} (${f.year})</a> <b>${format(f.rating)}</b></li>`).join('')}</ol>${d.source?`<a href="${d.source}" target="_blank" rel="noopener noreferrer">IMDb kaynağı</a>`:''}<button class="button outline" data-director="${escapeText(name)}">Arşivdeki filmleri</button></article>`).join('')}</div>`,'directors')
+ openPanel(`<h2 id="dialogTitle">Yönetmenler</h2><p>IMDb'de puanı doğrulanan araştırılmış uzun metraj kurmaca filmler içinden en yüksek puanlı beşinin ortalaması. Bu, tüm kariyerin eksiksiz IMDb sıralaması değildir. Kısa film, dizi, belgesel ve konser kaydı dahil edilmez. Puanlar 29.12.2026 tarihinde derlendi. Arşiv örneklemi etiketli yeni yönetmenlerde yalnızca arşivde doğrulanan filmler kullanıldı.</p><label class="director-search-label" for="directorQuery">Yönetmen ara</label><input id="directorQuery" class="director-search" type="search" placeholder="Yönetmen adı" autocomplete="off"><div class="director-list">${entries.map(([name,d])=>`<article class="director-entry"><div class="director-heading"><h3>${escapeText(name)}</h3>${directorBadge(d.average)}</div><small>${d.films.length}/5 film · ${d.checked} doğrulanmış aday ${d.archiveOnly?'· Arşiv örneklemi':''}</small><ol>${d.films.map(f=>`<li><a href="${f.source}" target="_blank" rel="noopener noreferrer">${escapeText(f.title)} (${f.year})</a> <b>${format(f.rating)}</b></li>`).join('')}</ol>${d.source?`<a href="${d.source}" target="_blank" rel="noopener noreferrer">IMDb kaynağı</a>`:''}<button class="button outline" data-director="${escapeText(name)}">Arşivdeki filmleri</button></article>`).join('')}</div>`,'directors')
  const input=$('#directorQuery');input.addEventListener('input',()=>{const q=clean(input.value);document.querySelectorAll('.director-entry').forEach(el=>{el.hidden=!clean(el.querySelector('h3').textContent).includes(q)})})
 }
 $('#directorRanking').onclick=showDirectors
@@ -341,8 +468,29 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-director]'
 $('#back').onclick=$('#floatBack').onclick=()=>window.scrollTo({top:0,behavior:'smooth'})
 window.addEventListener('scroll',()=>{$('#floatBack').hidden=window.scrollY<450},{passive:true})
 mobile.addEventListener('change',()=>render())
-updateFeatured();render()
+render()
 
+const releaseVersion=document.querySelector('meta[name="app-version"]').content
+async function checkUpdate(){
+ const button=$('#updateButton')
+ if(button.disabled)return
+ button.disabled=true;button.setAttribute('aria-busy','true')
+ try{
+  const response=await fetch('version.json?check='+Date.now(),{cache:'no-store'})
+  if(!response.ok)throw Error('version')
+  const latest=await response.json()
+  if(typeof latest.version!=='string'||!latest.version)throw Error('version')
+  if(latest.version===releaseVersion){toast('Kadraj güncel.');return}
+  toast('Yeni sürüm yükleniyor…');persist()
+  const url=new URL(window.location.href);url.searchParams.set('v',latest.version)
+  window.location.replace(url.href)
+ }catch{
+  toast('Güncelleme kontrol edilemedi. Sayfayı yeniden yüklemeyi dene.')
+ }finally{
+  button.disabled=false;button.removeAttribute('aria-busy')
+ }
+}
+$('#updateButton').onclick=checkUpdate
 const aux=$('#auxDialog'), auxBody=$('#auxBody');
 function openAux(html){auxBody.innerHTML=html;if(!aux.open)aux.showModal();aux.scrollTop=0}
 $('#auxClose').onclick=()=>aux.close();
