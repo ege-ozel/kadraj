@@ -86,7 +86,7 @@ const films = [
   "action": 10,
   "depth": 5,
   "star": false,
-  "alias": "Kod Adı Olympus Beyaz Saray",
+  "alias": "Kod Adı Olympus Kod Adı: Olympus",
   "src": "https://www.cineman.ch/movie/2013/OlympusHasFallen/"
  },
  {
@@ -140,7 +140,7 @@ const films = [
   "action": 8,
   "depth": 10,
   "star": true,
-  "alias": "İntikam",
+  "alias": "İntikam | V for Vendetta İntikam",
   "src": "https://posteritati.com/film/8710/v-for-vendetta"
  },
  {
@@ -248,7 +248,7 @@ const films = [
   "action": 9,
   "depth": 8,
   "star": true,
-  "alias": "Swiri",
+  "alias": "Swiri | Shiri Swiri",
   "src": "https://www.imdb.com/title/tt0192657/mediaviewer/rm1439204608/"
  },
  {
@@ -302,7 +302,7 @@ const films = [
   "action": 9,
   "depth": 9,
   "star": true,
-  "alias": "İsyan",
+  "alias": "İsyan | Denge İsyan",
   "src": "https://www.primevideo.com/-/pt/detail/Equilibrium/0RZDRSPMOQGM93N5DJEGIEARO3"
  },
  {
@@ -320,7 +320,7 @@ const films = [
   "action": 7,
   "depth": 9,
   "star": true,
-  "alias": "Kızıl Ekim",
+  "alias": "Kızıl Ekim | Kızıl Ekim Avı",
   "src": "https://www.imdb.com/title/tt0099810/"
  },
  {
@@ -338,7 +338,7 @@ const films = [
   "action": 9,
   "depth": 6,
   "star": false,
-  "alias": "",
+  "alias": "Ajan Salt",
   "src": "https://www.senscritique.com/film/salt/418707"
  },
  {
@@ -356,7 +356,7 @@ const films = [
   "action": 9,
   "depth": 6,
   "star": false,
-  "alias": "Hava Kuvvetleri Bir",
+  "alias": "Hava Kuvvetleri Bir | Başkanın Uçağı Air Force One",
   "src": "https://www.ebay.com/itm/335171756886"
  },
  {
@@ -446,7 +446,7 @@ const films = [
   "action": 9,
   "depth": 8,
   "star": true,
-  "alias": "Berlin Dosyası",
+  "alias": "Berlin Dosyası | Berlin Dosyası The Berlin File",
   "src": "https://www.imdb.com/title/tt2357377/mediaviewer/rm4282434048/"
  },
  {
@@ -572,7 +572,7 @@ const films = [
   "action": 9,
   "depth": 9,
   "star": true,
-  "alias": "",
+  "alias": "Hanna",
   "src": "https://www.heyuguys.com/exclusive-clip-for-hanna/"
  },
  {
@@ -590,7 +590,7 @@ const films = [
   "action": 9,
   "depth": 9,
   "star": true,
-  "alias": "",
+  "alias": "Ronin",
   "src": "https://www.imfdb.org/wiki/Ronin"
  },
  {
@@ -698,7 +698,7 @@ const films = [
   "action": 5,
   "depth": 10,
   "star": false,
-  "alias": "",
+  "alias": "Syriana",
   "src": "https://www.themoviedb.org/movie/231-syriana/images/posters"
  },
  {
@@ -716,7 +716,7 @@ const films = [
   "action": 7,
   "depth": 9,
   "star": true,
-  "alias": "",
+  "alias": "Spartan",
   "src": "https://www.themoviedb.org/movie/11169-spartan/images/posters"
  },
  {
@@ -770,7 +770,7 @@ const films = [
   "action": 5,
   "depth": 10,
   "star": false,
-  "alias": "",
+  "alias": "Parallax Esrarı",
   "src": "https://www.filmaffinity.com/es/film172826.html"
  },
  {
@@ -842,7 +842,7 @@ const films = [
   "action": 10,
   "depth": 9,
   "star": true,
-  "alias": "Katil",
+  "alias": "Katil | The Killer Katil",
   "src": "https://www.rottentomatoes.com/m/1032434-killer"
  },
  {
@@ -860,7 +860,7 @@ const films = [
   "action": 9,
   "depth": 8,
   "star": false,
-  "alias": "Mazisi Olmayan Adam",
+  "alias": "Mazisi Olmayan Adam | Mazisi Olmayan Adam Geçmişi Olmayan Adam",
   "src": "https://www.imdb.com/title/tt1527788/mediaviewer/rm2637334272/"
  },
  {
@@ -968,7 +968,7 @@ const films = [
   "action": 5,
   "depth": 10,
   "star": false,
-  "alias": "Kiralık Katil",
+  "alias": "Kiralık Katil | The Samurai Kiralık Katil",
   "src": "https://www.delommelsegazet.be/review-le-samourai-1967/"
  },
  {
@@ -1058,7 +1058,7 @@ const films = [
   "action": 6,
   "depth": 8,
   "star": true,
-  "alias": "",
+  "alias": "39 Basamak Otuz Dokuz Basamak",
   "src": "https://www.imdb.com/title/tt0026029/",
   "posterMissing": true
  },
@@ -1077,7 +1077,7 @@ const films = [
   "action": 3,
   "depth": 9,
   "star": true,
-  "alias": "",
+  "alias": "Aşktan da Üstün",
   "src": "https://www.imdb.com/title/tt0038787/",
   "posterMissing": true
  },
@@ -1096,7 +1096,7 @@ const films = [
   "action": 4,
   "depth": 10,
   "star": true,
-  "alias": "",
+  "alias": "Üçüncü Adam",
   "src": "https://www.imdb.com/title/tt0041959/",
   "posterMissing": true
  },
@@ -1115,7 +1115,7 @@ const films = [
   "action": 7,
   "depth": 8,
   "star": true,
-  "alias": "",
+  "alias": "Gizli Teşkilat",
   "src": "https://www.imdb.com/title/tt0053125/",
   "posterMissing": true
  },
@@ -1134,7 +1134,7 @@ const films = [
   "action": 5,
   "depth": 10,
   "star": true,
-  "alias": "",
+  "alias": "Casuslara Karşı Mançuryalı Aday",
   "src": "https://www.imdb.com/title/tt0056218/",
   "posterMissing": true
  },
@@ -1153,7 +1153,7 @@ const films = [
   "action": 5,
   "depth": 9,
   "star": true,
-  "alias": "",
+  "alias": "Unutulmazlar The Finger Man",
   "src": "https://www.imdb.com/title/tt0054821/",
   "posterMissing": true
  },
@@ -1172,7 +1172,7 @@ const films = [
   "action": 3,
   "depth": 10,
   "star": true,
-  "alias": "",
+  "alias": "Mayısta Yedi Gün Mayıs'ta Yedi Gün",
   "src": "https://www.imdb.com/title/tt0058576/",
   "posterMissing": true
  },
@@ -1191,7 +1191,7 @@ const films = [
   "action": 3,
   "depth": 10,
   "star": true,
-  "alias": "",
+  "alias": "Mutlak Savaş",
   "src": "https://www.imdb.com/title/tt0058083/",
   "posterMissing": true
  },
@@ -1210,7 +1210,7 @@ const films = [
   "action": 3,
   "depth": 10,
   "star": true,
-  "alias": "",
+  "alias": "Dr. Garipaşk Doktor Garipaşk Dr Strangelove",
   "src": "https://www.imdb.com/title/tt0057012/",
   "posterMissing": true
  },
@@ -1229,7 +1229,7 @@ const films = [
   "action": 3,
   "depth": 10,
   "star": true,
-  "alias": "",
+  "alias": "Soğuktan Gelen Casus",
   "src": "https://www.imdb.com/title/tt0059749/",
   "posterMissing": true
  },
@@ -1248,7 +1248,7 @@ const films = [
   "action": 4,
   "depth": 8,
   "star": false,
-  "alias": "",
+  "alias": "Ani Tehlike Ipcress Dosyası",
   "src": "https://www.imdb.com/title/tt0059319/",
   "posterMissing": true
  },
@@ -1267,7 +1267,7 @@ const films = [
   "action": 6,
   "depth": 9,
   "star": true,
-  "alias": "",
+  "alias": "İkinci Nefes Second Breath The Second Wind",
   "src": "https://www.imdb.com/title/tt0060305/",
   "posterMissing": true
  },
@@ -1286,7 +1286,7 @@ const films = [
   "action": 9,
   "depth": 8,
   "star": true,
-  "alias": "",
+  "alias": "Casino Royale",
   "src": "https://www.imdb.com/title/tt0381061/",
   "posterMissing": true
  },
@@ -1305,7 +1305,7 @@ const films = [
   "action": 9,
   "depth": 9,
   "star": true,
-  "alias": "",
+  "alias": "Skyfall",
   "src": "https://www.imdb.com/title/tt1074638/",
   "posterMissing": true
  },
@@ -1324,7 +1324,7 @@ const films = [
   "action": 6,
   "depth": 8,
   "star": true,
-  "alias": "",
+  "alias": "Argo Operasyonu",
   "src": "https://www.imdb.com/title/tt1024648/",
   "posterMissing": true
  },
@@ -1343,9 +1343,10 @@ const films = [
   "action": 10,
   "depth": 5,
   "star": false,
-  "alias": "",
-  "src": "https://www.imdb.com/title/tt2334879/",
-  "posterMissing": true
+  "alias": "Beyaz Saray Düştü",
+  "src": "https://www.amctheatres.com/movies/white-house-down-40627",
+  "posterMissing": false,
+  "posterPath": "posters/74.jpg"
  },
  {
   "id": 75,
@@ -1362,7 +1363,7 @@ const films = [
   "action": 10,
   "depth": 8,
   "star": true,
-  "alias": "",
+  "alias": "Yarının Sınırında Live Die Repeat",
   "src": "https://www.imdb.com/title/tt1631867/",
   "posterMissing": true
  },
@@ -1381,7 +1382,7 @@ const films = [
   "action": 10,
   "depth": 8,
   "star": true,
-  "alias": "",
+  "alias": "Kaptan Amerika: Kış Askeri",
   "src": "https://www.imdb.com/title/tt1843866/",
   "posterMissing": true
  },
@@ -1400,7 +1401,7 @@ const films = [
   "action": 9,
   "depth": 7,
   "star": false,
-  "alias": "",
+  "alias": "Adalet",
   "src": "https://www.imdb.com/title/tt0455944/",
   "posterMissing": true
  },
@@ -1419,7 +1420,7 @@ const films = [
   "action": 10,
   "depth": 8,
   "star": true,
-  "alias": "",
+  "alias": "Baskın 2 The Raid 2 Berandal",
   "src": "https://www.imdb.com/title/tt2265171/",
   "posterMissing": true
  },
@@ -1438,7 +1439,7 @@ const films = [
   "action": 10,
   "depth": 7,
   "star": true,
-  "alias": "",
+  "alias": "John Wick",
   "src": "https://www.imdb.com/title/tt2911666/",
   "posterMissing": true
  },
@@ -1457,7 +1458,7 @@ const films = [
   "action": 8,
   "depth": 10,
   "star": true,
-  "alias": "",
+  "alias": "Sicario",
   "src": "https://www.imdb.com/title/tt3397884/",
   "posterMissing": true
  },
@@ -1476,7 +1477,7 @@ const films = [
   "action": 10,
   "depth": 7,
   "star": false,
-  "alias": "",
+  "alias": "Görevimiz Tehlike 5 Haydut Ulus Rogue Nation",
   "src": "https://www.imdb.com/title/tt2381249/",
   "posterMissing": true
  },
@@ -1495,7 +1496,7 @@ const films = [
   "action": 9,
   "depth": 7,
   "star": false,
-  "alias": "",
+  "alias": "Spectre",
   "src": "https://www.imdb.com/title/tt2379713/",
   "posterMissing": true
  },
@@ -1514,7 +1515,7 @@ const films = [
   "action": 3,
   "depth": 9,
   "star": true,
-  "alias": "",
+  "alias": "Casuslar Köprüsü",
   "src": "https://www.imdb.com/title/tt3682448/",
   "posterMissing": true
  },
@@ -1533,7 +1534,7 @@ const films = [
   "action": 4,
   "depth": 10,
   "star": false,
-  "alias": "",
+  "alias": "Ölüm Emri",
   "src": "https://www.imdb.com/title/tt2057392/",
   "posterMissing": true
  },
@@ -1552,7 +1553,7 @@ const films = [
   "action": 8,
   "depth": 6,
   "star": false,
-  "alias": "",
+  "alias": "Ölümcül Takip",
   "src": "https://www.imdb.com/title/tt3247714/",
   "posterMissing": true
  },
@@ -1571,7 +1572,7 @@ const films = [
   "action": 10,
   "depth": 5,
   "star": false,
-  "alias": "",
+  "alias": "Kod Adı Londra Londra Düştü",
   "src": "https://www.imdb.com/title/tt3300542/",
   "posterMissing": true
  },
@@ -1590,7 +1591,7 @@ const films = [
   "action": 9,
   "depth": 8,
   "star": false,
-  "alias": "",
+  "alias": "Jason Bourne",
   "src": "https://www.imdb.com/title/tt4196776/",
   "posterMissing": true
  },
@@ -1609,7 +1610,7 @@ const films = [
   "action": 8,
   "depth": 8,
   "star": false,
-  "alias": "",
+  "alias": "Hesaplaşma The Accountant",
   "src": "https://www.imdb.com/title/tt2140479/",
   "posterMissing": true
  },
@@ -1628,7 +1629,7 @@ const films = [
   "action": 3,
   "depth": 9,
   "star": false,
-  "alias": "",
+  "alias": "Snowden",
   "src": "https://www.imdb.com/title/tt3774114/",
   "posterMissing": true
  },
@@ -1647,7 +1648,7 @@ const films = [
   "action": 10,
   "depth": 7,
   "star": false,
-  "alias": "",
+  "alias": "13 Saat: Bingazi’nin Gizli Askerleri",
   "src": "https://www.imdb.com/title/tt4172430/",
   "posterMissing": true
  },
@@ -1666,7 +1667,7 @@ const films = [
   "action": 8,
   "depth": 9,
   "star": false,
-  "alias": "",
+  "alias": "Karanlık Görev",
   "src": "https://www.imdb.com/title/tt4914580/",
   "posterMissing": true
  },
@@ -1685,7 +1686,7 @@ const films = [
   "action": 8,
   "depth": 8,
   "star": false,
-  "alias": "",
+  "alias": "İntikam",
   "src": "https://www.imdb.com/title/tt1615160/",
   "posterMissing": true
  },
@@ -1704,7 +1705,7 @@ const films = [
   "action": 6,
   "depth": 8,
   "star": false,
-  "alias": "",
+  "alias": "Barry Seal: Kaçakçı",
   "src": "https://www.imdb.com/title/tt3532216/",
   "posterMissing": true
  },
@@ -1723,7 +1724,7 @@ const films = [
   "action": 10,
   "depth": 8,
   "star": true,
-  "alias": "",
+  "alias": "Görevimiz Tehlike 6 Yansımalar",
   "src": "https://www.imdb.com/title/tt4912910/",
   "posterMissing": true
  },
@@ -1742,7 +1743,7 @@ const films = [
   "action": 9,
   "depth": 9,
   "star": false,
-  "alias": "",
+  "alias": "Sicario 2 Soldado",
   "src": "https://www.imdb.com/title/tt5052474/",
   "posterMissing": true
  },
@@ -1761,7 +1762,7 @@ const films = [
   "action": 9,
   "depth": 6,
   "star": false,
-  "alias": "",
+  "alias": "Kod Adı: Angel Melek Düştü",
   "src": "https://www.imdb.com/title/tt6189022/",
   "posterMissing": true
  },
@@ -1780,7 +1781,7 @@ const films = [
   "action": 2,
   "depth": 10,
   "star": false,
-  "alias": "",
+  "alias": "Resmi Sırlar",
   "src": "https://www.imdb.com/title/tt5431890/",
   "posterMissing": true
  },
@@ -1799,7 +1800,7 @@ const films = [
   "action": 2,
   "depth": 10,
   "star": false,
-  "alias": "",
+  "alias": "Rapor The Report",
   "src": "https://www.imdb.com/title/tt8236336/",
   "posterMissing": true
  },
@@ -1818,7 +1819,7 @@ const films = [
   "action": 10,
   "depth": 9,
   "star": false,
-  "alias": "",
+  "alias": "Tenet",
   "src": "https://www.imdb.com/title/tt6723592/",
   "posterMissing": true
  },
@@ -1837,7 +1838,7 @@ const films = [
   "action": 4,
   "depth": 9,
   "star": false,
-  "alias": "",
+  "alias": "Kurye",
   "src": "https://www.imdb.com/title/tt8368512/",
   "posterMissing": true
  },
@@ -1856,7 +1857,7 @@ const films = [
   "action": 8,
   "depth": 9,
   "star": false,
-  "alias": "",
+  "alias": "Mogadişu’dan Kaçış Mogadisyu",
   "src": "https://www.imdb.com/title/tt14810692/",
   "posterMissing": true
  },
@@ -1875,7 +1876,7 @@ const films = [
   "action": 10,
   "depth": 8,
   "star": false,
-  "alias": "",
+  "alias": "Ölmek İçin Zaman Yok",
   "src": "https://www.imdb.com/title/tt2382320/",
   "posterMissing": true
  },
@@ -1894,7 +1895,7 @@ const films = [
   "action": 10,
   "depth": 6,
   "star": false,
-  "alias": "",
+  "alias": "The Gray Man Gri Adam",
   "src": "https://www.imdb.com/title/tt1649418/",
   "posterMissing": true
  },
@@ -1913,7 +1914,7 @@ const films = [
   "action": 10,
   "depth": 8,
   "star": true,
-  "alias": "",
+  "alias": "John Wick 4",
   "src": "https://www.imdb.com/title/tt10366206/",
   "posterMissing": true
  },
@@ -1932,7 +1933,7 @@ const films = [
   "action": 10,
   "depth": 8,
   "star": true,
-  "alias": "",
+  "alias": "Görevimiz Tehlike 7 Ölümcül Hesaplaşma Birinci Bölüm",
   "src": "https://www.imdb.com/title/tt9603212/",
   "posterMissing": true
  },
@@ -1951,7 +1952,7 @@ const films = [
   "action": 6,
   "depth": 9,
   "star": false,
-  "alias": "",
+  "alias": "The Killer Katil",
   "src": "https://www.imdb.com/title/tt1136617/",
   "posterMissing": true
  },
@@ -1970,7 +1971,7 @@ const films = [
   "action": 8,
   "depth": 9,
   "star": false,
-  "alias": "",
+  "alias": "İç Savaş",
   "src": "https://www.imdb.com/title/tt17279496/",
   "posterMissing": true
  },
@@ -1989,7 +1990,7 @@ const films = [
   "action": 8,
   "depth": 9,
   "star": false,
-  "alias": "",
+  "alias": "Rebel Ridge",
   "src": "https://www.imdb.com/title/tt11301886/",
   "posterMissing": true
  },
@@ -2008,7 +2009,7 @@ const films = [
   "action": 4,
   "depth": 8,
   "star": false,
-  "alias": "",
+  "alias": "Kara Torba Operasyonu",
   "src": "https://www.imdb.com/title/tt30988739/",
   "posterMissing": true
  },
@@ -2027,7 +2028,7 @@ const films = [
   "action": 8,
   "depth": 7,
   "star": false,
-  "alias": "",
+  "alias": "Amatör The Amateur",
   "src": "https://www.imdb.com/title/tt0899043/",
   "posterMissing": true
  },
@@ -2046,7 +2047,7 @@ const films = [
   "action": 10,
   "depth": 7,
   "star": false,
-  "alias": "",
+  "alias": "Balerin Ballerina John Wick",
   "src": "https://www.imdb.com/title/tt7181546/",
   "posterMissing": true
  },
@@ -2065,7 +2066,7 @@ const films = [
   "action": 10,
   "depth": 8,
   "star": false,
-  "alias": "",
+  "alias": "Görevimiz Tehlike 8 Son Hesaplaşma",
   "src": "https://www.imdb.com/title/tt9603208/",
   "posterMissing": true
  },
@@ -2084,7 +2085,7 @@ const films = [
   "action": 3,
   "depth": 9,
   "star": false,
-  "alias": "",
+  "alias": "A House of Dynamite Dinamit Evi",
   "src": "https://www.imdb.com/title/tt32376165/",
   "posterMissing": true
  },
@@ -2103,7 +2104,7 @@ const films = [
   "action": 8,
   "depth": 7,
   "star": false,
-  "alias": "",
+  "alias": "Humint",
   "src": "https://www.imdb.com/title/tt32606470/",
   "posterMissing": true
  },
@@ -2122,8 +2123,8 @@ const films = [
   "action": 9,
   "depth": 6,
   "star": false,
-  "alias": "",
+  "alias": "Sığınak",
   "src": "https://www.imdb.com/title/tt32357218/",
   "posterMissing": true
  }
-];
+]
