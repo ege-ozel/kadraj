@@ -25,14 +25,20 @@ $$('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon))
 const format=n=>String(n).replace('.',',')
 const clean=str=>str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
 const editorialKeys=['depth','cinema','script']
+const DEFAULT_ORDER='recommendationScore-'
+const recommendationLimits={aiScore:8,scale:7,action:6,realism:7}
+const recommendationText='AI ≥ 8 · Çap ≥ 7 · Aksiyon ≥ 6 · Gerçekçilik ≥ 7'
+const isRecommended=f=>Object.entries(recommendationLimits).every(([k,min])=>f[k]>=min)
+const recommendationScore=f=>(f.aiScore+f.scale+f.action+f.realism)/4
+const recommendationCompare=(a,b)=>Number(b.recommended)-Number(a.recommended)||b.recommendationScore-a.recommendationScore||b.aiScore-a.aiScore||b.realism-a.realism||b.imdbRating-a.imdbRating||a.id-b.id
 const keys=['scale','action','depth','cinema','script','realism','imdbRating','aiScore']
-const labels={scale:'Çap',action:'Aksiyon',depth:'Alt metin',cinema:'Sinematografi',script:'Senaryo',realism:'Gerçekçilik',imdbRating:'IMDb',aiScore:'AI puanı',directorScore:'Yönetmen puanı',director:'Yönetmen',title:'Film',year:'Yıl'}
+const labels={scale:'Çap',action:'Aksiyon',depth:'Alt metin',cinema:'Sinematografi',script:'Senaryo',realism:'Gerçekçilik',imdbRating:'IMDb',aiScore:'AI puanı',recommendationScore:'Öneri uyumu',directorScore:'Yönetmen puanı',director:'Yönetmen',title:'Film',year:'Yıl'}
 const pageNames={all:'Film arşivi',saved:'Listem',seen:'İzlediklerim'}
 const get=id=>films[id-1]
 const minYear=Math.min(...films.map(f=>f.year)), maxYear=Math.max(...films.map(f=>f.year))
 const periods=[...new Set(films.map(f=>Math.floor(f.year/10)*10))].sort((a,b)=>a-b)
 const scoreDefinitions={aiScore:'Kadraj AI puanı, alt metin, sinematografi ve senaryonun eşit ağırlıklı ortalamasıdır. Çap, aksiyon, gerçekçilik ve IMDb bu ortalamaya dahil değildir.',scale:'Olayların coğrafi, toplumsal ve kurumsal etki alanı.',action:'Aksiyonun yoğunluğu, çeşitliliği ve sahne ölçeği.',depth:'Politik, kişisel ve felsefi alt metinlerin derinliği.',cinema:'Kadraj, ışık, renk, kamera hareketleri ve görsel anlatımın niteliği.',script:'Dramatik yapı, karakter gelişimi, diyalog, tempo ve anlatımın niteliği.',realism:'Filmin kendi kurduğu dünya içinde olayların neden-sonuç ilişkisi, karakterlerin motivasyonları, kuralların sürekliliği ve sonuçların inandırıcılığı. Gerçek hayatta mümkün olup olmaması puanlanmaz.'}
-films.forEach(f=>{Object.assign(f,imdbRatings[f.id]);[f.cinema,f.script,f.realism]=editorialRatings[f.id-1];f.directorScore=directorScores[f.director]?.average??null;f.aiScore=Math.round(editorialKeys.reduce((sum,k)=>sum+f[k],0)/editorialKeys.length*10)/10;f.search=clean([f.title,f.year,f.director,f.alias,f.cast,f.genre,f.theme,f.story,f.note].join(' '))})
+films.forEach(f=>{Object.assign(f,imdbRatings[f.id]);[f.cinema,f.script,f.realism]=editorialRatings[f.id-1];f.directorScore=directorScores[f.director]?.average??null;f.aiScore=Math.round(editorialKeys.reduce((sum,k)=>sum+f[k],0)/editorialKeys.length*10)/10;f.recommended=isRecommended(f);f.recommendationScore=recommendationScore(f);f.search=clean([f.title,f.year,f.director,f.alias,f.cast,f.genre,f.theme,f.story,f.note].join(' '))})
 const exactTitleIndex=new Map()
 for(const f of films){
  for(const t of [f.title,...(f.alias||'').split('|')].map(clean).filter(Boolean)){
@@ -47,7 +53,7 @@ try{personal=JSON.parse(localStorage.getItem(storage))||{}}catch{memoryOnly=true
 const saved=new Set(personal.saved||[]), seen=new Set(personal.seen||[])
 const blank=()=>({big:false,real:false,star:false,unseen:false,genre:'',director:'',period:'',scale:0,action:0,depth:0,cinema:0,script:0,realism:0,imdbRating:0,aiScore:0})
 let chipsExpanded=false;
-let criteria=blank(), page='all', order='scale-', view=personal.view||'', search='', currentMovie=0
+let criteria=blank(), page='all', order=DEFAULT_ORDER, view=personal.view||'', search='', currentMovie=0
 const query=$('#query'),modal=$('#modal'), body=$('#modalBody')
 const urlFields=['q','page','sort','view',...Object.keys(blank())]
 function restoreURL(){
@@ -64,7 +70,7 @@ function restoreURL(){
  if(page==='seen')c.unseen=false
  criteria=c
  const validSort=[...$('#sorting').options].map(o=>o.value)
- order=validSort.includes(p.get('sort'))?p.get('sort'):'scale-'
+ order=validSort.includes(p.get('sort'))?p.get('sort'):DEFAULT_ORDER
  view=['cards','table'].includes(p.get('view'))?p.get('view'):(personal.view||'')
  query.value=p.get('q')||'';search=clean(query.value)
  $('#clearQuery').hidden=!query.value
@@ -75,7 +81,7 @@ function syncURL(){
  urlFields.forEach(k=>p.delete(k))
  if(query.value.trim())p.set('q',query.value.trim())
  if(page!=='all')p.set('page',page)
- if(order!=='scale-')p.set('sort',order)
+ if(order!==DEFAULT_ORDER)p.set('sort',order)
  if(view)p.set('view',view)
  for(const [k,v] of Object.entries(criteria))if(v)p.set(k,typeof v==='boolean'?'1':String(v))
  if(url.href!==window.location.href)history.replaceState(history.state,'',url.href)
@@ -87,13 +93,15 @@ const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const toast=(s)=>{const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2500)}
 function matches(f,c=criteria){
  return (page==='all'||(page==='seen'?seen:saved).has(f.id))&&
- (!c.big||f.scale>=9)&&(!c.star||f.star)&&(!c.real||f.realism>=7)&&(!c.unseen||!seen.has(f.id))&&
+ (!c.big||f.scale>=9)&&(!c.star||f.recommended)&&(!c.real||f.realism>=7)&&(!c.unseen||!seen.has(f.id))&&
  (!c.genre||f.genre===c.genre)&&(!c.director||f.director===c.director)&&(!c.period||f.year>=Number(c.period)&&f.year<Number(c.period)+10)&&
  keys.every(k=>f[k]>=c[k])&&(!search||(exactTitleIndex.has(search)?exactTitleIndex.get(search).has(f.id):search.split(' ').every(w=>f.search.includes(w))))
 }
 function sorted(){
  const key=order.slice(0,-1), d=order.endsWith('-')?-1:1
- return films.filter(f=>matches(f)).sort((a,b)=>d*(key==='title'||key==='director'?a[key].localeCompare(b[key],'tr'):(a[key]??-1)-(b[key]??-1))||a.id-b.id)
+ const rows=films.filter(f=>matches(f))
+ if(key==='recommendationScore')return rows.sort(recommendationCompare)
+ return rows.sort((a,b)=>d*(key==='title'||key==='director'?a[key].localeCompare(b[key],'tr'):(a[key]??-1)-(b[key]??-1))||a.id-b.id)
 }
 function action(f,type,full=false,hero=false){
  const mark=type==='saved',on=(mark?saved:seen).has(f.id)
@@ -129,7 +137,7 @@ function poster(f,detail=false){
  const visual=f.posterMissing?`<span class="poster placeholder-poster" aria-hidden="true"><small>${f.year}</small><b>${escapeText(f.title)}</b></span>`:`<img ${detail?'':'loading="lazy"'} class="poster" width="88" height="132" src="${f.posterPath||'posters/'+f.id+'.webp'}" alt="${detail?escapeText(f.title+' afişi'):''}">`;
  return `<button type="button" class="poster-button" data-poster="${f.id}" aria-label="${escapeText(f.title)} görselini büyüt">${visual}</button>`
 }
-const star=f=>f.star?`<span class="pick" title="Önerilen film" role="img" aria-label="Önerilen">${icon('star')}</span>`:''
+const star=f=>f.recommended?`<span class="pick" title="Önerilen · ${recommendationText}" role="img" aria-label="Önerilen">${icon('star')}</span>`:''
 const score=(f,k)=>`<button type="button" data-score="${k}" class="score ${k}" aria-label="${labels[k]} ${format(f[k])} / 10"><span>${labels[k]}</span><strong>${format(f[k])}</strong><i><u style="width:${f[k]*10}%"></u></i></button>`
 const scores=f=>`<div class="scores">${keys.filter(k=>!['imdbRating','aiScore'].includes(k)).map(k=>score(f,k)).join('')}</div>`
 const imdbLink=f=>`<a data-imdb="${f.id}" class="imdb-link" href="${f.imdbUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escapeText(f.title)} IMDb sayfası">IMDb <strong>${format(f.imdbRating)}</strong></a>`
@@ -156,7 +164,7 @@ function activeFilters(){
   out.push(`<button data-remove="${key}">${label} ${icon('x')}</button>`)
  }
  if(search)out.push(`<button data-clear-search>Arama: ${escapeText(query.value)} ${icon('x')}</button>`)
- if(order!=='scale-')out.push(`<button data-clear-sort>Sıralama: ${escapeText($('#sorting').selectedOptions[0]?.textContent||order)} ${icon('x')}</button>`)
+ if(order!==DEFAULT_ORDER)out.push(`<button data-clear-sort>Sıralama: ${escapeText($('#sorting').selectedOptions[0]?.textContent||order)} ${icon('x')}</button>`)
  const compact=out.length>3; if(!compact)chipsExpanded=false;
  $('#active').innerHTML=(compact?`<button id="chipToggle" aria-expanded="${chipsExpanded}">Aktif filtreler (${out.length}) ${icon('down')}</button>`:'')+(!compact||chipsExpanded?`<div class="individual-chips">${out.join('')}</div>`:'');
  if(compact)$('#chipToggle').onclick=()=>{chipsExpanded=!chipsExpanded;activeFilters();$('#chipToggle')?.focus({preventScroll:true})}
@@ -164,7 +172,7 @@ function activeFilters(){
  $('#directorRanking').classList.toggle('selected',!!c.director)
  $('#filtercount').hidden=!out.length
  $('#filtercount').textContent=out.length
- $('#reset').setAttribute('aria-pressed',!Object.values(c).some(Boolean)&&!search&&order==='scale-')
+ $('#reset').setAttribute('aria-pressed',!Object.values(c).some(Boolean)&&!search&&order===DEFAULT_ORDER)
  $$('[data-filter]').forEach(b=>{b.setAttribute('aria-pressed',!!c[b.dataset.filter]);b.disabled=page==='seen'&&b.dataset.filter==='unseen'})
 }
 function updateCounters(){
@@ -233,11 +241,11 @@ function details(id){
  currentMovie=id
 }
 function info(){
- openPanel(`<h2 id="dialogTitle">Arşiv hakkında</h2><p>${minYear}–${maxYear} arasından seçilmiş ${films.length} aksiyon, komplo, suç ve casusluk filmi. Yıl sınırı yoktur. Puanlar 10 üzerinden. Yıldızlı filmler öncelikli öneriler; IMDb puanı kullanıcıların değerlendirmesidir, turuncu AI puanı Kadraj’ın kendi ortalamasıdır.</p>
+ openPanel(`<h2 id="dialogTitle">Arşiv hakkında</h2><p>${minYear}–${maxYear} arasından seçilmiş ${films.length} aksiyon, komplo, suç ve casusluk filmi. Yıl sınırı yoktur. Puanlar 10 üzerinden. Yıldızlı filmler öneri koşullarını karşılar. IMDb puanı kullanıcıların değerlendirmesidir, turuncu AI puanı Kadraj’ın kendi ortalamasıdır.</p>
  <h3 class="scale">Çap</h3><p>Ekranda gördüğün olayların ne kadar geniş bir alanı ve kaç kişiyi etkilediği. “Büyük çaplı” filtresinin alt sınırı 9 puan.</p>
  <h3 class="action">Aksiyon</h3><p>Çatışmaların, takiplerin ve operasyonların yoğunluğu ile sahnelerin büyüklüğü.</p>
  <h3 class="depth">Alt metin</h3><p>Politik, kişisel ve felsefi temaların, simgelerin ve görsel anlatımın ağırlığı.</p>
- <h3 class="aiScore">Kadraj AI puanı</h3><p>${scoreDefinitions.aiScore} Turuncu işaretlenen üç kriter ortalamaya eşit ağırlıkla katılır.</p><h3>IMDb</h3><p>IMDb film sayfalarındaki 29.12.2026 tarihli kullanıcı puanları; zamanla değişebilir. Kadraj puanları editoryal değerlendirmedir, IMDb alt puanı değildir.</p><h3>Gerçekçilik (senaryo içi)</h3><p>${scoreDefinitions.realism} 9–10: tutarlı neden-sonuç ve karakter davranışları; 7–8: küçük kolaylıklar; 5–6: belirgin mantık boşlukları; 1–4: kendi kurallarıyla sık çelişen anlatım. Gerçekçi filtresi 7 ve üzerini gösterir.</p>
+ <h3>Önerilenler ve varsayılan sıralama</h3><p>${recommendationText}. Dört koşulu da sağlayan filmler yıldız alır. Varsayılan Öneri uyumu sıralaması önce bu filmleri, ardından diğerlerini AI puanı, çap, aksiyon ve gerçekçiliğin eşit ağırlıklı ortalamasına göre sıralar. Sıralama eşitliğinde AI, sonra gerçekçilik ve IMDb puanı önceliklidir.</p><h3 class="aiScore">Kadraj AI puanı</h3><p>${scoreDefinitions.aiScore} Renkler kriter gruplarını ayırt etmek içindir; AI puanı formülü değişmez.</p><h3>IMDb</h3><p>IMDb film sayfalarındaki 29.12.2026 tarihli kullanıcı puanları; zamanla değişebilir. Kadraj puanları editoryal değerlendirmedir, IMDb alt puanı değildir.</p><h3>Gerçekçilik (senaryo içi)</h3><p>${scoreDefinitions.realism} 9–10: tutarlı neden-sonuç ve karakter davranışları; 7–8: küçük kolaylıklar; 5–6: belirgin mantık boşlukları; 1–4: kendi kurallarıyla sık çelişen anlatım. Gerçekçi filtresi 7 ve üzerini gösterir.</p>
  <h3>Listeler ve görseller</h3><p>Listem ve İzlediklerim bu tarayıcıda saklanır. Öne çıkan üç kapak film temalarından esinlenerek yapay zekâyla hazırlandı. Afiş kaynaklarına film detaylarından ulaşabilirsin. Henüz afişi eklenmemiş filmlerde geçici başlık görseli kullanılır.</p>`,'about')
 }
 $('#info').onclick=$('#footInfo').onclick=info
@@ -300,7 +308,7 @@ document.addEventListener('click',e=>{
  else if(d.poster)showPoster(+d.poster)
  else if(d.score)showScore(d.score)
  else if(d.clearSearch!==undefined){clearSearch();refresh()}
- else if(d.clearSort!==undefined){order='scale-';refresh()}
+ else if(d.clearSort!==undefined){order=DEFAULT_ORDER;refresh()}
  else if(d.toggle)toggleMovie(+d.id,d.toggle)
  else if(d.filter){criteria[d.filter]=!criteria[d.filter];refresh()}
  else if(d.remove){criteria[d.remove]=blank()[d.remove];refresh()}
@@ -311,7 +319,7 @@ document.addEventListener('click',e=>{
  }
 })
 $('#logo').onclick=e=>{e.preventDefault();resetFilters();updateFeatured();go('all')}
-function resetFilters(){criteria=blank();order='scale-';chipsExpanded=false;clearSearch();refresh()}
+function resetFilters(){criteria=blank();order=DEFAULT_ORDER;chipsExpanded=false;clearSearch();refresh()}
 $('#reset').onclick=$('#clearFilters').onclick=resetFilters
 $('#sorting').onchange=e=>{order=e.target.value;refresh()}
 $('#showSearch').onclick=()=>{const open=!$('#searchWrap').classList.contains('open');if(!open){clearSearch();render()}setSearchMobile(open)}

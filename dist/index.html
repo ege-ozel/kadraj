@@ -7,7 +7,7 @@
 <meta name="description" content="1935–2026 arasından 115 aksiyon, casusluk ve komplo filmini IMDb ve Kadraj değerlendirmelerine göre karşılaştır.">
 <link rel="icon" href="mark.svg"><link rel="preload" href="1.webp" as="image">
 <link rel="preload" href="fonts/display.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=3fa481f">
+<link rel="stylesheet" href="style.css?v=recommendations-1">
 </head>
 <body>
 <header class="topbar"><div class="wrap topinner">
@@ -36,8 +36,8 @@
 <div class="collectionTop"><div class="heading"><h1 id="pageTitle">Film arşivi</h1><span aria-live="polite" id="total"></span></div>
 <div class="controls">
 <button class="filterButton box" id="filterButton"><i data-icon="sliders"></i><span>Filtrele</span><b id="filtercount" hidden></b></button>
-<label class="sort box"><i data-icon="sort"></i><span id="sortLabel">Çap</span><i data-icon="down"></i><select aria-label="Filmleri sırala" id="sorting">
-<option value="scale-">Çap · Yüksekten düşüğe</option><option value="scale+">Çap · Düşükten yükseğe</option>
+<label class="sort box"><i data-icon="sort"></i><span id="sortLabel">Öneri uyumu</span><i data-icon="down"></i><select aria-label="Filmleri sırala" id="sorting">
+<option value="recommendationScore-">Öneri uyumu · Varsayılan</option><option value="scale-">Çap · Yüksekten düşüğe</option><option value="scale+">Çap · Düşükten yükseğe</option>
 <option value="action-">Aksiyon · Yüksekten düşüğe</option><option value="action+">Aksiyon · Düşükten yükseğe</option>
 <option value="depth-">Alt metin · Yüksekten düşüğe</option><option value="depth+">Alt metin · Düşükten yükseğe</option>
 <option value="imdbRating-">IMDb · Yüksekten düşüğe</option><option value="imdbRating+">IMDb · Düşükten yükseğe</option><option value="aiScore-">AI puanı · Yüksekten düşüğe</option><option value="aiScore+">AI puanı · Düşükten yükseğe</option><option value="cinema-">Sinematografi · Yüksekten düşüğe</option><option value="cinema+">Sinematografi · Düşükten yükseğe</option><option value="script-">Senaryo · Yüksekten düşüğe</option><option value="script+">Senaryo · Düşükten yükseğe</option><option value="realism-">Gerçekçilik · Yüksekten düşüğe</option><option value="realism+">Gerçekçilik · Düşükten yükseğe</option><option value="directorScore-">Yönetmen puanı · Yüksekten düşüğe</option><option value="directorScore+">Yönetmen puanı · Düşükten yükseğe</option><option value="director+">Yönetmen adı · A–Z</option><option value="director-">Yönetmen adı · Z–A</option><option value="year-">En yeni</option><option value="year+">En eski</option>
@@ -52,7 +52,7 @@
 <button id="directorRanking"><i data-icon="list"></i>Yönetmenler</button>
 <button data-filter="big"><i data-icon="expand"></i>Büyük çaplı</button>
 <button data-filter="real"><i data-icon="target"></i>Gerçekçi</button>
-<button data-filter="star"><i data-icon="star"></i>Önerilenler</button>
+<button data-filter="star" title="AI ≥ 8 · Çap ≥ 7 · Aksiyon ≥ 6 · Gerçekçilik ≥ 7"><i data-icon="star"></i>Önerilenler</button>
 <button data-filter="unseen"><i data-icon="eyeOff"></i>İzlemediklerim</button>
 </div><div class="filter-chips"><div id="active"></div><button class="button outline" id="clearFilters" hidden><i data-icon="x"></i>Filtreleri temizle</button></div>
 <div id="results"></div>
@@ -63,5 +63,5 @@
 <dialog id="auxDialog" aria-labelledby="auxTitle"><button id="auxClose" class="icon" aria-label="Kapat"><i data-icon="x"></i></button><div id="auxBody"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Film arşivini açmak için tarayıcında JavaScript’i etkinleştir.</noscript>
-<script src="films.js?v=25856c3"></script><script src="ratings.js"></script><script src="directors.js"></script><script src="app.js?v=25856c3"></script>
+<script src="films.js?v=25856c3"></script><script src="ratings.js"></script><script src="directors.js"></script><script src="app.js?v=recommendations-1"></script>
 </body></html>
