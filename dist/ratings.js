@@ -1599,6 +1599,456 @@ const imdbRatings = {
     "imdbId": "tt27811040",
     "imdbRating": 6.6,
     "imdbUrl": "https://www.imdb.com/title/tt27811040/"
+  },
+  "321": {
+    "imdbId": "tt7888964",
+    "imdbRating": 7.3,
+    "imdbUrl": "https://www.imdb.com/title/tt7888964/"
+  },
+  "322": {
+    "imdbId": "tt28996126",
+    "imdbRating": 6.3,
+    "imdbUrl": "https://www.imdb.com/title/tt28996126/"
+  },
+  "323": {
+    "imdbId": "tt15314262",
+    "imdbRating": 6.3,
+    "imdbUrl": "https://www.imdb.com/title/tt15314262/"
+  },
+  "324": {
+    "imdbId": "tt12593682",
+    "imdbRating": 7.3,
+    "imdbUrl": "https://www.imdb.com/title/tt12593682/"
+  },
+  "325": {
+    "imdbId": "tt1638355",
+    "imdbRating": 7.2,
+    "imdbUrl": "https://www.imdb.com/title/tt1638355/"
+  },
+  "326": {
+    "imdbId": "tt2406566",
+    "imdbRating": 6.7,
+    "imdbUrl": "https://www.imdb.com/title/tt2406566/"
+  },
+  "327": {
+    "imdbId": "tt2873282",
+    "imdbRating": 6.6,
+    "imdbUrl": "https://www.imdb.com/title/tt2873282/"
+  },
+  "328": {
+    "imdbId": "tt7456310",
+    "imdbRating": 6.7,
+    "imdbUrl": "https://www.imdb.com/title/tt7456310/"
+  },
+  "329": {
+    "imdbId": "tt1506999",
+    "imdbRating": 5.8,
+    "imdbUrl": "https://www.imdb.com/title/tt1506999/"
+  },
+  "330": {
+    "imdbId": "tt5177120",
+    "imdbRating": 6.8,
+    "imdbUrl": "https://www.imdb.com/title/tt5177120/"
+  },
+  "331": {
+    "imdbId": "tt0985699",
+    "imdbRating": 7.1,
+    "imdbUrl": "https://www.imdb.com/title/tt0985699/"
+  },
+  "332": {
+    "imdbId": "tt4190530",
+    "imdbRating": 7.2,
+    "imdbUrl": "https://www.imdb.com/title/tt4190530/"
+  },
+  "333": {
+    "imdbId": "tt1034303",
+    "imdbRating": 7.1,
+    "imdbUrl": "https://www.imdb.com/title/tt1034303/"
+  },
+  "334": {
+    "imdbId": "tt5208252",
+    "imdbRating": 6.6,
+    "imdbUrl": "https://www.imdb.com/title/tt5208252/"
+  },
+  "335": {
+    "imdbId": "tt1879016",
+    "imdbRating": 6.6,
+    "imdbUrl": "https://www.imdb.com/title/tt1879016/"
+  },
+  "336": {
+    "imdbId": "tt7475578",
+    "imdbRating": 6.8,
+    "imdbUrl": "https://www.imdb.com/title/tt7475578/"
+  },
+  "337": {
+    "imdbId": "tt0272020",
+    "imdbRating": 7,
+    "imdbUrl": "https://www.imdb.com/title/tt0272020/"
+  },
+  "338": {
+    "imdbId": "tt1535109",
+    "imdbRating": 7.8,
+    "imdbUrl": "https://www.imdb.com/title/tt1535109/"
+  },
+  "339": {
+    "imdbId": "tt0118883",
+    "imdbRating": 6.7,
+    "imdbUrl": "https://www.imdb.com/title/tt0118883/"
+  },
+  "340": {
+    "imdbId": "tt0137363",
+    "imdbRating": 7.2,
+    "imdbUrl": "https://www.imdb.com/title/tt0137363/"
+  },
+  "341": {
+    "imdbId": "tt0119174",
+    "imdbRating": 7.7,
+    "imdbUrl": "https://www.imdb.com/title/tt0119174/"
+  },
+  "342": {
+    "imdbId": "tt0118548",
+    "imdbRating": 6.7,
+    "imdbUrl": "https://www.imdb.com/title/tt0118548/"
+  },
+  "343": {
+    "imdbId": "tt0119731",
+    "imdbRating": 6.1,
+    "imdbUrl": "https://www.imdb.com/title/tt0119731/"
+  },
+  "344": {
+    "imdbId": "tt0144214",
+    "imdbRating": 6.4,
+    "imdbUrl": "https://www.imdb.com/title/tt0144214/"
+  },
+  "345": {
+    "imdbId": "tt0109446",
+    "imdbRating": 6.7,
+    "imdbUrl": "https://www.imdb.com/title/tt0109446/"
+  },
+  "346": {
+    "imdbId": "tt0104257",
+    "imdbRating": 7.8,
+    "imdbUrl": "https://www.imdb.com/title/tt0104257/"
+  },
+  "347": {
+    "imdbId": "tt0488120",
+    "imdbRating": 7.2,
+    "imdbUrl": "https://www.imdb.com/title/tt0488120/"
+  },
+  "348": {
+    "imdbId": "tt1189340",
+    "imdbRating": 7.3,
+    "imdbUrl": "https://www.imdb.com/title/tt1189340/"
+  },
+  "349": {
+    "imdbId": "tt0049470",
+    "imdbRating": 7.4,
+    "imdbUrl": "https://www.imdb.com/title/tt0049470/"
+  },
+  "350": {
+    "imdbId": "tt0032484",
+    "imdbRating": 7.4,
+    "imdbUrl": "https://www.imdb.com/title/tt0032484/"
+  },
+  "351": {
+    "imdbId": "tt0035279",
+    "imdbRating": 7.1,
+    "imdbUrl": "https://www.imdb.com/title/tt0035279/"
+  },
+  "352": {
+    "imdbId": "tt0030341",
+    "imdbRating": 7.7,
+    "imdbUrl": "https://www.imdb.com/title/tt0030341/"
+  },
+  "353": {
+    "imdbId": "tt0061107",
+    "imdbRating": 6.6,
+    "imdbUrl": "https://www.imdb.com/title/tt0061107/"
+  },
+  "354": {
+    "imdbId": "tt0064040",
+    "imdbRating": 8.1,
+    "imdbUrl": "https://www.imdb.com/title/tt0064040/"
+  },
+  "355": {
+    "imdbId": "tt0065531",
+    "imdbRating": 7.9,
+    "imdbUrl": "https://www.imdb.com/title/tt0065531/"
+  },
+  "356": {
+    "imdbId": "tt0048021",
+    "imdbRating": 8.1,
+    "imdbUrl": "https://www.imdb.com/title/tt0048021/"
+  },
+  "357": {
+    "imdbId": "tt0049406",
+    "imdbRating": 7.9,
+    "imdbUrl": "https://www.imdb.com/title/tt0049406/"
+  },
+  "358": {
+    "imdbId": "tt0042208",
+    "imdbRating": 7.8,
+    "imdbUrl": "https://www.imdb.com/title/tt0042208/"
+  },
+  "359": {
+    "imdbId": "tt0052311",
+    "imdbRating": 7.9,
+    "imdbUrl": "https://www.imdb.com/title/tt0052311/"
+  },
+  "360": {
+    "imdbId": "tt0071315",
+    "imdbRating": 8.1,
+    "imdbUrl": "https://www.imdb.com/title/tt0071315/"
+  },
+  "361": {
+    "imdbId": "tt0070077",
+    "imdbRating": 7.4,
+    "imdbUrl": "https://www.imdb.com/title/tt0070077/"
+  },
+  "362": {
+    "imdbId": "tt0068638",
+    "imdbRating": 7.3,
+    "imdbUrl": "https://www.imdb.com/title/tt0068638/"
+  },
+  "363": {
+    "imdbId": "tt0077474",
+    "imdbRating": 7.1,
+    "imdbUrl": "https://www.imdb.com/title/tt0077474/"
+  },
+  "364": {
+    "imdbId": "tt0090180",
+    "imdbRating": 7.3,
+    "imdbUrl": "https://www.imdb.com/title/tt0090180/"
+  },
+  "365": {
+    "imdbId": "tt0106519",
+    "imdbRating": 7.9,
+    "imdbUrl": "https://www.imdb.com/title/tt0106519/"
+  },
+  "366": {
+    "imdbId": "tt0086250",
+    "imdbRating": 8.3,
+    "imdbUrl": "https://www.imdb.com/title/tt0086250/"
+  },
+  "367": {
+    "imdbId": "tt0099685",
+    "imdbRating": 8.7,
+    "imdbUrl": "https://www.imdb.com/title/tt0099685/"
+  },
+  "368": {
+    "imdbId": "tt0112641",
+    "imdbRating": 8.2,
+    "imdbUrl": "https://www.imdb.com/title/tt0112641/"
+  },
+  "369": {
+    "imdbId": "tt0068646",
+    "imdbRating": 9.2,
+    "imdbUrl": "https://www.imdb.com/title/tt0068646/"
+  },
+  "370": {
+    "imdbId": "tt0071562",
+    "imdbRating": 9,
+    "imdbUrl": "https://www.imdb.com/title/tt0071562/"
+  },
+  "371": {
+    "imdbId": "tt0765443",
+    "imdbRating": 7.6,
+    "imdbUrl": "https://www.imdb.com/title/tt0765443/"
+  },
+  "372": {
+    "imdbId": "tt0399146",
+    "imdbRating": 7.4,
+    "imdbUrl": "https://www.imdb.com/title/tt0399146/"
+  },
+  "373": {
+    "imdbId": "tt0110413",
+    "imdbRating": 8.5,
+    "imdbUrl": "https://www.imdb.com/title/tt0110413/"
+  },
+  "374": {
+    "imdbId": "tt0100263",
+    "imdbRating": 7.2,
+    "imdbUrl": "https://www.imdb.com/title/tt0100263/"
+  },
+  "375": {
+    "imdbId": "tt1337412",
+    "imdbRating": 7.8,
+    "imdbUrl": "https://www.imdb.com/title/tt1337412/"
+  },
+  "376": {
+    "imdbId": "tt0929425",
+    "imdbRating": 7,
+    "imdbUrl": "https://www.imdb.com/title/tt0929425/"
+  },
+  "377": {
+    "imdbId": "tt4025514",
+    "imdbRating": 7.4,
+    "imdbUrl": "https://www.imdb.com/title/tt4025514/"
+  },
+  "378": {
+    "imdbId": "tt0861739",
+    "imdbRating": 8,
+    "imdbUrl": "https://www.imdb.com/title/tt0861739/"
+  },
+  "379": {
+    "imdbId": "tt1555149",
+    "imdbRating": 8,
+    "imdbUrl": "https://www.imdb.com/title/tt1555149/"
+  },
+  "380": {
+    "imdbId": "tt0317248",
+    "imdbRating": 8.6,
+    "imdbUrl": "https://www.imdb.com/title/tt0317248/"
+  },
+  "381": {
+    "imdbId": "tt0362225",
+    "imdbRating": 7.5,
+    "imdbUrl": "https://www.imdb.com/title/tt0362225/"
+  },
+  "382": {
+    "imdbId": "tt5362988",
+    "imdbRating": 7.7,
+    "imdbUrl": "https://www.imdb.com/title/tt5362988/"
+  },
+  "383": {
+    "imdbId": "tt2582782",
+    "imdbRating": 7.6,
+    "imdbUrl": "https://www.imdb.com/title/tt2582782/"
+  },
+  "384": {
+    "imdbId": "tt1488606",
+    "imdbRating": 6.5,
+    "imdbUrl": "https://www.imdb.com/title/tt1488606/"
+  },
+  "385": {
+    "imdbId": "tt10323676",
+    "imdbRating": 5.8,
+    "imdbUrl": "https://www.imdb.com/title/tt10323676/"
+  },
+  "386": {
+    "imdbId": "tt5761544",
+    "imdbRating": 6.1,
+    "imdbUrl": "https://www.imdb.com/title/tt5761544/"
+  },
+  "387": {
+    "imdbId": "tt1599348",
+    "imdbRating": 6.7,
+    "imdbUrl": "https://www.imdb.com/title/tt1599348/"
+  },
+  "388": {
+    "imdbId": "tt1656190",
+    "imdbRating": 6.5,
+    "imdbUrl": "https://www.imdb.com/title/tt1656190/"
+  },
+  "389": {
+    "imdbId": "tt0450232",
+    "imdbRating": 6.6,
+    "imdbUrl": "https://www.imdb.com/title/tt0450232/"
+  },
+  "390": {
+    "imdbId": "tt2024469",
+    "imdbRating": 6.9,
+    "imdbUrl": "https://www.imdb.com/title/tt2024469/"
+  },
+  "391": {
+    "imdbId": "tt1590193",
+    "imdbRating": 6.3,
+    "imdbUrl": "https://www.imdb.com/title/tt1590193/"
+  },
+  "392": {
+    "imdbId": "tt1401152",
+    "imdbRating": 6.8,
+    "imdbUrl": "https://www.imdb.com/title/tt1401152/"
+  },
+  "393": {
+    "imdbId": "tt2199571",
+    "imdbRating": 6.6,
+    "imdbUrl": "https://www.imdb.com/title/tt2199571/"
+  },
+  "394": {
+    "imdbId": "tt3647498",
+    "imdbRating": 6.4,
+    "imdbUrl": "https://www.imdb.com/title/tt3647498/"
+  },
+  "395": {
+    "imdbId": "tt0119094",
+    "imdbRating": 7.3,
+    "imdbUrl": "https://www.imdb.com/title/tt0119094/"
+  },
+  "396": {
+    "imdbId": "tt0118880",
+    "imdbRating": 6.9,
+    "imdbUrl": "https://www.imdb.com/title/tt0118880/"
+  },
+  "397": {
+    "imdbId": "tt0111503",
+    "imdbRating": 7.3,
+    "imdbUrl": "https://www.imdb.com/title/tt0111503/"
+  },
+  "398": {
+    "imdbId": "tt0093409",
+    "imdbRating": 7.6,
+    "imdbUrl": "https://www.imdb.com/title/tt0093409/"
+  },
+  "399": {
+    "imdbId": "tt0097733",
+    "imdbRating": 7.3,
+    "imdbUrl": "https://www.imdb.com/title/tt0097733/"
+  },
+  "400": {
+    "imdbId": "tt0104714",
+    "imdbRating": 6.7,
+    "imdbUrl": "https://www.imdb.com/title/tt0104714/"
+  },
+  "401": {
+    "imdbId": "tt0122151",
+    "imdbRating": 6.6,
+    "imdbUrl": "https://www.imdb.com/title/tt0122151/"
+  },
+  "402": {
+    "imdbId": "tt0083944",
+    "imdbRating": 7.7,
+    "imdbUrl": "https://www.imdb.com/title/tt0083944/"
+  },
+  "403": {
+    "imdbId": "tt0089880",
+    "imdbRating": 6.5,
+    "imdbUrl": "https://www.imdb.com/title/tt0089880/"
+  },
+  "404": {
+    "imdbId": "tt0095956",
+    "imdbRating": 5.8,
+    "imdbUrl": "https://www.imdb.com/title/tt0095956/"
+  },
+  "405": {
+    "imdbId": "tt0462499",
+    "imdbRating": 7,
+    "imdbUrl": "https://www.imdb.com/title/tt0462499/"
+  },
+  "406": {
+    "imdbId": "tt0088944",
+    "imdbRating": 6.8,
+    "imdbUrl": "https://www.imdb.com/title/tt0088944/"
+  },
+  "407": {
+    "imdbId": "tt1320253",
+    "imdbRating": 6.4,
+    "imdbUrl": "https://www.imdb.com/title/tt1320253/"
+  },
+  "408": {
+    "imdbId": "tt1764651",
+    "imdbRating": 6.6,
+    "imdbUrl": "https://www.imdb.com/title/tt1764651/"
+  },
+  "409": {
+    "imdbId": "tt1305806",
+    "imdbRating": 8.2,
+    "imdbUrl": "https://www.imdb.com/title/tt1305806/"
+  },
+  "410": {
+    "imdbId": "tt0765432",
+    "imdbRating": 7.3,
+    "imdbUrl": "https://www.imdb.com/title/tt0765432/"
   }
 };
 /* Editor-assigned [cinematography, screenplay, internal realism] estimates, 1–10. */
@@ -1922,5 +2372,95 @@ const editorialRatings = [
   [8,8,8],
   [8,8,7],
   [7,7,7],
-  [7,7,7]
+  [7,7,7],
+  [8,8,7],
+  [7,6,6],
+  [7,6,6],
+  [9,7,6],
+  [9,7,7],
+  [9,7,7],
+  [8,7,7],
+  [8,7,6],
+  [8,7,8],
+  [8,7,6],
+  [8,8,8],
+  [8,8,8],
+  [8,7,8],
+  [7,7,8],
+  [8,8,8],
+  [8,8,8],
+  [8,7,7],
+  [9,8,9],
+  [7,7,7],
+  [8,8,8],
+  [9,8,7],
+  [8,8,7],
+  [7,7,7],
+  [7,7,8],
+  [8,8,8],
+  [8,9,9],
+  [8,8,8],
+  [8,8,8],
+  [9,8,8],
+  [9,8,8],
+  [9,8,8],
+  [9,9,8],
+  [8,7,7],
+  [9,9,9],
+  [10,9,9],
+  [9,9,9],
+  [9,9,8],
+  [9,9,9],
+  [10,9,9],
+  [10,10,9],
+  [8,9,9],
+  [9,8,8],
+  [9,8,8],
+  [9,8,8],
+  [9,9,9],
+  [9,9,7],
+  [10,10,9],
+  [10,9,9],
+  [10,10,9],
+  [10,10,9],
+  [9,9,9],
+  [9,9,9],
+  [9,9,7],
+  [9,8,7],
+  [9,9,9],
+  [9,9,9],
+  [9,8,8],
+  [9,9,8],
+  [9,9,9],
+  [10,10,9],
+  [8,9,8],
+  [9,9,9],
+  [9,9,9],
+  [8,7,8],
+  [7,7,7],
+  [7,7,7],
+  [8,7,7],
+  [7,7,6],
+  [7,8,8],
+  [7,7,7],
+  [7,7,6],
+  [7,7,7],
+  [8,7,7],
+  [7,7,8],
+  [9,8,5],
+  [8,7,6],
+  [9,8,6],
+  [8,8,8],
+  [8,8,7],
+  [7,7,7],
+  [7,7,7],
+  [8,9,8],
+  [7,6,5],
+  [7,6,5],
+  [8,7,6],
+  [7,6,5],
+  [7,6,5],
+  [7,6,5],
+  [9,10,9],
+  [8,8,8]
 ];
