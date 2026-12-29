@@ -15,7 +15,8 @@ const films = [
   "depth": 8,
   "star": true,
   "alias": "En Büyük Korku Korkunun Toplamı",
-  "src": "https://www.moviemeter.com/movies/action/the-sum-of-all-fears"
+  "src": "https://www.moviemeter.com/movies/action/the-sum-of-all-fears",
+  "titleTR": "En Büyük Korku"
  },
  {
   "id": 2,
@@ -33,7 +34,8 @@ const films = [
   "depth": 6,
   "star": false,
   "alias": "Zor Ölüm 4 Zor Ölüm 4.0",
-  "src": "https://www.themoviedb.org/movie/1571-live-free-or-die-hard/images/posters"
+  "src": "https://www.themoviedb.org/movie/1571-live-free-or-die-hard/images/posters",
+  "titleTR": "Zor Ölüm 4.0"
  },
  {
   "id": 3,
@@ -51,7 +53,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Kuşatma",
-  "src": "https://www.primevideo.com/detail/The-Siege/0NLAJIZ95JZFM8DOJ18TR8YHDS"
+  "src": "https://www.primevideo.com/detail/The-Siege/0NLAJIZ95JZFM8DOJ18TR8YHDS",
+  "titleTR": "Kuşatma"
  },
  {
   "id": 4,
@@ -69,7 +72,8 @@ const films = [
   "depth": 7,
   "star": true,
   "alias": "Barışçı Peacemaker",
-  "src": "https://www.themoviedb.org/movie/6623-the-peacemaker/images/posters"
+  "src": "https://www.themoviedb.org/movie/6623-the-peacemaker/images/posters",
+  "titleTR": "Barışçı"
  },
  {
   "id": 5,
@@ -87,7 +91,8 @@ const films = [
   "depth": 5,
   "star": false,
   "alias": "Kod Adı Olympus Kod Adı: Olympus",
-  "src": "https://www.cineman.ch/movie/2013/OlympusHasFallen/"
+  "src": "https://www.cineman.ch/movie/2013/OlympusHasFallen/",
+  "titleTR": "Kod Adı: Olympus"
  },
  {
   "id": 6,
@@ -105,7 +110,8 @@ const films = [
   "depth": 7,
   "star": true,
   "alias": "Zor Ölüm 3",
-  "src": "https://www.rottentomatoes.com/m/die_hard_with_a_vengeance"
+  "src": "https://www.rottentomatoes.com/m/die_hard_with_a_vengeance",
+  "titleTR": "Zor Ölüm 3"
  },
  {
   "id": 7,
@@ -123,7 +129,8 @@ const films = [
   "depth": 6,
   "star": false,
   "alias": "Görevimiz Tehlike 4 Hayalet Protokol",
-  "src": "https://www.themoviedb.org/movie/56292-mission-impossible-ghost-protocol/images/posters"
+  "src": "https://www.themoviedb.org/movie/56292-mission-impossible-ghost-protocol/images/posters",
+  "titleTR": "Görevimiz Tehlike: Hayalet Protokol"
  },
  {
   "id": 8,
@@ -141,7 +148,8 @@ const films = [
   "depth": 10,
   "star": true,
   "alias": "İntikam | V for Vendetta İntikam",
-  "src": "https://posteritati.com/film/8710/v-for-vendetta"
+  "src": "https://posteritati.com/film/8710/v-for-vendetta",
+  "titleTR": "İntikam"
  },
  {
   "id": 9,
@@ -159,7 +167,8 @@ const films = [
   "depth": 7,
   "star": false,
   "alias": "Yarın Asla Ölmez",
-  "src": "https://www.oscars.org/collection-highlights/james-bond"
+  "src": "https://www.oscars.org/collection-highlights/james-bond",
+  "titleTR": "Yarın Asla Ölmez"
  },
  {
   "id": 10,
@@ -177,7 +186,8 @@ const films = [
   "depth": 8,
   "star": true,
   "alias": "Kaya",
-  "src": "https://www.originalfilmart.co.uk/products/the-rock-1996"
+  "src": "https://www.originalfilmart.co.uk/products/the-rock-1996",
+  "titleTR": "Kaya"
  },
  {
   "id": 11,
@@ -195,7 +205,8 @@ const films = [
   "depth": 7,
   "star": false,
   "alias": "Altın Göz",
-  "src": "https://artofthemovies.co.uk/cdn/shop/files/IMG_1830_825d448f-45ca-4267-830e-1e738ebeda47_1024x1024%402x.jpg?v=1764182743"
+  "src": "https://artofthemovies.co.uk/cdn/shop/files/IMG_1830_825d448f-45ca-4267-830e-1e738ebeda47_1024x1024%402x.jpg?v=1764182743",
+  "titleTR": "Altın Göz"
  },
  {
   "id": 12,
@@ -213,7 +224,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Açık Tehlike",
-  "src": "https://www.rottentomatoes.com/m/clear_and_present_danger"
+  "src": "https://www.rottentomatoes.com/m/clear_and_present_danger",
+  "titleTR": "Açık Tehlike"
  },
  {
   "id": 13,
@@ -231,7 +243,8 @@ const films = [
   "depth": 7,
   "star": false,
   "alias": "Kartal Göz",
-  "src": "https://www.rottentomatoes.com/m/eagle_eye"
+  "src": "https://www.rottentomatoes.com/m/eagle_eye",
+  "titleTR": "Kartal Göz"
  },
  {
   "id": 14,
@@ -249,7 +262,8 @@ const films = [
   "depth": 8,
   "star": true,
   "alias": "Swiri | Shiri Swiri",
-  "src": "https://www.imdb.com/title/tt0192657/mediaviewer/rm1439204608/"
+  "src": "https://www.imdb.com/title/tt0192657/mediaviewer/rm1439204608/",
+  "titleTR": "Shiri"
  },
  {
   "id": 15,
@@ -267,7 +281,8 @@ const films = [
   "depth": 5,
   "star": false,
   "alias": "Zor Ölüm 2",
-  "src": "https://www.impawards.com/1990/die_hard_two_ver2_xxlg.html"
+  "src": "https://www.impawards.com/1990/die_hard_two_ver2_xxlg.html",
+  "titleTR": "Zor Ölüm 2"
  },
  {
   "id": 16,
@@ -285,7 +300,8 @@ const films = [
   "depth": 5,
   "star": false,
   "alias": "Kırık Ok",
-  "src": "https://www.themoviedb.org/movie/9208-broken-arrow/images/posters"
+  "src": "https://www.themoviedb.org/movie/9208-broken-arrow/images/posters",
+  "titleTR": "Kırık Ok"
  },
  {
   "id": 17,
@@ -303,7 +319,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "İsyan | Denge İsyan",
-  "src": "https://www.primevideo.com/-/pt/detail/Equilibrium/0RZDRSPMOQGM93N5DJEGIEARO3"
+  "src": "https://www.primevideo.com/-/pt/detail/Equilibrium/0RZDRSPMOQGM93N5DJEGIEARO3",
+  "titleTR": "İsyan"
  },
  {
   "id": 18,
@@ -321,7 +338,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Kızıl Ekim | Kızıl Ekim Avı",
-  "src": "https://www.imdb.com/title/tt0099810/"
+  "src": "https://www.imdb.com/title/tt0099810/",
+  "titleTR": "Kızıl Ekim"
  },
  {
   "id": 19,
@@ -339,7 +357,8 @@ const films = [
   "depth": 6,
   "star": false,
   "alias": "Ajan Salt",
-  "src": "https://www.senscritique.com/film/salt/418707"
+  "src": "https://www.senscritique.com/film/salt/418707",
+  "titleTR": "Ajan Salt"
  },
  {
   "id": 20,
@@ -357,7 +376,8 @@ const films = [
   "depth": 6,
   "star": false,
   "alias": "Hava Kuvvetleri Bir | Başkanın Uçağı Air Force One",
-  "src": "https://www.ebay.com/itm/335171756886"
+  "src": "https://www.ebay.com/itm/335171756886",
+  "titleTR": "Hava Kuvvetleri Bir"
  },
  {
   "id": 21,
@@ -375,7 +395,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Yalanlar Üstüne",
-  "src": "https://www.senscritique.com/film/mensonges_d_etat/459466"
+  "src": "https://www.senscritique.com/film/mensonges_d_etat/459466",
+  "titleTR": "Yalanlar Üstüne"
  },
  {
   "id": 22,
@@ -393,7 +414,8 @@ const films = [
   "depth": 10,
   "star": true,
   "alias": "Münih",
-  "src": "https://www.menshealth.com/entertainment/g34206848/best-spy-movies/"
+  "src": "https://www.menshealth.com/entertainment/g34206848/best-spy-movies/",
+  "titleTR": "Münih"
  },
  {
   "id": 23,
@@ -411,7 +433,8 @@ const films = [
   "depth": 6,
   "star": false,
   "alias": "Kritik Karar",
-  "src": "https://www.rottentomatoes.com/m/executive_decision"
+  "src": "https://www.rottentomatoes.com/m/executive_decision",
+  "titleTR": "Kritik Karar"
  },
  {
   "id": 24,
@@ -429,7 +452,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Son Ültimatom",
-  "src": "https://www.swedishfilm.com/en/movies/t/the-bourne-ultimatum/"
+  "src": "https://www.swedishfilm.com/en/movies/t/the-bourne-ultimatum/",
+  "titleTR": "Son Ültimatom"
  },
  {
   "id": 25,
@@ -447,7 +471,8 @@ const films = [
   "depth": 8,
   "star": true,
   "alias": "Berlin Dosyası | Berlin Dosyası The Berlin File",
-  "src": "https://www.imdb.com/title/tt2357377/mediaviewer/rm4282434048/"
+  "src": "https://www.imdb.com/title/tt2357377/mediaviewer/rm4282434048/",
+  "titleTR": "Berlin Dosyası"
  },
  {
   "id": 26,
@@ -465,7 +490,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Devlet Düşmanı",
-  "src": "https://www.themoviedb.org/movie/9798-enemy-of-the-state/images/posters"
+  "src": "https://www.themoviedb.org/movie/9798-enemy-of-the-state/images/posters",
+  "titleTR": "Devlet Düşmanı"
  },
  {
   "id": 27,
@@ -483,7 +509,8 @@ const films = [
   "depth": 9,
   "star": false,
   "alias": "Medusa Darbesi",
-  "src": "https://www.originalfilmart.com/products/bourne-supremacy-2004"
+  "src": "https://www.originalfilmart.com/products/bourne-supremacy-2004",
+  "titleTR": "Medusa Darbesi"
  },
  {
   "id": 28,
@@ -501,7 +528,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Uluslararası",
-  "src": "https://www.primevideo.com/detail/The-International/0MRURECCFFA2HM8T8F9G94N752"
+  "src": "https://www.primevideo.com/detail/The-International/0MRURECCFFA2HM8T8F9G94N752",
+  "titleTR": "Uluslararası"
  },
  {
   "id": 29,
@@ -519,7 +547,8 @@ const films = [
   "depth": 10,
   "star": true,
   "alias": "Büyük Hesaplaşma",
-  "src": "https://filmartgallery.com/products/heat-1"
+  "src": "https://filmartgallery.com/products/heat-1",
+  "titleTR": "Büyük Hesaplaşma"
  },
  {
   "id": 30,
@@ -537,7 +566,8 @@ const films = [
   "depth": 10,
   "star": true,
   "alias": "Denizde İsyan",
-  "src": "https://www.impawards.com/1995/crimson_tide_xxlg.html"
+  "src": "https://www.impawards.com/1995/crimson_tide_xxlg.html",
+  "titleTR": "Denizde İsyan"
  },
  {
   "id": 31,
@@ -555,7 +585,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Casus Oyunu",
-  "src": "https://www.beyazperde.com/filmler/film-29275/"
+  "src": "https://www.beyazperde.com/filmler/film-29275/",
+  "titleTR": "Casus Oyunu"
  },
  {
   "id": 32,
@@ -573,7 +604,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Hanna",
-  "src": "https://www.heyuguys.com/exclusive-clip-for-hanna/"
+  "src": "https://www.heyuguys.com/exclusive-clip-for-hanna/",
+  "titleTR": "Hanna"
  },
  {
   "id": 33,
@@ -591,7 +623,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Ronin",
-  "src": "https://www.imfdb.org/wiki/Ronin"
+  "src": "https://www.imfdb.org/wiki/Ronin",
+  "titleTR": "Ronin"
  },
  {
   "id": 34,
@@ -609,7 +642,8 @@ const films = [
   "depth": 9,
   "star": false,
   "alias": "Geçmişi Olmayan Adam",
-  "src": "https://artofthemovies.co.uk/cdn/shop/products/IMG_1214-1.jpg?v=1677008447"
+  "src": "https://artofthemovies.co.uk/cdn/shop/products/IMG_1214-1.jpg?v=1677008447",
+  "titleTR": "Geçmişi Olmayan Adam"
  },
  {
   "id": 35,
@@ -627,7 +661,8 @@ const films = [
   "depth": 8,
   "star": false,
   "alias": "Arabulucu",
-  "src": "https://www.imdb.com/title/tt0120768/"
+  "src": "https://www.imdb.com/title/tt0120768/",
+  "titleTR": "Arabulucu"
  },
  {
   "id": 36,
@@ -645,7 +680,8 @@ const films = [
   "depth": 7,
   "star": false,
   "alias": "Tehlikeli Oyunlar",
-  "src": "https://moviesmoviesmovies.co.uk/products/patriot-games-1992-original-us-one-sheet-movie-poster"
+  "src": "https://moviesmoviesmovies.co.uk/products/patriot-games-1992-original-us-one-sheet-movie-poster",
+  "titleTR": "Tehlikeli Oyunlar"
  },
  {
   "id": 37,
@@ -663,7 +699,8 @@ const films = [
   "depth": 8,
   "star": true,
   "alias": "Paket",
-  "src": "https://www.originalfilmart.com/products/package-1989"
+  "src": "https://www.originalfilmart.com/products/package-1989",
+  "titleTR": "Paket"
  },
  {
   "id": 38,
@@ -681,7 +718,8 @@ const films = [
   "depth": 8,
   "star": false,
   "alias": "Ateş Hattında",
-  "src": "https://www.originalfilmart.com/products/in-the-line-of-fire"
+  "src": "https://www.originalfilmart.com/products/in-the-line-of-fire",
+  "titleTR": "Ateş Hattında"
  },
  {
   "id": 39,
@@ -699,7 +737,8 @@ const films = [
   "depth": 10,
   "star": false,
   "alias": "Syriana",
-  "src": "https://www.themoviedb.org/movie/231-syriana/images/posters"
+  "src": "https://www.themoviedb.org/movie/231-syriana/images/posters",
+  "titleTR": "Syriana"
  },
  {
   "id": 40,
@@ -717,7 +756,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Spartan",
-  "src": "https://www.themoviedb.org/movie/11169-spartan/images/posters"
+  "src": "https://www.themoviedb.org/movie/11169-spartan/images/posters",
+  "titleTR": "Spartan"
  },
  {
   "id": 41,
@@ -735,7 +775,8 @@ const films = [
   "depth": 9,
   "star": false,
   "alias": "Çakal",
-  "src": "https://themagnificent60s.com/2024/11/03/day-of-the-jackal-1973/"
+  "src": "https://themagnificent60s.com/2024/11/03/day-of-the-jackal-1973/",
+  "titleTR": "Çakal"
  },
  {
   "id": 42,
@@ -753,7 +794,8 @@ const films = [
   "depth": 10,
   "star": true,
   "alias": "Mançuryalı Aday",
-  "src": "https://www.paramountmovies.com/movies/the-manchurian-candidate"
+  "src": "https://www.paramountmovies.com/movies/the-manchurian-candidate",
+  "titleTR": "Mançuryalı Aday"
  },
  {
   "id": 43,
@@ -771,7 +813,8 @@ const films = [
   "depth": 10,
   "star": false,
   "alias": "Parallax Esrarı",
-  "src": "https://www.filmaffinity.com/es/film172826.html"
+  "src": "https://www.filmaffinity.com/es/film172826.html",
+  "titleTR": "Parallax Esrarı"
  },
  {
   "id": 44,
@@ -789,7 +832,8 @@ const films = [
   "depth": 9,
   "star": false,
   "alias": "Çıkış Yok",
-  "src": "https://www.themoviedb.org/movie/10083-no-way-out/images/posters"
+  "src": "https://www.themoviedb.org/movie/10083-no-way-out/images/posters",
+  "titleTR": "Çıkış Yok"
  },
  {
   "id": 45,
@@ -807,7 +851,8 @@ const films = [
   "depth": 9,
   "star": false,
   "alias": "Akbabanın Üç Günü",
-  "src": "https://www.themoviedb.org/movie/11963-three-days-of-the-condor/images/posters"
+  "src": "https://www.themoviedb.org/movie/11963-three-days-of-the-condor/images/posters",
+  "titleTR": "Akbabanın Üç Günü"
  },
  {
   "id": 46,
@@ -825,7 +870,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Gazap Ateşi",
-  "src": "https://www.themoviedb.org/movie/9509-man-on-fire/images/posters"
+  "src": "https://www.themoviedb.org/movie/9509-man-on-fire/images/posters",
+  "titleTR": "Gazap Ateşi"
  },
  {
   "id": 47,
@@ -843,7 +889,8 @@ const films = [
   "depth": 9,
   "star": true,
   "alias": "Katil | The Killer Katil",
-  "src": "https://www.rottentomatoes.com/m/1032434-killer"
+  "src": "https://www.rottentomatoes.com/m/1032434-killer",
+  "titleTR": "Katil"
  },
  {
   "id": 48,
@@ -861,7 +908,8 @@ const films = [
   "depth": 8,
   "star": false,
   "alias": "Mazisi Olmayan Adam | Mazisi Olmayan Adam Geçmişi Olmayan Adam",
-  "src": "https://www.imdb.com/title/tt1527788/mediaviewer/rm2637334272/"
+  "src": "https://www.imdb.com/title/tt1527788/mediaviewer/rm2637334272/",
+  "titleTR": "Mazisi Olmayan Adam"
  },
  {
   "id": 49,
@@ -879,7 +927,8 @@ const films = [
   "depth": 10,
   "star": true,
   "alias": "Acı Tatlı Hayat",
-  "src": "https://www.filmstarts.de/kritiken/60593/bilder/?cmediafile=9001688712"
+  "src": "https://www.filmstarts.de/kritiken/60593/bilder/?cmediafile=9001688712",
+  "titleTR": "Acı Tatlı Hayat"
  },
  {
   "id": 50,
@@ -897,7 +946,8 @@ const films = [
   "depth": 10,
   "star": true,
   "alias": "Tetikçinin Gecesi",
-  "src": "https://www.imdb.com/title/tt0369339/"
+  "src": "https://www.imdb.com/title/tt0369339/",
+  "titleTR": "Tetikçinin Gecesi"
  },
  {
   "id": 51,
@@ -915,7 +965,8 @@ const films = [
   "depth": 10,
   "star": false,
   "alias": "Azap Yolu",
-  "src": "https://www.moviepilot.de/movies/road-to-perdition"
+  "src": "https://www.moviepilot.de/movies/road-to-perdition",
+  "titleTR": "Azap Yolu"
  },
  {
   "id": 52,
@@ -933,7 +984,8 @@ const films = [
   "depth": 10,
   "star": false,
   "alias": "Hayalet Köpek",
-  "src": "https://www.eyefilm.nl/en/whats-on/ghost-dog-the-way-of-the-samurai/985508"
+  "src": "https://www.eyefilm.nl/en/whats-on/ghost-dog-the-way-of-the-samurai/985508",
+  "titleTR": "Hayalet Köpek"
  },
  {
   "id": 53,
@@ -951,7 +1003,8 @@ const films = [
   "depth": 9,
   "star": false,
   "alias": "Sürücü",
-  "src": "https://www.themoviedb.org/movie/64690-drive/images/posters"
+  "src": "https://www.themoviedb.org/movie/64690-drive/images/posters",
+  "titleTR": "Sürücü"
  },
  {
   "id": 54,
@@ -969,7 +1022,8 @@ const films = [
   "depth": 10,
   "star": false,
   "alias": "Kiralık Katil | The Samurai Kiralık Katil",
-  "src": "https://www.delommelsegazet.be/review-le-samourai-1967/"
+  "src": "https://www.delommelsegazet.be/review-le-samourai-1967/",
+  "titleTR": "Kiralık Katil"
  },
  {
   "id": 55,
@@ -987,7 +1041,8 @@ const films = [
   "depth": 10,
   "star": false,
   "alias": "Köstebek",
-  "src": "https://www.bestmovieposters.co.uk/product/tinker-tailor-soldier-spy-movie-poster/"
+  "src": "https://www.bestmovieposters.co.uk/product/tinker-tailor-soldier-spy-movie-poster/",
+  "titleTR": "Köstebek"
  },
  {
   "id": 56,
@@ -1005,7 +1060,8 @@ const films = [
   "depth": 9,
   "star": false,
   "alias": "Devlet Oyunları",
-  "src": "https://www.rottentomatoes.com/m/1193230-state_of_play"
+  "src": "https://www.rottentomatoes.com/m/1193230-state_of_play",
+  "titleTR": "Devlet Oyunları"
  },
  {
   "id": 57,
@@ -1023,7 +1079,8 @@ const films = [
   "depth": 9,
   "star": false,
   "alias": "Hayalet Yazar",
-  "src": "https://www.senscritique.com/film/the_ghost_writer/498511"
+  "src": "https://www.senscritique.com/film/the_ghost_writer/498511",
+  "titleTR": "Hayalet Yazar"
  },
  {
   "id": 58,
@@ -1041,7 +1098,8 @@ const films = [
   "depth": 10,
   "star": false,
   "alias": "Konuşma",
-  "src": "https://www.imdb.com/title/tt0071360/"
+  "src": "https://www.imdb.com/title/tt0071360/",
+  "titleTR": "Konuşma"
  },
  {
   "id": 59,
@@ -1061,7 +1119,8 @@ const films = [
   "alias": "39 Basamak Otuz Dokuz Basamak",
   "src": "https://www.impawards.com/1935/thirty_nine_steps.html",
   "posterMissing": false,
-  "posterPath": "posters/59.webp"
+  "posterPath": "posters/59.webp",
+  "titleTR": "39 Basamak"
  },
  {
   "id": 60,
@@ -1081,7 +1140,8 @@ const films = [
   "alias": "Aşktan da Üstün",
   "src": "https://filmsite.org/noto2.html",
   "posterMissing": false,
-  "posterPath": "posters/60.webp"
+  "posterPath": "posters/60.webp",
+  "titleTR": "Aşktan da Üstün"
  },
  {
   "id": 61,
@@ -1101,7 +1161,8 @@ const films = [
   "alias": "Üçüncü Adam",
   "src": "https://www.impawards.com/1949/third_man_xlg.html",
   "posterMissing": false,
-  "posterPath": "posters/61.webp"
+  "posterPath": "posters/61.webp",
+  "titleTR": "Üçüncü Adam"
  },
  {
   "id": 62,
@@ -1121,7 +1182,8 @@ const films = [
   "alias": "Gizli Teşkilat",
   "src": "https://www.sothebys.com/en/buy/auction/2020/original-film-posters-online/north-by-northwest-1959-poster-us",
   "posterMissing": false,
-  "posterPath": "posters/62.webp"
+  "posterPath": "posters/62.webp",
+  "titleTR": "Gizli Teşkilat"
  },
  {
   "id": 63,
@@ -1140,7 +1202,8 @@ const films = [
   "star": true,
   "alias": "Casuslara Karşı Mançuryalı Aday",
   "src": "https://www.imdb.com/title/tt0056218/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Casuslara Karşı Mançuryalı Aday"
  },
  {
   "id": 64,
@@ -1160,7 +1223,8 @@ const films = [
   "alias": "Unutulmazlar The Finger Man",
   "src": "https://www.imdb.com/fr/title/tt0054821/",
   "posterMissing": false,
-  "posterPath": "posters/64.webp"
+  "posterPath": "posters/64.webp",
+  "titleTR": "Unutulmazlar"
  },
  {
   "id": 65,
@@ -1180,7 +1244,8 @@ const films = [
   "alias": "Mayısta Yedi Gün Mayıs'ta Yedi Gün",
   "src": "https://www.rottentomatoes.com/m/seven_days_in_may",
   "posterMissing": false,
-  "posterPath": "posters/65.webp"
+  "posterPath": "posters/65.webp",
+  "titleTR": "Mayıs'ta Yedi Gün"
  },
  {
   "id": 66,
@@ -1200,7 +1265,8 @@ const films = [
   "alias": "Mutlak Savaş",
   "src": "https://www.impawards.com/1964/fail_safe_xxlg.html",
   "posterMissing": false,
-  "posterPath": "posters/66.webp"
+  "posterPath": "posters/66.webp",
+  "titleTR": "Mutlak Savaş"
  },
  {
   "id": 67,
@@ -1220,7 +1286,8 @@ const films = [
   "alias": "Dr. Garipaşk Doktor Garipaşk Dr Strangelove",
   "src": "https://filmartgallery.com/products/dr-strangelove-3",
   "posterMissing": false,
-  "posterPath": "posters/67.webp"
+  "posterPath": "posters/67.webp",
+  "titleTR": "Dr. Garipaşk"
  },
  {
   "id": 68,
@@ -1240,7 +1307,8 @@ const films = [
   "alias": "Soğuktan Gelen Casus",
   "src": "https://www.rottentomatoes.com/m/the_spy_who_came_in_from_the_cold/reviews?type=user",
   "posterMissing": false,
-  "posterPath": "posters/68.webp"
+  "posterPath": "posters/68.webp",
+  "titleTR": "Soğuktan Gelen Casus"
  },
  {
   "id": 69,
@@ -1260,7 +1328,8 @@ const films = [
   "alias": "Ani Tehlike Ipcress Dosyası",
   "src": "https://www.themoviedb.org/movie/15247-the-ipcress-file/images/posters",
   "posterMissing": false,
-  "posterPath": "posters/69.webp"
+  "posterPath": "posters/69.webp",
+  "titleTR": "Ani Tehlike"
  },
  {
   "id": 70,
@@ -1280,7 +1349,8 @@ const films = [
   "alias": "İkinci Nefes Second Breath The Second Wind",
   "src": "https://www.imdb.com/title/tt0060305/mediaviewer/rm3612955648/",
   "posterMissing": false,
-  "posterPath": "posters/70.webp"
+  "posterPath": "posters/70.webp",
+  "titleTR": "İkinci Nefes"
  },
  {
   "id": 71,
@@ -1300,7 +1370,8 @@ const films = [
   "alias": "Casino Royale",
   "src": "https://posteritati.com/poster/33436/casino-royale-2006-us-one-sheet-poster",
   "posterMissing": false,
-  "posterPath": "posters/71.webp"
+  "posterPath": "posters/71.webp",
+  "titleTR": "Casino Royale"
  },
  {
   "id": 72,
@@ -1320,7 +1391,8 @@ const films = [
   "alias": "Skyfall",
   "src": "https://www.impawards.com/2012/skyfall_xxlg.html",
   "posterMissing": false,
-  "posterPath": "posters/72.webp"
+  "posterPath": "posters/72.webp",
+  "titleTR": "Skyfall"
  },
  {
   "id": 73,
@@ -1340,7 +1412,8 @@ const films = [
   "alias": "Argo Operasyonu",
   "src": "https://www.starstills.com/argo-poster-double-sided-advance-2012-original-cinema-poster/",
   "posterMissing": false,
-  "posterPath": "posters/73.webp"
+  "posterPath": "posters/73.webp",
+  "titleTR": "Argo Operasyonu"
  },
  {
   "id": 74,
@@ -1360,7 +1433,8 @@ const films = [
   "alias": "Beyaz Saray Düştü",
   "src": "https://www.amctheatres.com/movies/white-house-down-40627",
   "posterMissing": false,
-  "posterPath": "posters/74.jpg"
+  "posterPath": "posters/74.jpg",
+  "titleTR": "Beyaz Saray Düştü"
  },
  {
   "id": 75,
@@ -1380,7 +1454,8 @@ const films = [
   "alias": "Yarının Sınırında Live Die Repeat",
   "src": "https://www.originalfilmart.co.uk/products/edge-of-tomorrow-2014",
   "posterMissing": false,
-  "posterPath": "posters/75.webp"
+  "posterPath": "posters/75.webp",
+  "titleTR": "Yarının Sınırında"
  },
  {
   "id": 76,
@@ -1400,7 +1475,8 @@ const films = [
   "alias": "Kaptan Amerika: Kış Askeri",
   "src": "https://artofthemovies.co.uk/products/captain-america-the-winters-soldier-2014",
   "posterMissing": false,
-  "posterPath": "posters/76.webp"
+  "posterPath": "posters/76.webp",
+  "titleTR": "Kaptan Amerika: Kış Askeri"
  },
  {
   "id": 77,
@@ -1420,7 +1496,8 @@ const films = [
   "alias": "Adalet",
   "src": "https://vocal.media/geeks/the-equalizer-review",
   "posterMissing": false,
-  "posterPath": "posters/77.webp"
+  "posterPath": "posters/77.webp",
+  "titleTR": "Adalet"
  },
  {
   "id": 78,
@@ -1439,7 +1516,8 @@ const films = [
   "star": true,
   "alias": "Baskın 2 The Raid 2 Berandal",
   "src": "https://www.imdb.com/title/tt2265171/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Baskın 2"
  },
  {
   "id": 79,
@@ -1458,7 +1536,8 @@ const films = [
   "star": true,
   "alias": "John Wick",
   "src": "https://www.imdb.com/title/tt2911666/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "John Wick"
  },
  {
   "id": 80,
@@ -1477,7 +1556,8 @@ const films = [
   "star": true,
   "alias": "Sicario",
   "src": "https://www.imdb.com/title/tt3397884/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sicario"
  },
  {
   "id": 81,
@@ -1496,7 +1576,8 @@ const films = [
   "star": false,
   "alias": "Görevimiz Tehlike 5 Haydut Ulus Rogue Nation",
   "src": "https://www.imdb.com/title/tt2381249/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Görevimiz Tehlike: Haydut Ulus"
  },
  {
   "id": 82,
@@ -1515,7 +1596,8 @@ const films = [
   "star": false,
   "alias": "Spectre",
   "src": "https://www.imdb.com/title/tt2379713/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Spectre"
  },
  {
   "id": 83,
@@ -1534,7 +1616,8 @@ const films = [
   "star": true,
   "alias": "Casuslar Köprüsü",
   "src": "https://www.imdb.com/title/tt3682448/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Casuslar Köprüsü"
  },
  {
   "id": 84,
@@ -1553,7 +1636,8 @@ const films = [
   "star": false,
   "alias": "Ölüm Emri",
   "src": "https://www.imdb.com/title/tt2057392/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Ölüm Emri"
  },
  {
   "id": 85,
@@ -1572,7 +1656,8 @@ const films = [
   "star": false,
   "alias": "Ölümcül Takip",
   "src": "https://www.imdb.com/title/tt3247714/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Ölümcül Takip"
  },
  {
   "id": 86,
@@ -1591,7 +1676,8 @@ const films = [
   "star": false,
   "alias": "Kod Adı Londra Londra Düştü",
   "src": "https://www.imdb.com/title/tt3300542/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kod Adı: Londra"
  },
  {
   "id": 87,
@@ -1610,7 +1696,8 @@ const films = [
   "star": false,
   "alias": "Jason Bourne",
   "src": "https://www.imdb.com/title/tt4196776/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Jason Bourne"
  },
  {
   "id": 88,
@@ -1629,7 +1716,8 @@ const films = [
   "star": false,
   "alias": "Hesaplaşma The Accountant",
   "src": "https://www.imdb.com/title/tt2140479/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Hesaplaşma"
  },
  {
   "id": 89,
@@ -1648,7 +1736,8 @@ const films = [
   "star": false,
   "alias": "Snowden",
   "src": "https://www.imdb.com/title/tt3774114/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Snowden"
  },
  {
   "id": 90,
@@ -1667,7 +1756,8 @@ const films = [
   "star": false,
   "alias": "13 Saat: Bingazi’nin Gizli Askerleri",
   "src": "https://www.imdb.com/title/tt4172430/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "13 Saat: Bingazi’nin Gizli Askerleri"
  },
  {
   "id": 91,
@@ -1686,7 +1776,8 @@ const films = [
   "star": false,
   "alias": "Karanlık Görev",
   "src": "https://www.imdb.com/title/tt4914580/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Karanlık Görev"
  },
  {
   "id": 92,
@@ -1705,7 +1796,8 @@ const films = [
   "star": false,
   "alias": "İntikam",
   "src": "https://www.imdb.com/title/tt1615160/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İntikam"
  },
  {
   "id": 93,
@@ -1724,7 +1816,8 @@ const films = [
   "star": false,
   "alias": "Barry Seal: Kaçakçı",
   "src": "https://www.imdb.com/title/tt3532216/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Barry Seal: Kaçakçı"
  },
  {
   "id": 94,
@@ -1743,7 +1836,8 @@ const films = [
   "star": true,
   "alias": "Görevimiz Tehlike 6 Yansımalar",
   "src": "https://www.imdb.com/title/tt4912910/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Görevimiz Tehlike: Yansımalar"
  },
  {
   "id": 95,
@@ -1762,7 +1856,8 @@ const films = [
   "star": false,
   "alias": "Sicario 2 Soldado",
   "src": "https://www.imdb.com/title/tt5052474/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sicario 2: Soldado"
  },
  {
   "id": 96,
@@ -1781,7 +1876,8 @@ const films = [
   "star": false,
   "alias": "Kod Adı: Angel Melek Düştü",
   "src": "https://www.imdb.com/title/tt6189022/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kod Adı: Angel"
  },
  {
   "id": 97,
@@ -1800,7 +1896,8 @@ const films = [
   "star": false,
   "alias": "Resmi Sırlar",
   "src": "https://www.imdb.com/title/tt5431890/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Resmi Sırlar"
  },
  {
   "id": 98,
@@ -1819,7 +1916,8 @@ const films = [
   "star": false,
   "alias": "Rapor The Report",
   "src": "https://www.imdb.com/title/tt8236336/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Rapor"
  },
  {
   "id": 99,
@@ -1838,7 +1936,8 @@ const films = [
   "star": false,
   "alias": "Tenet",
   "src": "https://www.imdb.com/title/tt6723592/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Tenet"
  },
  {
   "id": 100,
@@ -1857,7 +1956,8 @@ const films = [
   "star": false,
   "alias": "Kurye",
   "src": "https://www.imdb.com/title/tt8368512/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kurye"
  },
  {
   "id": 101,
@@ -1876,7 +1976,8 @@ const films = [
   "star": false,
   "alias": "Mogadişu’dan Kaçış Mogadisyu",
   "src": "https://www.imdb.com/title/tt14810692/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Mogadişu’dan Kaçış"
  },
  {
   "id": 102,
@@ -1895,7 +1996,8 @@ const films = [
   "star": false,
   "alias": "Ölmek İçin Zaman Yok",
   "src": "https://www.imdb.com/title/tt2382320/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Ölmek İçin Zaman Yok"
  },
  {
   "id": 103,
@@ -1914,7 +2016,8 @@ const films = [
   "star": false,
   "alias": "The Gray Man Gri Adam",
   "src": "https://www.imdb.com/title/tt1649418/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Gri Adam"
  },
  {
   "id": 104,
@@ -1933,7 +2036,8 @@ const films = [
   "star": true,
   "alias": "John Wick 4",
   "src": "https://www.imdb.com/title/tt10366206/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "John Wick 4"
  },
  {
   "id": 105,
@@ -1952,7 +2056,8 @@ const films = [
   "star": true,
   "alias": "Görevimiz Tehlike 7 Ölümcül Hesaplaşma Birinci Bölüm",
   "src": "https://www.imdb.com/title/tt9603212/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Görevimiz Tehlike: Ölümcül Hesaplaşma – Birinci Bölüm"
  },
  {
   "id": 106,
@@ -1971,7 +2076,8 @@ const films = [
   "star": false,
   "alias": "The Killer Katil",
   "src": "https://www.imdb.com/title/tt1136617/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Katil"
  },
  {
   "id": 107,
@@ -1990,7 +2096,8 @@ const films = [
   "star": false,
   "alias": "İç Savaş",
   "src": "https://www.imdb.com/title/tt17279496/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İç Savaş"
  },
  {
   "id": 108,
@@ -2009,7 +2116,8 @@ const films = [
   "star": false,
   "alias": "Rebel Ridge",
   "src": "https://www.imdb.com/title/tt11301886/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Rebel Ridge"
  },
  {
   "id": 109,
@@ -2028,7 +2136,8 @@ const films = [
   "star": false,
   "alias": "Kara Torba Operasyonu",
   "src": "https://www.imdb.com/title/tt30988739/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kara Torba Operasyonu"
  },
  {
   "id": 110,
@@ -2047,7 +2156,8 @@ const films = [
   "star": false,
   "alias": "Amatör The Amateur",
   "src": "https://www.imdb.com/title/tt0899043/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Amatör"
  },
  {
   "id": 111,
@@ -2066,7 +2176,8 @@ const films = [
   "star": false,
   "alias": "Balerin Ballerina John Wick",
   "src": "https://www.imdb.com/title/tt7181546/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Balerin"
  },
  {
   "id": 112,
@@ -2085,7 +2196,8 @@ const films = [
   "star": false,
   "alias": "Görevimiz Tehlike 8 Son Hesaplaşma",
   "src": "https://www.imdb.com/title/tt9603208/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Görevimiz Tehlike: Son Hesaplaşma"
  },
  {
   "id": 113,
@@ -2104,7 +2216,8 @@ const films = [
   "star": false,
   "alias": "A House of Dynamite Dinamit Evi",
   "src": "https://www.imdb.com/title/tt32376165/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Dinamit Evi"
  },
  {
   "id": 114,
@@ -2123,7 +2236,8 @@ const films = [
   "star": false,
   "alias": "Humint",
   "src": "https://www.imdb.com/title/tt32606470/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Humint"
  },
  {
   "id": 115,
@@ -2142,7 +2256,8 @@ const films = [
   "star": false,
   "alias": "Sığınak",
   "src": "https://www.imdb.com/title/tt32357218/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sığınak"
  },
  {
   "id": 116,
@@ -2162,7 +2277,8 @@ const films = [
   "alias": "Tyler Rake: Kurtuluş",
   "src": "https://www.tallengestore.com/products/extraction-chris-hemsworth-netflix-hollywood-blockbuster-english-movie-poster",
   "posterMissing": false,
-  "posterPath": "posters/116.webp"
+  "posterPath": "posters/116.webp",
+  "titleTR": "Tyler Rake: Kurtuluş"
  },
  {
   "id": 117,
@@ -2182,7 +2298,8 @@ const films = [
   "alias": "Extraction II Tyler Rake: Kurtuluş 2",
   "src": "https://www.movieinsider.com/posters/706905",
   "posterMissing": false,
-  "posterPath": "posters/117.webp"
+  "posterPath": "posters/117.webp",
+  "titleTR": "Tyler Rake: Kurtuluş 2"
  },
  {
   "id": 118,
@@ -2202,7 +2319,8 @@ const films = [
   "alias": "Zor Ölüm",
   "src": "https://www.originalfilmart.co.uk/products/die-hard",
   "posterMissing": false,
-  "posterPath": "posters/118.webp"
+  "posterPath": "posters/118.webp",
+  "titleTR": "Zor Ölüm"
  },
  {
   "id": 119,
@@ -2221,7 +2339,8 @@ const films = [
   "star": false,
   "alias": "John Wick 2",
   "src": "https://www.imdb.com/title/tt4425200/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "John Wick 2"
  },
  {
   "id": 120,
@@ -2240,7 +2359,8 @@ const films = [
   "star": false,
   "alias": "John Wick 3 Parabellum",
   "src": "https://www.imdb.com/title/tt6146586/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "John Wick 3: Parabellum"
  },
  {
   "id": 121,
@@ -2259,7 +2379,8 @@ const films = [
   "star": false,
   "alias": "Adalet 2",
   "src": "https://www.imdb.com/title/tt3766354/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Adalet 2"
  },
  {
   "id": 122,
@@ -2278,7 +2399,8 @@ const films = [
   "star": false,
   "alias": "Adalet 3",
   "src": "https://www.imdb.com/title/tt17024450/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Adalet 3"
  },
  {
   "id": 123,
@@ -2297,7 +2419,8 @@ const films = [
   "star": false,
   "alias": "96 Saat",
   "src": "https://www.imdb.com/title/tt0936501/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "96 Saat"
  },
  {
   "id": 124,
@@ -2316,7 +2439,8 @@ const films = [
   "star": false,
   "alias": "96 Saat 2",
   "src": "https://www.imdb.com/title/tt1397280/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "96 Saat 2"
  },
  {
   "id": 125,
@@ -2335,7 +2459,8 @@ const films = [
   "star": false,
   "alias": "96 Saat 3",
   "src": "https://www.imdb.com/title/tt2446042/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "96 Saat 3"
  },
  {
   "id": 126,
@@ -2354,7 +2479,8 @@ const films = [
   "star": false,
   "alias": "Jack Reacher",
   "src": "https://www.imdb.com/title/tt0790724/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Jack Reacher"
  },
  {
   "id": 127,
@@ -2373,7 +2499,8 @@ const films = [
   "star": false,
   "alias": "Jack Reacher: Asla Geri Dönme",
   "src": "https://www.imdb.com/title/tt3393786/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Jack Reacher: Asla Geri Dönme"
  },
  {
   "id": 128,
@@ -2392,7 +2519,8 @@ const films = [
   "star": false,
   "alias": "Görevimiz Tehlike",
   "src": "https://www.imdb.com/title/tt0117060/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Görevimiz Tehlike"
  },
  {
   "id": 129,
@@ -2411,7 +2539,8 @@ const films = [
   "star": false,
   "alias": "Görevimiz Tehlike 2",
   "src": "https://www.imdb.com/title/tt0120755/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Görevimiz Tehlike 2"
  },
  {
   "id": 130,
@@ -2430,7 +2559,8 @@ const films = [
   "star": false,
   "alias": "Görevimiz Tehlike 3",
   "src": "https://www.imdb.com/title/tt0317919/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Görevimiz Tehlike 3"
  },
  {
   "id": 131,
@@ -2449,7 +2579,8 @@ const films = [
   "star": false,
   "alias": "Bourne'un Mirası",
   "src": "https://www.imdb.com/title/tt1194173/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Bourne'un Mirası"
  },
  {
   "id": 132,
@@ -2468,7 +2599,8 @@ const films = [
   "star": false,
   "alias": "Çakal",
   "src": "https://www.imdb.com/title/tt0119395/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Çakal"
  },
  {
   "id": 133,
@@ -2487,7 +2619,8 @@ const films = [
   "star": false,
   "alias": "James Bond: Dr. No",
   "src": "https://www.imdb.com/title/tt0055928/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "James Bond: Dr. No"
  },
  {
   "id": 134,
@@ -2506,7 +2639,8 @@ const films = [
   "star": false,
   "alias": "Rusya'dan Sevgilerle",
   "src": "https://www.imdb.com/title/tt0057076/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Rusya'dan Sevgilerle"
  },
  {
   "id": 135,
@@ -2525,7 +2659,8 @@ const films = [
   "star": false,
   "alias": "Altın Parmak",
   "src": "https://www.imdb.com/title/tt0058150/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Altın Parmak"
  },
  {
   "id": 136,
@@ -2544,7 +2679,8 @@ const films = [
   "star": false,
   "alias": "Yıldırım Harekatı",
   "src": "https://www.imdb.com/title/tt0059800/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yıldırım Harekatı"
  },
  {
   "id": 137,
@@ -2563,7 +2699,8 @@ const films = [
   "star": false,
   "alias": "İnsan İki Kere Yaşar",
   "src": "https://www.imdb.com/title/tt0062512/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İnsan İki Kere Yaşar"
  },
  {
   "id": 138,
@@ -2582,7 +2719,8 @@ const films = [
   "star": false,
   "alias": "Kraliçenin Hizmetinde",
   "src": "https://www.imdb.com/title/tt0064757/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kraliçenin Hizmetinde"
  },
  {
   "id": 139,
@@ -2601,7 +2739,8 @@ const films = [
   "star": false,
   "alias": "Elmaslar Ölümsüzdür",
   "src": "https://www.imdb.com/title/tt0066995/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Elmaslar Ölümsüzdür"
  },
  {
   "id": 140,
@@ -2620,7 +2759,8 @@ const films = [
   "star": false,
   "alias": "Yaşamak İçin Öldür",
   "src": "https://www.imdb.com/title/tt0070328/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yaşamak İçin Öldür"
  },
  {
   "id": 141,
@@ -2639,7 +2779,8 @@ const films = [
   "star": false,
   "alias": "Altın Tabancalı Adam",
   "src": "https://www.imdb.com/title/tt0071807/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Altın Tabancalı Adam"
  },
  {
   "id": 142,
@@ -2658,7 +2799,8 @@ const films = [
   "star": false,
   "alias": "Beni Seven Casus",
   "src": "https://www.imdb.com/title/tt0076752/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Beni Seven Casus"
  },
  {
   "id": 143,
@@ -2677,7 +2819,8 @@ const films = [
   "star": false,
   "alias": "Yalnız Gözlerin İçin",
   "src": "https://www.imdb.com/title/tt0082398/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yalnız Gözlerin İçin"
  },
  {
   "id": 144,
@@ -2696,7 +2839,8 @@ const films = [
   "star": false,
   "alias": "Ahtapot",
   "src": "https://www.imdb.com/title/tt0086034/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Ahtapot"
  },
  {
   "id": 145,
@@ -2715,7 +2859,8 @@ const films = [
   "star": false,
   "alias": "Ölüme Bir Bakış",
   "src": "https://www.imdb.com/title/tt0090264/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Ölüme Bir Bakış"
  },
  {
   "id": 146,
@@ -2734,7 +2879,8 @@ const films = [
   "star": false,
   "alias": "Günün Işıkları",
   "src": "https://www.imdb.com/title/tt0093428/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Günün Işıkları"
  },
  {
   "id": 147,
@@ -2753,7 +2899,8 @@ const films = [
   "star": false,
   "alias": "Öldürme Yetkisi",
   "src": "https://www.imdb.com/title/tt0097742/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Öldürme Yetkisi"
  },
  {
   "id": 148,
@@ -2772,7 +2919,8 @@ const films = [
   "star": false,
   "alias": "Dünya Yetmez",
   "src": "https://www.imdb.com/title/tt0143145/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Dünya Yetmez"
  },
  {
   "id": 149,
@@ -2791,7 +2939,8 @@ const films = [
   "star": false,
   "alias": "Başka Gün Öl",
   "src": "https://www.imdb.com/title/tt0246460/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Başka Gün Öl"
  },
  {
   "id": 150,
@@ -2810,7 +2959,8 @@ const films = [
   "star": false,
   "alias": "Quantum of Solace",
   "src": "https://www.imdb.com/title/tt0830515/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Quantum of Solace"
  },
  {
   "id": 151,
@@ -2829,7 +2979,8 @@ const films = [
   "star": false,
   "alias": "Asla Asla Deme",
   "src": "https://www.imdb.com/title/tt0086006/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Asla Asla Deme"
  },
  {
   "id": 152,
@@ -2848,7 +2999,8 @@ const films = [
   "star": false,
   "alias": "Kaçak",
   "src": "https://www.imdb.com/title/tt0106977/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kaçak"
  },
  {
   "id": 153,
@@ -2867,7 +3019,8 @@ const films = [
   "star": false,
   "alias": "U.S. Marshals Kaçak 2",
   "src": "https://www.imdb.com/title/tt0120873/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kaçak 2"
  },
  {
   "id": 154,
@@ -2886,7 +3039,8 @@ const films = [
   "star": false,
   "alias": "Hız Tuzağı",
   "src": "https://www.imdb.com/title/tt0111257/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Hız Tuzağı"
  },
  {
   "id": 155,
@@ -2905,7 +3059,8 @@ const films = [
   "star": false,
   "alias": "Kırılma Noktası",
   "src": "https://www.imdb.com/title/tt0102685/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kırılma Noktası"
  },
  {
   "id": 156,
@@ -2924,7 +3079,8 @@ const films = [
   "star": false,
   "alias": "Taşıyıcı",
   "src": "https://www.imdb.com/title/tt0293662/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Taşıyıcı"
  },
  {
   "id": 157,
@@ -2943,7 +3099,8 @@ const films = [
   "star": false,
   "alias": "Taşıyıcı 2",
   "src": "https://www.imdb.com/title/tt0388482/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Taşıyıcı 2"
  },
  {
   "id": 158,
@@ -2962,7 +3119,8 @@ const films = [
   "star": false,
   "alias": "Taşıyıcı 3",
   "src": "https://www.imdb.com/title/tt1129442/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Taşıyıcı 3"
  },
  {
   "id": 159,
@@ -2981,7 +3139,8 @@ const films = [
   "star": false,
   "alias": "İtalyan İşi",
   "src": "https://www.imdb.com/title/tt0317740/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İtalyan İşi"
  },
  {
   "id": 160,
@@ -3000,7 +3159,8 @@ const films = [
   "star": false,
   "alias": "İtalyan İşi",
   "src": "https://www.imdb.com/title/tt0064505/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İtalyan İşi"
  },
  {
   "id": 161,
@@ -3019,7 +3179,8 @@ const films = [
   "star": false,
   "alias": "Başkanın Bütün Adamları",
   "src": "https://www.imdb.com/title/tt0074119/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Başkanın Bütün Adamları"
  },
  {
   "id": 162,
@@ -3038,7 +3199,8 @@ const films = [
   "star": false,
   "alias": "JFK",
   "src": "https://www.imdb.com/title/tt0102138/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "JFK"
  },
  {
   "id": 163,
@@ -3057,7 +3219,8 @@ const films = [
   "star": false,
   "alias": "Köstebek",
   "src": "https://www.imdb.com/title/tt0140352/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Köstebek"
  },
  {
   "id": 164,
@@ -3076,7 +3239,8 @@ const films = [
   "star": false,
   "alias": "Avukat",
   "src": "https://www.imdb.com/title/tt0465538/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Avukat"
  },
  {
   "id": 165,
@@ -3095,7 +3259,8 @@ const films = [
   "star": false,
   "alias": "Pelikan Dosyası",
   "src": "https://www.imdb.com/title/tt0107798/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Pelikan Dosyası"
  },
  {
   "id": 166,
@@ -3114,7 +3279,8 @@ const films = [
   "star": false,
   "alias": "Şirket",
   "src": "https://www.imdb.com/title/tt0106918/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Şirket"
  },
  {
   "id": 167,
@@ -3133,7 +3299,8 @@ const films = [
   "star": false,
   "alias": "Arka Bahçe",
   "src": "https://www.imdb.com/title/tt0387131/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Arka Bahçe"
  },
  {
   "id": 168,
@@ -3152,7 +3319,8 @@ const films = [
   "star": false,
   "alias": "Çevirmen",
   "src": "https://www.imdb.com/title/tt0373926/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Çevirmen"
  },
  {
   "id": 169,
@@ -3171,7 +3339,8 @@ const films = [
   "star": false,
   "alias": "Aday",
   "src": "https://www.imdb.com/title/tt0208874/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Aday"
  },
  {
   "id": 170,
@@ -3190,7 +3359,8 @@ const films = [
   "star": false,
   "alias": "İyi Çoban",
   "src": "https://www.imdb.com/title/tt0343737/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İyi Çoban"
  },
  {
   "id": 171,
@@ -3209,7 +3379,8 @@ const films = [
   "star": false,
   "alias": "Başkalarının Hayatı",
   "src": "https://www.imdb.com/title/tt0405094/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Başkalarının Hayatı"
  },
  {
   "id": 172,
@@ -3228,7 +3399,8 @@ const films = [
   "star": false,
   "alias": "İnsan Avı",
   "src": "https://www.imdb.com/title/tt1972571/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İnsan Avı"
  },
  {
   "id": 173,
@@ -3247,7 +3419,8 @@ const films = [
   "star": false,
   "alias": "Mossad: İntikam Operasyonu",
   "src": "https://www.imdb.com/title/tt1226753/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Mossad: İntikam Operasyonu"
  },
  {
   "id": 174,
@@ -3266,7 +3439,8 @@ const films = [
   "star": false,
   "alias": "Panama Terzisi",
   "src": "https://www.imdb.com/title/tt0236784/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Panama Terzisi"
  },
  {
   "id": 175,
@@ -3285,7 +3459,8 @@ const films = [
   "star": false,
   "alias": "Rus Evi",
   "src": "https://www.imdb.com/title/tt0100530/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Rus Evi"
  },
  {
   "id": 176,
@@ -3304,7 +3479,8 @@ const films = [
   "star": false,
   "alias": "Çaylak",
   "src": "https://www.imdb.com/title/tt0292506/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Çaylak"
  },
  {
   "id": 177,
@@ -3323,7 +3499,8 @@ const films = [
   "star": false,
   "alias": "Kasım Adamı",
   "src": "https://www.imdb.com/title/tt2402157/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kasım Adamı"
  },
  {
   "id": 178,
@@ -3342,7 +3519,8 @@ const films = [
   "star": false,
   "alias": "İkili",
   "src": "https://www.imdb.com/title/tt1646980/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İkili"
  },
  {
   "id": 179,
@@ -3361,7 +3539,8 @@ const films = [
   "star": false,
   "alias": "Hain",
   "src": "https://www.imdb.com/title/tt0988047/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Hain"
  },
  {
   "id": 180,
@@ -3380,7 +3559,8 @@ const films = [
   "star": false,
   "alias": "İhanet",
   "src": "https://www.imdb.com/title/tt0401997/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İhanet"
  },
  {
   "id": 181,
@@ -3399,7 +3579,8 @@ const films = [
   "star": false,
   "alias": "Görev",
   "src": "https://www.imdb.com/title/tt0118647/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Görev"
  },
  {
   "id": 182,
@@ -3418,7 +3599,8 @@ const films = [
   "star": false,
   "alias": "Şahin ve Kardan Adam",
   "src": "https://www.imdb.com/title/tt0087231/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Şahin ve Kardan Adam"
  },
  {
   "id": 183,
@@ -3437,7 +3619,8 @@ const films = [
   "star": false,
   "alias": "Osterman Hafta Sonu",
   "src": "https://www.imdb.com/title/tt0086058/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Osterman Hafta Sonu"
  },
  {
   "id": 184,
@@ -3456,7 +3639,8 @@ const films = [
   "star": false,
   "alias": "Maraton Adamı",
   "src": "https://www.imdb.com/title/tt0074860/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Maraton Adamı"
  },
  {
   "id": 185,
@@ -3475,7 +3659,8 @@ const films = [
   "star": false,
   "alias": "Brezilyalı Çocuklar",
   "src": "https://www.imdb.com/title/tt0077269/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Brezilyalı Çocuklar"
  },
  {
   "id": 186,
@@ -3494,7 +3679,8 @@ const films = [
   "star": false,
   "alias": "Çin Sendromu",
   "src": "https://www.imdb.com/title/tt0078966/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Çin Sendromu"
  },
  {
   "id": 187,
@@ -3513,7 +3699,8 @@ const films = [
   "star": false,
   "alias": "Z Ölümsüz",
   "src": "https://www.imdb.com/title/tt0065234/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Ölümsüz"
  },
  {
   "id": 188,
@@ -3532,7 +3719,8 @@ const films = [
   "star": false,
   "alias": "Kayıp",
   "src": "https://www.imdb.com/title/tt0084335/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kayıp"
  },
  {
   "id": 189,
@@ -3551,7 +3739,8 @@ const films = [
   "star": false,
   "alias": "Cezayir Savaşı",
   "src": "https://www.imdb.com/title/tt0058946/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Cezayir Savaşı"
  },
  {
   "id": 190,
@@ -3570,7 +3759,8 @@ const films = [
   "star": false,
   "alias": "Sessiz Amerikalı",
   "src": "https://www.imdb.com/title/tt0258068/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sessiz Amerikalı"
  },
  {
   "id": 191,
@@ -3589,7 +3779,8 @@ const films = [
   "star": false,
   "alias": "Dördüncü Protokol",
   "src": "https://www.imdb.com/title/tt0093044/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Dördüncü Protokol"
  },
  {
   "id": 192,
@@ -3608,7 +3799,8 @@ const films = [
   "star": false,
   "alias": "Küçük Davulcu Kız",
   "src": "https://www.imdb.com/title/tt0087629/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Küçük Davulcu Kız"
  },
  {
   "id": 193,
@@ -3627,7 +3819,8 @@ const films = [
   "star": false,
   "alias": "The Spy Gone North Casus Kuzey'e Gidiyor",
   "src": "https://www.imdb.com/title/tt8290698/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Casus Kuzey'e Gidiyor"
  },
  {
   "id": 194,
@@ -3646,7 +3839,8 @@ const films = [
   "star": false,
   "alias": "The Man Standing Next",
   "src": "https://www.imdb.com/title/tt11358398/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "The Man Standing Next"
  },
  {
   "id": 195,
@@ -3665,7 +3859,8 @@ const films = [
   "star": false,
   "alias": "Hunt Av",
   "src": "https://www.imdb.com/title/tt6931658/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Av"
  },
  {
   "id": 196,
@@ -3684,7 +3879,8 @@ const films = [
   "star": false,
   "alias": "En Şiddetli Yıl",
   "src": "https://www.imdb.com/title/tt2937898/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "En Şiddetli Yıl"
  },
  {
   "id": 197,
@@ -3703,7 +3899,8 @@ const films = [
   "star": false,
   "alias": "A Thousand Billion Dollars",
   "src": "https://www.imdb.com/title/tt0082749/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Mille milliards de dollars"
  },
  {
   "id": 198,
@@ -3722,7 +3919,8 @@ const films = [
   "star": false,
   "alias": "Zirveye Giden Yol",
   "src": "https://www.imdb.com/title/tt1124035/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Zirveye Giden Yol"
  },
  {
   "id": 199,
@@ -3741,7 +3939,8 @@ const films = [
   "star": false,
   "alias": "The Post",
   "src": "https://www.imdb.com/title/tt6294822/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "The Post"
  },
  {
   "id": 200,
@@ -3760,7 +3959,8 @@ const films = [
   "star": false,
   "alias": "Dürüst Oyun",
   "src": "https://www.imdb.com/title/tt0977855/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Dürüst Oyun"
  },
  {
   "id": 201,
@@ -3779,7 +3979,8 @@ const films = [
   "star": false,
   "alias": "Muhbir",
   "src": "https://www.imdb.com/title/tt0896872/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Muhbir"
  },
  {
   "id": 202,
@@ -3798,7 +3999,8 @@ const films = [
   "star": false,
   "alias": "Koruma",
   "src": "https://www.imdb.com/title/tt0443632/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Koruma"
  },
  {
   "id": 203,
@@ -3817,7 +4019,8 @@ const films = [
   "star": false,
   "alias": "Amerikalı",
   "src": "https://www.imdb.com/title/tt1440728/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Amerikalı"
  },
  {
   "id": 204,
@@ -3836,7 +4039,8 @@ const films = [
   "star": false,
   "alias": "Kara Şahin Düştü",
   "src": "https://www.imdb.com/title/tt0265086/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kara Şahin Düştü"
  },
  {
   "id": 205,
@@ -3855,7 +4059,8 @@ const films = [
   "star": false,
   "alias": "Zero Dark Thirty Karanlık Operasyon",
   "src": "https://www.imdb.com/title/tt1790885/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Karanlık Operasyon"
  },
  {
   "id": 206,
@@ -3874,7 +4079,8 @@ const films = [
   "star": false,
   "alias": "Ölümcül Tuzak",
   "src": "https://www.imdb.com/title/tt0887912/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Ölümcül Tuzak"
  },
  {
   "id": 207,
@@ -3893,7 +4099,8 @@ const films = [
   "star": false,
   "alias": "Son Kalan",
   "src": "https://www.imdb.com/title/tt1091191/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Son Kalan"
  },
  {
   "id": 208,
@@ -3912,7 +4119,8 @@ const films = [
   "star": false,
   "alias": "Keskin Nişancı",
   "src": "https://www.imdb.com/title/tt2179136/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Keskin Nişancı"
  },
  {
   "id": 209,
@@ -3931,7 +4139,8 @@ const films = [
   "star": false,
   "alias": "12 Savaşçı",
   "src": "https://www.imdb.com/title/tt1413492/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "12 Savaşçı"
  },
  {
   "id": 210,
@@ -3950,7 +4159,8 @@ const films = [
   "star": false,
   "alias": "Güneşin Gözyaşları",
   "src": "https://www.imdb.com/title/tt0314353/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Güneşin Gözyaşları"
  },
  {
   "id": 211,
@@ -3969,7 +4179,8 @@ const films = [
   "star": false,
   "alias": "Krallık",
   "src": "https://www.imdb.com/title/tt0431197/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Krallık"
  },
  {
   "id": 212,
@@ -3988,7 +4199,8 @@ const films = [
   "star": false,
   "alias": "Yeşil Bölge",
   "src": "https://www.imdb.com/title/tt0947810/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yeşil Bölge"
  },
  {
   "id": 213,
@@ -4007,7 +4219,8 @@ const films = [
   "star": false,
   "alias": "Cesaret Kanunu",
   "src": "https://www.imdb.com/title/tt1591479/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Cesaret Kanunu"
  },
  {
   "id": 214,
@@ -4026,7 +4239,8 @@ const films = [
   "star": false,
   "alias": "Karakol",
   "src": "https://www.imdb.com/title/tt3833480/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Karakol"
  },
  {
   "id": 215,
@@ -4045,7 +4259,8 @@ const films = [
   "star": false,
   "alias": "The Covenant Söz",
   "src": "https://www.imdb.com/title/tt4873118/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Söz"
  },
  {
   "id": 216,
@@ -4064,7 +4279,8 @@ const films = [
   "star": false,
   "alias": "Duvar",
   "src": "https://www.imdb.com/title/tt4218696/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Duvar"
  },
  {
   "id": 217,
@@ -4083,7 +4299,8 @@ const films = [
   "star": false,
   "alias": "Büyük Baskın",
   "src": "https://www.imdb.com/title/tt0326905/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Büyük Baskın"
  },
  {
   "id": 218,
@@ -4102,7 +4319,8 @@ const films = [
   "star": false,
   "alias": "Düşman Hattında",
   "src": "https://www.imdb.com/title/tt0159273/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Düşman Hattında"
  },
  {
   "id": 219,
@@ -4121,7 +4339,8 @@ const films = [
   "star": false,
   "alias": "Jadotville Kuşatması",
   "src": "https://www.imdb.com/title/tt3922798/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Jadotville Kuşatması"
  },
  {
   "id": 220,
@@ -4140,7 +4359,8 @@ const films = [
   "star": false,
   "alias": "1917",
   "src": "https://www.imdb.com/title/tt8579674/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "1917"
  },
  {
   "id": 221,
@@ -4159,7 +4379,8 @@ const films = [
   "star": false,
   "alias": "Er Ryan'ı Kurtarmak",
   "src": "https://www.imdb.com/title/tt0120815/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Er Ryan'ı Kurtarmak"
  },
  {
   "id": 222,
@@ -4178,7 +4399,8 @@ const films = [
   "star": false,
   "alias": "Dunkirk",
   "src": "https://www.imdb.com/title/tt5013056/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Dunkirk"
  },
  {
   "id": 223,
@@ -4197,7 +4419,8 @@ const films = [
   "star": false,
   "alias": "Denizaltı",
   "src": "https://www.imdb.com/title/tt0082096/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Denizaltı"
  },
  {
   "id": 224,
@@ -4216,7 +4439,8 @@ const films = [
   "star": false,
   "alias": "Kartalların Uçtuğu Yer",
   "src": "https://www.imdb.com/title/tt0065207/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kartalların Uçtuğu Yer"
  },
  {
   "id": 225,
@@ -4235,7 +4459,8 @@ const films = [
   "star": false,
   "alias": "Navaron'un Topları",
   "src": "https://www.imdb.com/title/tt0054953/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Navaron'un Topları"
  },
  {
   "id": 226,
@@ -4254,7 +4479,8 @@ const films = [
   "star": false,
   "alias": "12 Kahraman Haydut",
   "src": "https://www.imdb.com/title/tt0061578/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "12 Kahraman Haydut"
  },
  {
   "id": 227,
@@ -4273,7 +4499,8 @@ const films = [
   "star": false,
   "alias": "Kwai Köprüsü",
   "src": "https://www.imdb.com/title/tt0050212/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kwai Köprüsü"
  },
  {
   "id": 228,
@@ -4292,7 +4519,8 @@ const films = [
   "star": false,
   "alias": "Büyük Kaçış",
   "src": "https://www.imdb.com/title/tt0057115/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Büyük Kaçış"
  },
  {
   "id": 229,
@@ -4311,7 +4539,8 @@ const films = [
   "star": false,
   "alias": "Kartal Kondu",
   "src": "https://www.imdb.com/title/tt0074452/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kartal Kondu"
  },
  {
   "id": 230,
@@ -4330,7 +4559,8 @@ const films = [
   "star": false,
   "alias": "Navaron'dan Kuvvet 10",
   "src": "https://www.imdb.com/title/tt0077572/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Navaron'dan Kuvvet 10"
  },
  {
   "id": 231,
@@ -4349,7 +4579,8 @@ const films = [
   "star": false,
   "alias": "Altın Avcıları",
   "src": "https://www.imdb.com/title/tt0065938/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Altın Avcıları"
  },
  {
   "id": 232,
@@ -4368,7 +4599,8 @@ const films = [
   "star": false,
   "alias": "Yaban Kazları",
   "src": "https://www.imdb.com/title/tt0078492/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yaban Kazları"
  },
  {
   "id": 233,
@@ -4387,7 +4619,8 @@ const films = [
   "star": false,
   "alias": "Savaş Köpekleri",
   "src": "https://www.imdb.com/title/tt0080641/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Savaş Köpekleri"
  },
  {
   "id": 234,
@@ -4406,7 +4639,8 @@ const films = [
   "star": false,
   "alias": "Üç Kral",
   "src": "https://www.imdb.com/title/tt0120188/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Üç Kral"
  },
  {
   "id": 235,
@@ -4425,7 +4659,8 @@ const films = [
   "star": false,
   "alias": "Kapımdaki Düşman",
   "src": "https://www.imdb.com/title/tt0215750/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kapımdaki Düşman"
  },
  {
   "id": 236,
@@ -4444,7 +4679,8 @@ const films = [
   "star": false,
   "alias": "Fury",
   "src": "https://www.imdb.com/title/tt2713180/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Fury"
  },
  {
   "id": 237,
@@ -4463,7 +4699,8 @@ const films = [
   "star": false,
   "alias": "İnce Kırmızı Hat",
   "src": "https://www.imdb.com/title/tt0120863/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İnce Kırmızı Hat"
  },
  {
   "id": 238,
@@ -4482,7 +4719,8 @@ const films = [
   "star": false,
   "alias": "Müfreze",
   "src": "https://www.imdb.com/title/tt0091763/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Müfreze"
  },
  {
   "id": 239,
@@ -4501,7 +4739,8 @@ const films = [
   "star": false,
   "alias": "Kıyamet",
   "src": "https://www.imdb.com/title/tt0078788/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kıyamet"
  },
  {
   "id": 240,
@@ -4520,7 +4759,8 @@ const films = [
   "star": false,
   "alias": "Full Metal Jacket",
   "src": "https://www.imdb.com/title/tt0093058/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Full Metal Jacket"
  },
  {
   "id": 241,
@@ -4539,7 +4779,8 @@ const films = [
   "star": false,
   "alias": "Çok Uzak Bir Köprü",
   "src": "https://www.imdb.com/title/tt0075784/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Çok Uzak Bir Köprü"
  },
  {
   "id": 242,
@@ -4558,7 +4799,8 @@ const films = [
   "star": false,
   "alias": "Tora! Tora! Tora!",
   "src": "https://www.imdb.com/title/tt0066473/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Tora! Tora! Tora!"
  },
  {
   "id": 243,
@@ -4577,7 +4819,8 @@ const films = [
   "star": false,
   "alias": "En Uzun Gün",
   "src": "https://www.imdb.com/title/tt0056197/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "En Uzun Gün"
  },
  {
   "id": 244,
@@ -4596,7 +4839,8 @@ const films = [
   "star": false,
   "alias": "İsyan",
   "src": "https://www.imdb.com/title/tt0046816/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İsyan"
  },
  {
   "id": 245,
@@ -4615,7 +4859,8 @@ const films = [
   "star": false,
   "alias": "Bedford Olayı",
   "src": "https://www.imdb.com/title/tt0058962/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Bedford Olayı"
  },
  {
   "id": 246,
@@ -4634,7 +4879,8 @@ const films = [
   "star": false,
   "alias": "Denizaltı Savaşı",
   "src": "https://www.imdb.com/title/tt0050356/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Denizaltı Savaşı"
  },
  {
   "id": 247,
@@ -4653,7 +4899,8 @@ const films = [
   "star": false,
   "alias": "Sessiz ve Derin",
   "src": "https://www.imdb.com/title/tt0052151/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sessiz ve Derin"
  },
  {
   "id": 248,
@@ -4672,7 +4919,8 @@ const films = [
   "star": false,
   "alias": "K-19: Dul Bırakan",
   "src": "https://www.imdb.com/title/tt0267626/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "K-19: Dul Bırakan"
  },
  {
   "id": 249,
@@ -4691,7 +4939,8 @@ const films = [
   "star": false,
   "alias": "Köstebek",
   "src": "https://www.imdb.com/title/tt0407887/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Köstebek"
  },
  {
   "id": 250,
@@ -4710,7 +4959,8 @@ const films = [
   "star": false,
   "alias": "İlk Gün",
   "src": "https://www.imdb.com/title/tt0139654/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İlk Gün"
  },
  {
   "id": 251,
@@ -4729,7 +4979,8 @@ const films = [
   "star": false,
   "alias": "Hırsızlar Şehri",
   "src": "https://www.imdb.com/title/tt0840361/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Hırsızlar Şehri"
  },
  {
   "id": 252,
@@ -4748,7 +4999,8 @@ const films = [
   "star": false,
   "alias": "Los Angeles Sırları",
   "src": "https://www.imdb.com/title/tt0119488/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Los Angeles Sırları"
  },
  {
   "id": 253,
@@ -4767,7 +5019,8 @@ const films = [
   "star": false,
   "alias": "Olağan Şüpheliler",
   "src": "https://www.imdb.com/title/tt0114814/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Olağan Şüpheliler"
  },
  {
   "id": 254,
@@ -4786,7 +5039,8 @@ const films = [
   "star": false,
   "alias": "Yedi",
   "src": "https://www.imdb.com/title/tt0114369/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yedi"
  },
  {
   "id": 255,
@@ -4805,7 +5059,8 @@ const films = [
   "star": false,
   "alias": "Zodyak",
   "src": "https://www.imdb.com/title/tt0443706/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Zodyak"
  },
  {
   "id": 256,
@@ -4824,7 +5079,8 @@ const films = [
   "star": false,
   "alias": "Tutsak",
   "src": "https://www.imdb.com/title/tt1392214/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Tutsak"
  },
  {
   "id": 257,
@@ -4843,7 +5099,8 @@ const films = [
   "star": false,
   "alias": "İhtiyarlara Yer Yok",
   "src": "https://www.imdb.com/title/tt0477348/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İhtiyarlara Yer Yok"
  },
  {
   "id": 258,
@@ -4862,7 +5119,8 @@ const films = [
   "star": false,
   "alias": "Kanunun Kuvveti",
   "src": "https://www.imdb.com/title/tt0067116/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kanunun Kuvveti"
  },
  {
   "id": 259,
@@ -4881,7 +5139,8 @@ const films = [
   "star": false,
   "alias": "Kanunun Kuvveti 2",
   "src": "https://www.imdb.com/title/tt0073018/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kanunun Kuvveti 2"
  },
  {
   "id": 260,
@@ -4900,7 +5159,8 @@ const films = [
   "star": false,
   "alias": "Bullitt",
   "src": "https://www.imdb.com/title/tt0062765/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Bullitt"
  },
  {
   "id": 261,
@@ -4919,7 +5179,8 @@ const films = [
   "star": false,
   "alias": "Serpico",
   "src": "https://www.imdb.com/title/tt0070666/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Serpico"
  },
  {
   "id": 262,
@@ -4938,7 +5199,8 @@ const films = [
   "star": false,
   "alias": "Köpeklerin Günü",
   "src": "https://www.imdb.com/title/tt0072890/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Köpeklerin Günü"
  },
  {
   "id": 263,
@@ -4957,7 +5219,8 @@ const films = [
   "star": false,
   "alias": "Hırsız",
   "src": "https://www.imdb.com/title/tt0083190/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Hırsız"
  },
  {
   "id": 264,
@@ -4976,7 +5239,8 @@ const films = [
   "star": false,
   "alias": "Miami Vice",
   "src": "https://www.imdb.com/title/tt0430357/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Miami Vice"
  },
  {
   "id": 265,
@@ -4995,7 +5259,8 @@ const films = [
   "star": false,
   "alias": "Blackhat Siber",
   "src": "https://www.imdb.com/title/tt2717822/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Siber"
  },
  {
   "id": 266,
@@ -5014,7 +5279,8 @@ const films = [
   "star": false,
   "alias": "Halk Düşmanları",
   "src": "https://www.imdb.com/title/tt1152836/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Halk Düşmanları"
  },
  {
   "id": 267,
@@ -5033,7 +5299,8 @@ const films = [
   "star": false,
   "alias": "Silahın Yolu",
   "src": "https://www.imdb.com/title/tt0202677/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Silahın Yolu"
  },
  {
   "id": 268,
@@ -5052,7 +5319,8 @@ const films = [
   "star": false,
   "alias": "İçerideki Adam",
   "src": "https://www.imdb.com/title/tt0454848/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İçerideki Adam"
  },
  {
   "id": 269,
@@ -5071,7 +5339,8 @@ const films = [
   "star": false,
   "alias": "Telefon Kulübesi",
   "src": "https://www.imdb.com/title/tt0183649/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Telefon Kulübesi"
  },
  {
   "id": 270,
@@ -5090,7 +5359,8 @@ const films = [
   "star": false,
   "alias": "Panik Odası",
   "src": "https://www.imdb.com/title/tt0258000/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Panik Odası"
  },
  {
   "id": 271,
@@ -5109,7 +5379,8 @@ const films = [
   "star": false,
   "alias": "Rehine",
   "src": "https://www.imdb.com/title/tt0340163/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Rehine"
  },
  {
   "id": 272,
@@ -5128,7 +5399,8 @@ const films = [
   "star": false,
   "alias": "Gerçeğin Peşinde",
   "src": "https://www.imdb.com/title/tt1568338/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Gerçeğin Peşinde"
  },
  {
   "id": 273,
@@ -5147,7 +5419,8 @@ const films = [
   "star": false,
   "alias": "Kılıçbalığı",
   "src": "https://www.imdb.com/title/tt0244244/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kılıçbalığı"
  },
  {
   "id": 274,
@@ -5166,7 +5439,8 @@ const films = [
   "star": false,
   "alias": "Pelham 1-2-3",
   "src": "https://www.imdb.com/title/tt0072251/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Pelham 1-2-3"
  },
  {
   "id": 275,
@@ -5185,7 +5459,8 @@ const films = [
   "star": false,
   "alias": "Metrodan Kaçış",
   "src": "https://www.imdb.com/title/tt1111422/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Metrodan Kaçış"
  },
  {
   "id": 276,
@@ -5204,7 +5479,8 @@ const films = [
   "star": false,
   "alias": "Durdurulamaz",
   "src": "https://www.imdb.com/title/tt0477080/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Durdurulamaz"
  },
  {
   "id": 277,
@@ -5223,7 +5499,8 @@ const films = [
   "star": false,
   "alias": "Kaçış Planı",
   "src": "https://www.imdb.com/title/tt1458175/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kaçış Planı"
  },
  {
   "id": 278,
@@ -5242,7 +5519,8 @@ const films = [
   "star": false,
   "alias": "Adalet Peşinde",
   "src": "https://www.imdb.com/title/tt1197624/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Adalet Peşinde"
  },
  {
   "id": 279,
@@ -5261,7 +5539,8 @@ const films = [
   "star": false,
   "alias": "İçindeki Yabancı",
   "src": "https://www.imdb.com/title/tt0476964/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İçindeki Yabancı"
  },
  {
   "id": 280,
@@ -5280,7 +5559,8 @@ const films = [
   "star": false,
   "alias": "Hesaplaşma 2",
   "src": "https://www.imdb.com/title/tt7068946/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Hesaplaşma 2"
  },
  {
   "id": 281,
@@ -5299,7 +5579,8 @@ const films = [
   "star": false,
   "alias": "İntikam Vakti",
   "src": "https://www.imdb.com/title/tt11083552/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İntikam Vakti"
  },
  {
   "id": 282,
@@ -5318,7 +5599,8 @@ const films = [
   "star": false,
   "alias": "The Gentlemen",
   "src": "https://www.imdb.com/title/tt8367814/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "The Gentlemen"
  },
  {
   "id": 283,
@@ -5337,7 +5619,8 @@ const films = [
   "star": false,
   "alias": "Kapışma",
   "src": "https://www.imdb.com/title/tt0208092/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kapışma"
  },
  {
   "id": 284,
@@ -5356,7 +5639,8 @@ const films = [
   "star": false,
   "alias": "Ateşten Kalbe Akıldan Dumana",
   "src": "https://www.imdb.com/title/tt0120735/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Ateşten Kalbe Akıldan Dumana"
  },
  {
   "id": 285,
@@ -5375,7 +5659,8 @@ const films = [
   "star": false,
   "alias": "RocknRolla",
   "src": "https://www.imdb.com/title/tt1032755/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "RocknRolla"
  },
  {
   "id": 286,
@@ -5394,7 +5679,8 @@ const films = [
   "star": false,
   "alias": "Suç Takımı",
   "src": "https://www.imdb.com/title/tt1259528/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Suç Takımı"
  },
  {
   "id": 287,
@@ -5413,7 +5699,8 @@ const films = [
   "star": false,
   "alias": "Suç Takımı 2: Pantera",
   "src": "https://www.imdb.com/title/tt8008948/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Suç Takımı 2: Pantera"
  },
  {
   "id": 288,
@@ -5432,7 +5719,8 @@ const films = [
   "star": false,
   "alias": "Tehlikeli Takip",
   "src": "https://www.imdb.com/title/tt1855199/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Tehlikeli Takip"
  },
  {
   "id": 289,
@@ -5451,7 +5739,8 @@ const films = [
   "star": false,
   "alias": "Sokağın Kralları",
   "src": "https://www.imdb.com/title/tt0421073/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sokağın Kralları"
  },
  {
   "id": 290,
@@ -5470,7 +5759,8 @@ const films = [
   "star": false,
   "alias": "Narc Uyuşturucu Polisi",
   "src": "https://www.imdb.com/title/tt0272207/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Uyuşturucu Polisi"
  },
  {
   "id": 291,
@@ -5489,7 +5779,8 @@ const films = [
   "star": false,
   "alias": "Tehlikeli Aslar",
   "src": "https://www.imdb.com/title/tt0475394/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Tehlikeli Aslar"
  },
  {
   "id": 292,
@@ -5508,7 +5799,8 @@ const films = [
   "star": false,
   "alias": "Gri Kurt",
   "src": "https://www.imdb.com/title/tt1601913/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Gri Kurt"
  },
  {
   "id": 293,
@@ -5527,7 +5819,8 @@ const films = [
   "star": false,
   "alias": "A Takımı",
   "src": "https://www.imdb.com/title/tt0429493/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "A Takımı"
  },
  {
   "id": 294,
@@ -5546,7 +5839,8 @@ const films = [
   "star": false,
   "alias": "Tetikçi",
   "src": "https://www.imdb.com/title/tt0822854/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Tetikçi"
  },
  {
   "id": 295,
@@ -5565,7 +5859,8 @@ const films = [
   "star": false,
   "alias": "Baskın",
   "src": "https://www.imdb.com/title/tt1899353/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Baskın"
  },
  {
   "id": 296,
@@ -5584,7 +5879,8 @@ const films = [
   "star": false,
   "alias": "Gece Bizi Yutacak",
   "src": "https://www.imdb.com/title/tt6116856/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Gece Bizi Yutacak"
  },
  {
   "id": 297,
@@ -5603,7 +5899,8 @@ const films = [
   "star": false,
   "alias": "Headshot",
   "src": "https://www.imdb.com/title/tt5147214/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Headshot"
  },
  {
   "id": 298,
@@ -5622,7 +5919,8 @@ const films = [
   "star": false,
   "alias": "Kill",
   "src": "https://www.imdb.com/title/tt28259207/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kill"
  },
  {
   "id": 299,
@@ -5641,7 +5939,8 @@ const films = [
   "star": false,
   "alias": "RRR",
   "src": "https://www.imdb.com/title/tt8178634/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "RRR"
  },
  {
   "id": 300,
@@ -5660,7 +5959,8 @@ const films = [
   "star": false,
   "alias": "SPL: Sha Po Lang Kill Zone",
   "src": "https://www.imdb.com/title/tt0478024/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "SPL: Kill Zone"
  },
  {
   "id": 301,
@@ -5679,7 +5979,8 @@ const films = [
   "star": false,
   "alias": "Flash Point",
   "src": "https://www.imdb.com/title/tt0992911/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Flash Point"
  },
  {
   "id": 302,
@@ -5698,7 +5999,8 @@ const films = [
   "star": false,
   "alias": "Polis Hikayesi",
   "src": "https://www.imdb.com/title/tt0089374/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Polis Hikayesi"
  },
  {
   "id": 303,
@@ -5717,7 +6019,8 @@ const films = [
   "star": false,
   "alias": "Hard Boiled",
   "src": "https://www.imdb.com/title/tt0104684/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Hard Boiled"
  },
  {
   "id": 304,
@@ -5736,7 +6039,8 @@ const films = [
   "star": false,
   "alias": "A Better Tomorrow",
   "src": "https://www.imdb.com/title/tt0092263/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "A Better Tomorrow"
  },
  {
   "id": 305,
@@ -5755,7 +6059,8 @@ const films = [
   "star": false,
   "alias": "Bullet in the Head",
   "src": "https://www.imdb.com/title/tt0099426/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Bullet in the Head"
  },
  {
   "id": 306,
@@ -5774,7 +6079,8 @@ const films = [
   "star": false,
   "alias": "Kirli İşler",
   "src": "https://www.imdb.com/title/tt0338564/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kirli İşler"
  },
  {
   "id": 307,
@@ -5793,7 +6099,8 @@ const films = [
   "star": false,
   "alias": "Kirli İşler 2",
   "src": "https://www.imdb.com/title/tt0369060/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kirli İşler 2"
  },
  {
   "id": 308,
@@ -5812,7 +6119,8 @@ const films = [
   "star": false,
   "alias": "Kirli İşler 3",
   "src": "https://www.imdb.com/title/tt0374339/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kirli İşler 3"
  },
  {
   "id": 309,
@@ -5831,7 +6139,8 @@ const films = [
   "star": false,
   "alias": "Election Seçim",
   "src": "https://www.imdb.com/title/tt0434008/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Seçim"
  },
  {
   "id": 310,
@@ -5850,7 +6159,8 @@ const films = [
   "star": false,
   "alias": "Triad Election Seçim 2",
   "src": "https://www.imdb.com/title/tt0491244/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Seçim 2"
  },
  {
   "id": 311,
@@ -5869,7 +6179,8 @@ const films = [
   "star": false,
   "alias": "Exiled Sürgün",
   "src": "https://www.imdb.com/title/tt0796212/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sürgün"
  },
  {
   "id": 312,
@@ -5888,7 +6199,8 @@ const films = [
   "star": false,
   "alias": "Drug War Uyuşturucu Savaşı",
   "src": "https://www.imdb.com/title/tt2165735/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Uyuşturucu Savaşı"
  },
  {
   "id": 313,
@@ -5907,7 +6219,8 @@ const films = [
   "star": false,
   "alias": "Sarı Deniz",
   "src": "https://www.imdb.com/title/tt1230385/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sarı Deniz"
  },
  {
   "id": 314,
@@ -5926,7 +6239,8 @@ const films = [
   "star": false,
   "alias": "The Chaser Takipçi",
   "src": "https://www.imdb.com/title/tt1190539/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Takipçi"
  },
  {
   "id": 315,
@@ -5945,7 +6259,8 @@ const films = [
   "star": false,
   "alias": "Cinayet Günlüğü",
   "src": "https://www.imdb.com/title/tt0353969/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Cinayet Günlüğü"
  },
  {
   "id": 316,
@@ -5964,7 +6279,8 @@ const films = [
   "star": false,
   "alias": "Yeni Dünya",
   "src": "https://www.imdb.com/title/tt2625030/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yeni Dünya"
  },
  {
   "id": 317,
@@ -5983,7 +6299,8 @@ const films = [
   "star": false,
   "alias": "The Outlaws Suçlular",
   "src": "https://www.imdb.com/title/tt7468056/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Suçlular"
  },
  {
   "id": 318,
@@ -6002,7 +6319,8 @@ const films = [
   "star": false,
   "alias": "The Roundup",
   "src": "https://www.imdb.com/title/tt15838850/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "The Roundup"
  },
  {
   "id": 319,
@@ -6021,7 +6339,8 @@ const films = [
   "star": false,
   "alias": "The Roundup 3",
   "src": "https://www.imdb.com/title/tt21364552/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "The Roundup 3"
  },
  {
   "id": 320,
@@ -6040,7 +6359,8 @@ const films = [
   "star": false,
   "alias": "The Roundup 4 Punishment",
   "src": "https://www.imdb.com/title/tt27811040/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "The Roundup 4: Punishment"
  },
  {
   "id": 321,
@@ -6059,7 +6379,8 @@ const films = [
   "star": false,
   "alias": "Kimse",
   "src": "https://www.imdb.com/title/tt7888964/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kimse"
  },
  {
   "id": 322,
@@ -6078,7 +6399,8 @@ const films = [
   "star": false,
   "alias": "Kimse 2",
   "src": "https://www.imdb.com/title/tt28996126/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kimse 2"
  },
  {
   "id": 323,
@@ -6097,7 +6419,8 @@ const films = [
   "star": false,
   "alias": "Arıcı Ölüm Kovanı",
   "src": "https://www.imdb.com/title/tt15314262/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Ölüm Kovanı"
  },
  {
   "id": 324,
@@ -6116,7 +6439,8 @@ const films = [
   "star": false,
   "alias": "Suikast Treni",
   "src": "https://www.imdb.com/title/tt12593682/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Suikast Treni"
  },
  {
   "id": 325,
@@ -6135,7 +6459,8 @@ const films = [
   "star": false,
   "alias": "Kod Adı U.N.C.L.E.",
   "src": "https://www.imdb.com/title/tt1638355/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kod Adı U.N.C.L.E."
  },
  {
   "id": 326,
@@ -6154,7 +6479,8 @@ const films = [
   "star": false,
   "alias": "Atomik Sarışın",
   "src": "https://www.imdb.com/title/tt2406566/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Atomik Sarışın"
  },
  {
   "id": 327,
@@ -6173,7 +6499,8 @@ const films = [
   "star": false,
   "alias": "Kızıl Serçe",
   "src": "https://www.imdb.com/title/tt2873282/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kızıl Serçe"
  },
  {
   "id": 328,
@@ -6192,7 +6519,8 @@ const films = [
   "star": false,
   "alias": "Anna",
   "src": "https://www.imdb.com/title/tt7456310/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Anna"
  },
  {
   "id": 329,
@@ -6211,7 +6539,8 @@ const films = [
   "star": false,
   "alias": "Çapraz Ateş",
   "src": "https://www.imdb.com/title/tt1506999/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Çapraz Ateş"
  },
  {
   "id": 330,
@@ -6230,7 +6559,8 @@ const films = [
   "star": false,
   "alias": "Centilmen Olmayan Savaş Bakanlığı",
   "src": "https://www.imdb.com/title/tt5177120/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Centilmen Olmayan Savaş Bakanlığı"
  },
  {
   "id": 331,
@@ -6249,7 +6579,8 @@ const films = [
   "star": false,
   "alias": "Valkyrie Operasyonu",
   "src": "https://www.imdb.com/title/tt0985699/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Valkyrie Operasyonu"
  },
  {
   "id": 332,
@@ -6268,7 +6599,8 @@ const films = [
   "star": false,
   "alias": "Anthropoid",
   "src": "https://www.imdb.com/title/tt4190530/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Anthropoid"
  },
  {
   "id": 333,
@@ -6287,7 +6619,8 @@ const films = [
   "star": false,
   "alias": "Direniş",
   "src": "https://www.imdb.com/title/tt1034303/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Direniş"
  },
  {
   "id": 334,
@@ -6306,7 +6639,8 @@ const films = [
   "star": false,
   "alias": "Son Operasyon",
   "src": "https://www.imdb.com/title/tt5208252/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Son Operasyon"
  },
  {
   "id": 335,
@@ -6325,7 +6659,8 @@ const films = [
   "star": false,
   "alias": "Kıyma Operasyonu",
   "src": "https://www.imdb.com/title/tt1879016/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kıyma Operasyonu"
  },
  {
   "id": 336,
@@ -6344,7 +6679,8 @@ const films = [
   "star": false,
   "alias": "Münih: Savaşın Eşiğinde",
   "src": "https://www.imdb.com/title/tt7475578/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Münih: Savaşın Eşiğinde"
  },
  {
   "id": 337,
@@ -6363,7 +6699,8 @@ const films = [
   "star": false,
   "alias": "Son Kale",
   "src": "https://www.imdb.com/title/tt0272020/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Son Kale"
  },
  {
   "id": 338,
@@ -6382,7 +6719,8 @@ const films = [
   "star": false,
   "alias": "Kaptan Phillips",
   "src": "https://www.imdb.com/title/tt1535109/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kaptan Phillips"
  },
  {
   "id": 339,
@@ -6401,7 +6739,8 @@ const films = [
   "star": false,
   "alias": "Komplo Teorisi",
   "src": "https://www.imdb.com/title/tt0118883/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Komplo Teorisi"
  },
  {
   "id": 340,
@@ -6420,7 +6759,8 @@ const films = [
   "star": false,
   "alias": "Korku Yolu",
   "src": "https://www.imdb.com/title/tt0137363/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Korku Yolu"
  },
  {
   "id": 341,
@@ -6439,7 +6779,8 @@ const films = [
   "star": false,
   "alias": "Oyun",
   "src": "https://www.imdb.com/title/tt0119174/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Oyun"
  },
  {
   "id": 342,
@@ -6458,7 +6799,8 @@ const films = [
   "star": false,
   "alias": "Mutlak Güç",
   "src": "https://www.imdb.com/title/tt0118548/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Mutlak Güç"
  },
  {
   "id": 343,
@@ -6477,7 +6819,8 @@ const films = [
   "star": false,
   "alias": "Beyaz Saray'da Cinayet",
   "src": "https://www.imdb.com/title/tt0119731/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Beyaz Saray'da Cinayet"
  },
  {
   "id": 344,
@@ -6496,7 +6839,8 @@ const films = [
   "star": false,
   "alias": "Generalin Kızı",
   "src": "https://www.imdb.com/title/tt0144214/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Generalin Kızı"
  },
  {
   "id": 345,
@@ -6515,7 +6859,8 @@ const films = [
   "star": false,
   "alias": "Müvekkil",
   "src": "https://www.imdb.com/title/tt0109446/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Müvekkil"
  },
  {
   "id": 346,
@@ -6534,7 +6879,8 @@ const films = [
   "star": false,
   "alias": "Birkaç İyi Adam",
   "src": "https://www.imdb.com/title/tt0104257/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Birkaç İyi Adam"
  },
  {
   "id": 347,
@@ -6553,7 +6899,8 @@ const films = [
   "star": false,
   "alias": "Cinayet Gecesi",
   "src": "https://www.imdb.com/title/tt0488120/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Cinayet Gecesi"
  },
  {
   "id": 348,
@@ -6572,7 +6919,8 @@ const films = [
   "star": false,
   "alias": "Güneşin Karanlığı",
   "src": "https://www.imdb.com/title/tt1189340/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Güneşin Karanlığı"
  },
  {
   "id": 349,
@@ -6591,7 +6939,8 @@ const films = [
   "star": false,
   "alias": "Çok Şey Bilen Adam",
   "src": "https://www.imdb.com/title/tt0049470/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Çok Şey Bilen Adam"
  },
  {
   "id": 350,
@@ -6610,7 +6959,8 @@ const films = [
   "star": false,
   "alias": "Yabancı Muhabir",
   "src": "https://www.imdb.com/title/tt0032484/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yabancı Muhabir"
  },
  {
   "id": 351,
@@ -6629,7 +6979,8 @@ const films = [
   "star": false,
   "alias": "Sabotajcı",
   "src": "https://www.imdb.com/title/tt0035279/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sabotajcı"
  },
  {
   "id": 352,
@@ -6648,7 +6999,8 @@ const films = [
   "star": false,
   "alias": "Kaybolan Kadın",
   "src": "https://www.imdb.com/title/tt0030341/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kaybolan Kadın"
  },
  {
   "id": 353,
@@ -6667,7 +7019,8 @@ const films = [
   "star": false,
   "alias": "Yırtık Perde",
   "src": "https://www.imdb.com/title/tt0061107/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yırtık Perde"
  },
  {
   "id": 354,
@@ -6686,7 +7039,8 @@ const films = [
   "star": false,
   "alias": "Gölgeler Ordusu L'Armée des ombres",
   "src": "https://www.imdb.com/title/tt0064040/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Gölgeler Ordusu"
  },
  {
   "id": 355,
@@ -6705,7 +7059,8 @@ const films = [
   "star": false,
   "alias": "Kızıl Çember",
   "src": "https://www.imdb.com/title/tt0065531/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kızıl Çember"
  },
  {
   "id": 356,
@@ -6724,7 +7079,8 @@ const films = [
   "star": false,
   "alias": "Rififi",
   "src": "https://www.imdb.com/title/tt0048021/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Rififi"
  },
  {
   "id": 357,
@@ -6743,7 +7099,8 @@ const films = [
   "star": false,
   "alias": "Son Darbe",
   "src": "https://www.imdb.com/title/tt0049406/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Son Darbe"
  },
  {
   "id": 358,
@@ -6762,7 +7119,8 @@ const films = [
   "star": false,
   "alias": "Asfalt Ormanı",
   "src": "https://www.imdb.com/title/tt0042208/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Asfalt Ormanı"
  },
  {
   "id": 359,
@@ -6781,7 +7139,8 @@ const films = [
   "star": false,
   "alias": "Bitmeyen Balayı",
   "src": "https://www.imdb.com/title/tt0052311/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Bitmeyen Balayı"
  },
  {
   "id": 360,
@@ -6800,7 +7159,8 @@ const films = [
   "star": false,
   "alias": "Çin Mahallesi",
   "src": "https://www.imdb.com/title/tt0071315/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Çin Mahallesi"
  },
  {
   "id": 361,
@@ -6819,7 +7179,8 @@ const films = [
   "star": false,
   "alias": "Eddie Coyle'un Arkadaşları",
   "src": "https://www.imdb.com/title/tt0070077/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Eddie Coyle'un Arkadaşları"
  },
  {
   "id": 362,
@@ -6838,7 +7199,8 @@ const films = [
   "star": false,
   "alias": "Kaçış",
   "src": "https://www.imdb.com/title/tt0068638/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kaçış"
  },
  {
   "id": 363,
@@ -6857,7 +7219,8 @@ const films = [
   "star": false,
   "alias": "Sürücü",
   "src": "https://www.imdb.com/title/tt0077474/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sürücü"
  },
  {
   "id": 364,
@@ -6876,7 +7239,8 @@ const films = [
   "star": false,
   "alias": "Los Angeles'ta Yaşamak ve Ölmek",
   "src": "https://www.imdb.com/title/tt0090180/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Los Angeles'ta Yaşamak ve Ölmek"
  },
  {
   "id": 365,
@@ -6895,7 +7259,8 @@ const films = [
   "star": false,
   "alias": "Carlito'nun Yolu",
   "src": "https://www.imdb.com/title/tt0106519/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Carlito'nun Yolu"
  },
  {
   "id": 366,
@@ -6914,7 +7279,8 @@ const films = [
   "star": false,
   "alias": "Yaralı Yüz",
   "src": "https://www.imdb.com/title/tt0086250/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yaralı Yüz"
  },
  {
   "id": 367,
@@ -6933,7 +7299,8 @@ const films = [
   "star": false,
   "alias": "Sıkı Dostlar",
   "src": "https://www.imdb.com/title/tt0099685/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sıkı Dostlar"
  },
  {
   "id": 368,
@@ -6952,7 +7319,8 @@ const films = [
   "star": false,
   "alias": "Kumarhane",
   "src": "https://www.imdb.com/title/tt0112641/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kumarhane"
  },
  {
   "id": 369,
@@ -6971,7 +7339,8 @@ const films = [
   "star": false,
   "alias": "Baba",
   "src": "https://www.imdb.com/title/tt0068646/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Baba"
  },
  {
   "id": 370,
@@ -6990,7 +7359,8 @@ const films = [
   "star": false,
   "alias": "Baba 2",
   "src": "https://www.imdb.com/title/tt0071562/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Baba 2"
  },
  {
   "id": 371,
@@ -7009,7 +7379,8 @@ const films = [
   "star": false,
   "alias": "Şark Vaatleri",
   "src": "https://www.imdb.com/title/tt0765443/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Şark Vaatleri"
  },
  {
   "id": 372,
@@ -7028,7 +7399,8 @@ const films = [
   "star": false,
   "alias": "Şiddetin Tarihçesi",
   "src": "https://www.imdb.com/title/tt0399146/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Şiddetin Tarihçesi"
  },
  {
   "id": 373,
@@ -7047,7 +7419,8 @@ const films = [
   "star": false,
   "alias": "Sevginin Gücü Leon",
   "src": "https://www.imdb.com/title/tt0110413/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Sevginin Gücü"
  },
  {
   "id": 374,
@@ -7066,7 +7439,8 @@ const films = [
   "star": false,
   "alias": "Nikita",
   "src": "https://www.imdb.com/title/tt0100263/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Nikita"
  },
  {
   "id": 375,
@@ -7085,7 +7459,8 @@ const films = [
   "star": false,
   "alias": "Yeraltı Peygamberi Un prophète",
   "src": "https://www.imdb.com/title/tt1337412/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yeraltı Peygamberi"
  },
  {
   "id": 376,
@@ -7104,7 +7479,8 @@ const films = [
   "star": false,
   "alias": "Gomorra",
   "src": "https://www.imdb.com/title/tt0929425/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Gomorra"
  },
  {
   "id": 377,
@@ -7123,7 +7499,8 @@ const films = [
   "star": false,
   "alias": "Suburra",
   "src": "https://www.imdb.com/title/tt4025514/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Suburra"
  },
  {
   "id": 378,
@@ -7142,7 +7519,8 @@ const films = [
   "star": false,
   "alias": "Özel Tim Tropa de Elite",
   "src": "https://www.imdb.com/title/tt0861739/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Özel Tim"
  },
  {
   "id": 379,
@@ -7161,7 +7539,8 @@ const films = [
   "star": false,
   "alias": "Özel Tim 2 Tropa de Elite 2",
   "src": "https://www.imdb.com/title/tt1555149/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Özel Tim 2"
  },
  {
   "id": 380,
@@ -7180,7 +7559,8 @@ const films = [
   "star": false,
   "alias": "Tanrı Kent Cidade de Deus",
   "src": "https://www.imdb.com/title/tt0317248/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Tanrı Kent"
  },
  {
   "id": 381,
@@ -7199,7 +7579,8 @@ const films = [
   "star": false,
   "alias": "Kimseye Söyleme Ne le dis à personne",
   "src": "https://www.imdb.com/title/tt0362225/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kimseye Söyleme"
  },
  {
   "id": 382,
@@ -7218,7 +7599,8 @@ const films = [
   "star": false,
   "alias": "Kardaki İzler",
   "src": "https://www.imdb.com/title/tt5362988/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kardaki İzler"
  },
  {
   "id": 383,
@@ -7237,7 +7619,8 @@ const films = [
   "star": false,
   "alias": "İki Eli Kanda",
   "src": "https://www.imdb.com/title/tt2582782/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İki Eli Kanda"
  },
  {
   "id": 384,
@@ -7256,7 +7639,8 @@ const films = [
   "star": false,
   "alias": "Üçlü Sınır",
   "src": "https://www.imdb.com/title/tt1488606/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Üçlü Sınır"
  },
  {
   "id": 385,
@@ -7275,7 +7659,8 @@ const films = [
   "star": false,
   "alias": "Kiralık Asker",
   "src": "https://www.imdb.com/title/tt10323676/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kiralık Asker"
  },
  {
   "id": 386,
@@ -7294,7 +7679,8 @@ const films = [
   "star": false,
   "alias": "Kandahar",
   "src": "https://www.imdb.com/title/tt5761544/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kandahar"
  },
  {
   "id": 387,
@@ -7313,7 +7699,8 @@ const films = [
   "star": false,
   "alias": "Düşmanı Korurken",
   "src": "https://www.imdb.com/title/tt1599348/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Düşmanı Korurken"
  },
  {
   "id": 388,
@@ -7332,7 +7719,8 @@ const films = [
   "star": false,
   "alias": "Koruyucu",
   "src": "https://www.imdb.com/title/tt1656190/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Koruyucu"
  },
  {
   "id": 389,
@@ -7351,7 +7739,8 @@ const films = [
   "star": false,
   "alias": "16 Blok",
   "src": "https://www.imdb.com/title/tt0450232/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "16 Blok"
  },
  {
   "id": 390,
@@ -7370,7 +7759,8 @@ const films = [
   "star": false,
   "alias": "Non-Stop",
   "src": "https://www.imdb.com/title/tt2024469/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Non-Stop"
  },
  {
   "id": 391,
@@ -7389,7 +7779,8 @@ const films = [
   "star": false,
   "alias": "Yolcu",
   "src": "https://www.imdb.com/title/tt1590193/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yolcu"
  },
  {
   "id": 392,
@@ -7408,7 +7799,8 @@ const films = [
   "star": false,
   "alias": "Kimliksiz",
   "src": "https://www.imdb.com/title/tt1401152/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kimliksiz"
  },
  {
   "id": 393,
@@ -7427,7 +7819,8 @@ const films = [
   "star": false,
   "alias": "Gece Takibi",
   "src": "https://www.imdb.com/title/tt2199571/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Gece Takibi"
  },
  {
   "id": 394,
@@ -7446,7 +7839,8 @@ const films = [
   "star": false,
   "alias": "Kan Bağı",
   "src": "https://www.imdb.com/title/tt3647498/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Kan Bağı"
  },
  {
   "id": 395,
@@ -7465,7 +7859,8 @@ const films = [
   "star": false,
   "alias": "Yüz Yüze",
   "src": "https://www.imdb.com/title/tt0119094/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Yüz Yüze"
  },
  {
   "id": 396,
@@ -7484,7 +7879,8 @@ const films = [
   "star": false,
   "alias": "Hava Hapishanesi",
   "src": "https://www.imdb.com/title/tt0118880/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Hava Hapishanesi"
  },
  {
   "id": 397,
@@ -7503,7 +7899,8 @@ const films = [
   "star": false,
   "alias": "Gerçek Yalanlar",
   "src": "https://www.imdb.com/title/tt0111503/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Gerçek Yalanlar"
  },
  {
   "id": 398,
@@ -7522,7 +7919,8 @@ const films = [
   "star": false,
   "alias": "Cehennem Silahı",
   "src": "https://www.imdb.com/title/tt0093409/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Cehennem Silahı"
  },
  {
   "id": 399,
@@ -7541,7 +7939,8 @@ const films = [
   "star": false,
   "alias": "Cehennem Silahı 2",
   "src": "https://www.imdb.com/title/tt0097733/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Cehennem Silahı 2"
  },
  {
   "id": 400,
@@ -7560,7 +7959,8 @@ const films = [
   "star": false,
   "alias": "Cehennem Silahı 3",
   "src": "https://www.imdb.com/title/tt0104714/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Cehennem Silahı 3"
  },
  {
   "id": 401,
@@ -7579,7 +7979,8 @@ const films = [
   "star": false,
   "alias": "Cehennem Silahı 4",
   "src": "https://www.imdb.com/title/tt0122151/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Cehennem Silahı 4"
  },
  {
   "id": 402,
@@ -7598,7 +7999,8 @@ const films = [
   "star": false,
   "alias": "İlk Kan Rambo",
   "src": "https://www.imdb.com/title/tt0083944/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "İlk Kan"
  },
  {
   "id": 403,
@@ -7617,7 +8019,8 @@ const films = [
   "star": false,
   "alias": "Rambo 2",
   "src": "https://www.imdb.com/title/tt0089880/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Rambo 2"
  },
  {
   "id": 404,
@@ -7636,7 +8039,8 @@ const films = [
   "star": false,
   "alias": "Rambo 3",
   "src": "https://www.imdb.com/title/tt0095956/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Rambo 3"
  },
  {
   "id": 405,
@@ -7655,7 +8059,8 @@ const films = [
   "star": false,
   "alias": "Rambo 4",
   "src": "https://www.imdb.com/title/tt0462499/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Rambo 4"
  },
  {
   "id": 406,
@@ -7674,7 +8079,8 @@ const films = [
   "star": false,
   "alias": "Komando",
   "src": "https://www.imdb.com/title/tt0088944/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Komando"
  },
  {
   "id": 407,
@@ -7693,7 +8099,8 @@ const films = [
   "star": false,
   "alias": "Cehennem Melekleri",
   "src": "https://www.imdb.com/title/tt1320253/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Cehennem Melekleri"
  },
  {
   "id": 408,
@@ -7712,7 +8119,8 @@ const films = [
   "star": false,
   "alias": "Cehennem Melekleri 2",
   "src": "https://www.imdb.com/title/tt1764651/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Cehennem Melekleri 2"
  },
  {
   "id": 409,
@@ -7731,7 +8139,8 @@ const films = [
   "star": false,
   "alias": "Gözlerindeki Sır El secreto de sus ojos",
   "src": "https://www.imdb.com/title/tt1305806/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Gözlerindeki Sır"
  },
  {
   "id": 410,
@@ -7750,6 +8159,27 @@ const films = [
   "star": false,
   "alias": "Baader Meinhof Kompleksi",
   "src": "https://www.imdb.com/title/tt0765432/",
-  "posterMissing": true
+  "posterMissing": true,
+  "titleTR": "Baader Meinhof Kompleksi"
+ },
+ {
+  "id": 411,
+  "title": "The Rip",
+  "year": 2026,
+  "genre": "Suç",
+  "theme": "Polis yolsuzluğu ve güvensizlik",
+  "director": "Joe Carnahan",
+  "cast": "Matt Damon, Ben Affleck, Steven Yeun",
+  "real": 1,
+  "story": "Miamili bir polis ekibi büyük miktarda nakit para bulunca ekip içindeki güven çözülür. Kimin kime sadık olduğu belirsizleşir.",
+  "note": "Kapalı alan gerilimi, oyuncu kimyası ve sadakat teması güçlü; son bölümde aksiyon daha baskın. Büyük çaplı bir komplo filmi değil.",
+  "scale": 5,
+  "action": 7,
+  "depth": 7,
+  "star": false,
+  "alias": "The Rip",
+  "src": "https://www.imdb.com/title/tt32642706/",
+  "posterMissing": true,
+  "titleTR": "The Rip"
  }
 ];

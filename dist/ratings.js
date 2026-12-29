@@ -2049,6 +2049,11 @@ const imdbRatings = {
     "imdbId": "tt0765432",
     "imdbRating": 7.3,
     "imdbUrl": "https://www.imdb.com/title/tt0765432/"
+  },
+  "411": {
+    "imdbId": "tt32642706",
+    "imdbRating": 6.7,
+    "imdbUrl": "https://www.imdb.com/title/tt32642706/"
   }
 };
 /* Editor-assigned [cinematography, screenplay, internal realism] estimates, 1–10. */
@@ -2462,5 +2467,6 @@ const editorialRatings = [
   [7,6,5],
   [7,6,5],
   [9,10,9],
-  [8,8,8]
+  [8,8,8],
+  [8,7,7]
 ];

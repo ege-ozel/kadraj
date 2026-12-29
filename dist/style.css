@@ -435,3 +435,113 @@ footer{gap:17px}
 .director-unrated{color:var(--muted)}
 .director-heading .director-rating{font-size:1.14rem;padding:4px 8px}
 .film small .director-rating{font-size:.72rem}
+
+
+/* Clickable surfaces and contextual hints. */
+.local-title{display:inline;color:#aeb0b8;font-size:.73em;line-height:1.35;font-weight:400;letter-spacing:0;overflow-wrap:anywhere}
+.local-title::before{content:" · ";color:#777a82}
+.film-title{overflow-wrap:anywhere}
+.film .cell{min-width:0;flex:1}
+.film .film-title{display:block;padding:0;line-height:1.3;text-align:left;width:100%}
+.film .film-title strong{display:inline}
+.film .cell small{line-height:1.5}
+.cardtxt .film-title{display:inline;text-align:left}
+.movieTop .local-title{font-size:.66em;color:var(--muted)}
+#dialogTitle{padding-right:20px}
+.discover{cursor:pointer;transition:background-color .16s,border-color .16s,box-shadow .16s}
+.discover:focus-within{border-color:#c98d5a}
+.discover-main{flex:1;min-width:0;align-items:center;justify-content:flex-start;gap:12px;text-align:left;border-radius:7px;color:var(--text);padding:0;font-weight:400}
+.discover-main .discover-info{display:grid;text-align:left;flex:1;gap:2px}
+.discover-title{display:block;justify-self:stretch;font-weight:650}
+.discover-main .poster{flex:none}
+.discover-main .local-title{font-size:.8em}
+article[data-row]{transition:border-color .18s,background-color .18s,box-shadow .18s}
+article[data-row]:focus-within{border-color:#ae8259}
+.recommendation-help{display:flex;align-items:center;justify-content:flex-start;gap:7px;max-width:100%;text-align:left;padding:7px 9px;border:1px solid #ff9b4823;border-radius:7px;color:#aeb1ba;background:#ff9b4806;font-size:.75rem;font-weight:400;line-height:1.45}
+.recommendation-help b{font-weight:600;color:#ffac66}
+.recommendation-help .svg:first-child{width:15px;height:15px;color:#ffac66}
+.recommendation-help .svg:last-child{width:14px;height:14px;color:#aeb1ba}
+.recommendation-help span{min-width:0}
+.recommendation-help:focus-visible{border-color:var(--orange)}
+.recommendation-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.recommendation-grid>div{display:flex;justify-content:space-between;align-items:center;padding:10px 11px;border:1px solid #ffffff20;border-radius:8px;color:var(--tone);background:#ffffff06}
+.recommendation-grid strong{color:var(--text)}
+.recommendationScore{--tone:var(--orange)}
+.directorScore{--tone:var(--director-mid)}
+.scores{gap:8px}
+.scores .score,.scores .score:nth-child(n+4){border:1px solid #ffffff13;border-radius:7px;padding:7px 6px;grid-template-columns:minmax(0,1fr) auto;gap:6px 2px;min-width:0;min-height:45px;background:#ffffff02}
+.scores .score>span{font-size:.72rem;min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.scores .score strong{font-size:.84rem;min-width:0;line-height:1.2}
+.scores .score i{height:4px}
+td .score{justify-content:center;min-height:33px;border:1px solid #ffffff12;border-radius:6px}
+.score:focus-visible{border-color:var(--tone)}
+.scores .score:active,td .score:active{border-color:var(--tone);background:#ffffff08}
+.imdb-link,.ai-badge{min-height:29px;border:1px solid transparent;border-radius:6px;line-height:1.5;padding:3px 8px;font-size:.8rem;font-weight:700;color:#1a1510}
+.imdb-link{background:#f5c518;border-color:#f5c518}
+.ai-badge{background:var(--orange);border-color:var(--orange)}
+.imdb-link strong,.ai-badge strong{color:#15120e}
+.imdb-link:focus-visible,.imdb-link:active{background:#f7d84a;color:#15120e}
+.ai-badge:focus-visible,.ai-badge:active{background:#ffb36e;color:#15120e}
+button.director-rating,.cardtxt button.director-rating,.film button.director-rating{display:inline-flex;align-items:center;justify-content:center;width:auto;line-height:1.25;padding:2px 5px;margin-left:2px;font-size:.79rem;font-weight:600;letter-spacing:0;gap:0;vertical-align:baseline;white-space:nowrap;cursor:pointer}
+.film button.director-rating{font-size:.72rem}
+.director-heading button.director-rating{font-size:1.14rem;padding:4px 8px}
+button.director-rating:focus-visible{outline:2px solid var(--director-mid)}
+.director-score-summary{display:flex;gap:10px;align-items:center;text-align:left;justify-content:space-between;padding:12px;border:1px solid #6e9bff35;background:#6e9bff0d;border-radius:9px}
+.director-score-summary .director-rating{font-size:1.1rem;padding:4px 8px}
+.director-score-films{padding:0 0 0 20px;margin:0;text-align:left;display:grid;gap:8px;font-size:.87rem}
+.director-score-films li{padding:7px 2px;border-bottom:1px solid var(--line)}
+.director-score-films strong{float:right;margin-left:9px;color:#f5c518}
+.director-score-films a:hover{text-decoration:underline}
+/* A real dialog is used instead of a browser-native select menu for consistent color grouping. */
+#sortButton{min-width:120px;justify-content:space-between}
+#sortButton[data-sort-key="recommendationScore"] #sortLabel,#sortButton[data-sort-key="aiScore"] #sortLabel,#sortButton[data-sort-key="depth"] #sortLabel,#sortButton[data-sort-key="cinema"] #sortLabel,#sortButton[data-sort-key="script"] #sortLabel{color:var(--orange)}
+#sortButton[data-sort-key="scale"] #sortLabel{color:var(--scale-tone)}
+#sortButton[data-sort-key="action"] #sortLabel{color:var(--teal)}
+#sortButton[data-sort-key="realism"] #sortLabel{color:var(--realism-tone)}
+#sortButton[data-sort-key="directorScore"] #sortLabel{color:var(--director-mid)}
+#sortButton[data-sort-key="imdbRating"] #sortLabel{color:#f5c518}
+.sort-dialog{width:min(590px,94vw)}
+.sort-dialog #modalBody{padding:23px 23px 18px}
+.sort-dialog #dialogTitle{margin-bottom:15px}
+.sort-groups{display:grid;gap:13px}
+.sort-groups section{display:grid;gap:5px}
+.sort-groups h3{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:#a1a4ad;margin:3px 0 2px}
+.sort-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,1.5fr);gap:10px;align-items:center}
+.sort-criterion{font-size:.89rem;color:var(--tone,var(--text));font-weight:550;line-height:1.3}
+.sort-directions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.sort-choice{min-height:36px;border-radius:7px;border:1px solid #ffffff16;background:#ffffff05;font-size:.78rem;font-weight:500;color:#c4c6ce;padding:6px 5px;white-space:normal;text-align:center;line-height:1.2}
+.sort-choice[aria-pressed=true]{color:var(--tone,var(--orange));border-color:var(--tone,var(--orange));background:#ffffff0b;font-weight:650}
+.sort-default .sort-choice{width:100%;min-height:42px;justify-content:flex-start;padding:9px 12px;color:var(--orange)}
+.sort-default .sort-choice small{margin-left:auto;color:var(--muted);font-size:.73rem}
+.sort-default .svg{width:17px;height:17px}
+.sort-close{width:100%;margin-top:17px}
+@media(hover:hover){
+ .discover:hover{background:#1d2024;border-color:#d28b55;box-shadow:0 0 0 1px #d28b5530}
+ article[data-row]:hover{border-color:#b38865;background:#1b1d20;box-shadow:0 0 0 1px #b388651c}
+ .discover-main:hover{color:var(--text);background:transparent}
+ .scores .score:hover,td .score:hover{border-color:var(--tone);background:#ffffff06}
+ .recommendation-help:hover{border-color:#ff9b4866;color:var(--text);background:#ff9b480d}
+ button.director-rating:hover{border-color:var(--director-mid);color:#e5efff;background:#6e9bff29}
+ .imdb-link:hover{background:#f7d84a;color:#15120e;border-color:#f7d84a}
+ .ai-badge:hover{background:#ffb36e;color:#15120e;border-color:#ffb36e}
+ .sort-choice:hover{border-color:var(--tone,#9497a1);background:#ffffff0a;color:var(--tone,var(--text))}
+}
+@media(max-width:720px){
+ .discover-main{gap:8px;min-height:58px}
+ .recommendation-help{font-size:.71rem;padding:6px 8px}
+ .scores{gap:6px}
+ .scores .score,.scores .score:nth-child(n+4){padding:6px 5px;min-height:46px}
+ .scores .score>span{font-size:.72rem}
+ .sort-dialog #modalBody{padding:22px 16px 16px}
+ .sort-row{grid-template-columns:minmax(0,1fr) minmax(160px,1.6fr);gap:8px}
+ .sort-choice{min-height:38px;font-size:.73rem}
+ .sort-criterion{font-size:.83rem}
+}
+@media(max-width:355px){
+ .scores .score,.scores .score:nth-child(n+4){padding:6px 3px}
+ .scores .score>span{font-size:.66rem}
+ .scores .score strong{font-size:.77rem}
+ .sort-row{grid-template-columns:minmax(0,1fr) minmax(147px,1.6fr);gap:6px}
+ .sort-choice{font-size:.69rem;padding:5px 3px}
+ .sort-criterion{font-size:.78rem}
+}

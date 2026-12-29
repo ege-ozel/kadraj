@@ -3721,14 +3721,20 @@ const directorScores = {
         "source": "https://www.imdb.com/title/tt1601913/"
       },
       {
+        "title": "The Rip",
+        "year": 2026,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt32642706/"
+      },
+      {
         "title": "Smokin' Aces",
         "year": 2006,
         "rating": 6.6,
         "source": "https://www.imdb.com/title/tt0475394/"
       }
     ],
-    "average": 6.78,
-    "checked": 4,
+    "average": 6.76,
+    "checked": 5,
     "archiveOnly": true
   },
   "Timo Tjahjanto": {

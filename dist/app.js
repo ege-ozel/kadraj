@@ -144,6 +144,7 @@ window.addEventListener('storage',e=>{
  }catch{}
 })
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const localTitle=f=>f.titleTR&&clean(f.titleTR)!==clean(f.title)?`<span class="local-title" lang="tr">${escapeText(f.titleTR)}</span>`:''
 const toast=(s)=>{const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2500)}
 function matches(f,c=criteria,words=search.split(' ')){
  return (page==='all'||(page==='seen'?seen:saved).has(f.id))&&
@@ -201,9 +202,7 @@ function updateDiscovery(force=false){
   personal.discovery={id:discoveryId,date,recent:[...history.filter(id=>id!==discoveryId),discoveryId].slice(-40)}
  }
  const f=get(discoveryId)
- $('#discoverFilm').innerHTML=poster(f)+
-  '<div class="discover-info"><span class="discover-label">'+icon('star')+' KEŞFET</span><button class="discover-title" data-details="'+f.id+'">'+escapeText(f.title)+'</button><span class="discover-meta">'+f.year+' · '+escapeText(f.genre)+' · AI '+format(f.aiScore.toFixed(1))+'</span></div>'+
-  action(f,'saved')
+ $('#discoverFilm').innerHTML=`<button type="button" class="discover-main" data-details="${f.id}" aria-label="${escapeText(f.title)} · Film detayları">${posterImage(f)}<span class="discover-info"><span class="discover-label">${icon('star')} KEŞFET</span><span class="discover-title">${escapeText(f.title)}${localTitle(f)}</span><span class="discover-meta">${f.year} · ${escapeText(f.genre)} · AI ${format(f.aiScore.toFixed(1))}</span></span></button>`+action(f,'saved')
  $('#shuffleFilm').disabled=pool.length<2
 }
 $('#shuffleFilm').onclick=()=>{updateDiscovery(true);persist()}
@@ -238,15 +237,16 @@ document.addEventListener('error',e=>{
  img.replaceWith(template.content)
 },true)
 const star=f=>f.recommended?`<span class="pick" title="Önerilen · ${recommendationText}" role="img" aria-label="Önerilen">${icon('star')}</span>`:''
-const score=(f,k)=>`<button type="button" data-score="${k}" class="score ${k}" aria-label="${labels[k]} ${format(f[k])} / 10"><span>${labels[k]}</span><strong>${format(f[k])}</strong><i><u style="width:${f[k]*10}%"></u></i></button>`
+const score=(f,k)=>`<button type="button" data-score="${k}" class="score ${k}" title="${labels[k]} puanı hakkında" aria-label="${labels[k]} ${format(f[k])} / 10; açıklamayı aç"><span>${labels[k]}</span><strong>${format(f[k])}</strong><i><u style="width:${f[k]*10}%"></u></i></button>`
 const scores=f=>`<div class="scores">${keys.filter(k=>!['imdbRating','aiScore'].includes(k)).map(k=>score(f,k)).join('')}</div>`
 const imdbLink=f=>`<a data-imdb="${f.id}" class="imdb-link" href="${f.imdbUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escapeText(f.title)} IMDb sayfası">IMDb <strong>${format(f.imdbRating)}</strong></a>`
 const aiBadge=f=>`<button type="button" data-score="aiScore" class="ai-badge" title="Kadraj AI · editoryal ortalama" aria-label="Kadraj AI puanı ${format(f.aiScore.toFixed(1))} / 10; hesaplamayı göster">AI <strong>${format(f.aiScore.toFixed(1))}</strong></button>`
 const ratingPair=f=>`${imdbLink(f)}${aiBadge(f)}`
-function directorBadge(value){
- if(value==null)return '<span class="director-rating director-unrated" aria-label="Yönetmen puanı yok">—</span>'
- const tier=value<7?'low':value<8?'mid':'high'
- return '<span class="director-rating director-'+tier+'" title="Yönetmen puanı '+format(value.toFixed(2))+' / 10">'+format(value.toFixed(2))+'</span>'
+function directorBadge(value,name=''){
+ const tier=value==null?'unrated':value<7?'low':value<8?'mid':'high'
+ const number=value==null?'—':format(value.toFixed(2)),label=value==null?'Yönetmen puanı yok':'Yönetmen puanı '+number+' / 10'
+ const cls='director-rating director-'+tier
+ return name?`<button type="button" class="${cls}" data-director-info="${escapeText(name)}" aria-label="${escapeText(name)} · ${label}; hesaplamayı göster" title="${label} · Ayrıntılar">${number}</button>`:`<span class="${cls}" title="${label}">${number}</span>`
 }
 const heading=k=>{
  const active=order.startsWith(k),desc=order.endsWith('-')
@@ -254,12 +254,12 @@ const heading=k=>{
 }
 function table(rows,offset=0){
  return `<div class="wide-table" tabindex="0" aria-label="Film karşılaştırma tablosu"><table><caption class="sr">Film değerlendirmeleri ve IMDb puanları</caption><thead><tr><th scope="col" class="num">#</th>${heading('title')}${heading('year')}<th scope="col" class="theme">Konu</th>${keys.map(heading).join('')}<th scope="col" class="end"><span class="sr">Liste ve izleme durumu</span></th></tr></thead>
- <tbody>${rows.map((f,i)=>`<tr data-row="${f.id}"><td class="num">${offset+i+1}</td><td class="film"><div class="film-cell">${poster(f)}<button data-details="${f.id}"><span class="cell"><strong>${f.title} ${star(f)}</strong><small><span class="miniYear">${f.year} · </span>${f.genre} · ${f.director} ${directorBadge(f.directorScore)}</small></span></button></div></td>
+ <tbody>${rows.map((f,i)=>`<tr data-row="${f.id}"><td class="num">${offset+i+1}</td><td class="film"><div class="film-cell">${poster(f)}<div class="cell"><button type="button" class="film-title" data-details="${f.id}"><strong>${escapeText(f.title)} ${star(f)}</strong>${localTitle(f)}</button><small><span class="miniYear">${f.year} · </span>${escapeText(f.genre)} · ${escapeText(f.director)} ${directorBadge(f.directorScore,f.director)}</small></div></div></td>
  <td class="col-year">${f.year}</td><td class="theme">${f.theme}</td>${keys.map(k=>`<td class="col-${k}">${k==='imdbRating'?imdbLink(f):k==='aiScore'?aiBadge(f):score(f,k)}</td>`).join('')}<td class="end">${controls(f)}</td></tr>`).join('')}</tbody></table></div>`
 }
 function cards(rows){
- return `<div class="cards">${rows.map(f=>`<article data-row="${f.id}"><div class="cardtop">${poster(f)}<div class="cardtxt"><button data-details="${f.id}">${f.title} ${star(f)}</button>
- <div class="meta">${f.year} · ${f.genre}</div><p>${f.director} ${directorBadge(f.directorScore)}</p><p>${f.theme}</p></div>${controls(f)}</div>${scores(f)}<div class="rating-centered">${ratingPair(f)}</div></article>`).join('')}</div>`
+ return `<div class="cards">${rows.map(f=>`<article data-row="${f.id}"><div class="cardtop">${poster(f)}<div class="cardtxt"><button type="button" class="film-title" data-details="${f.id}">${escapeText(f.title)} ${star(f)}${localTitle(f)}</button>
+ <div class="meta">${f.year} · ${f.genre}</div><p>${f.director} ${directorBadge(f.directorScore,f.director)}</p><p>${f.theme}</p></div>${controls(f)}</div>${scores(f)}<div class="rating-centered">${ratingPair(f)}</div></article>`).join('')}</div>`
 }
 function activeFilters(){
  const c=criteria, out=[]
@@ -305,6 +305,7 @@ function render({push=false,persistState=true,keepTableScroll=false}={}){
  $('#sorting').value=order
  $('#sortLabel').textContent=({ 'year+':'En eski','year-':'En yeni','title+':'A–Z','title-':'Z–A' })[order]||labels[order.slice(0,-1)]
  $('.sort').classList.toggle('asc',order.endsWith('+'))
+ $('#sortButton').setAttribute('data-sort-key',order.slice(0,-1))
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',style===b.dataset.view))
  $$('nav [data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===(page==='all'?'all':'saved')))
  $('#listViews').hidden=page==='all'
@@ -372,7 +373,7 @@ function openPanel(html,kind){
  if(!modal.open)modal.showModal();modal.scrollTop=0
  document.body.classList.add('open')
 }
-modal.onclose=()=>{document.body.classList.remove('open');currentMovie=0}
+modal.onclose=()=>{document.body.classList.remove('open');currentMovie=0;$('#sortButton').setAttribute('aria-expanded','false')}
 $('#close').onclick=()=>modal.close()
 modal.addEventListener('click',e=>{
  if(e.target===modal){
@@ -382,7 +383,7 @@ modal.addEventListener('click',e=>{
 })
 function details(id){
  const f=get(id)
- openPanel(`<div class="movieTop">${poster(f,true)}<div><div class="meta">${f.year} · ${f.genre}</div><h2 id="dialogTitle">${f.title} ${star(f)}</h2><p>${f.director} ${directorBadge(f.directorScore)}</p><small>${f.cast}</small></div></div>
+ openPanel(`<div class="movieTop">${poster(f,true)}<div><div class="meta">${f.year} · ${f.genre}</div><h2 id="dialogTitle">${escapeText(f.title)} ${star(f)}${localTitle(f)}</h2><p>${f.director} ${directorBadge(f.directorScore,f.director)}</p><small>${f.cast}</small></div></div>
  ${scores(f)} <div class="rating-centered">${ratingPair(f)} <span class="ratings-date">29.12.2026</span></div>
  <h3>${f.theme}</h3><p>${f.story}</p><h3>İzlerken</h3><p>${f.note}</p>
  <div class="links"><span>Senaryo içi gerçekçilik: ${format(f.realism)}/10</span>
@@ -398,6 +399,27 @@ function info(){
  <h3>Listeler ve görseller</h3><p>Listem ve İzlediklerim bu tarayıcıda saklanır. Keşfet, izlenmemiş önerilen filmler arasından günün filmini seçer; başka film seçerek seçkiyi dolaşabilirsin. Arşiv ve Listem filtreleri, görünümü ve sayfa konumu bu tarayıcıda ayrı ayrı hatırlanır. Afiş kaynaklarına film detaylarından ulaşabilirsin. Yerel afişler önceliklidir; diğer filmlerin kapakları IMDb kimlikleriyle <a href="https://stremio.github.io/stremio-addon-guide/step3" target="_blank" rel="noopener noreferrer">MetaHub / Stremio</a> görsel servisinden yüklenir. Dış servis yanıt vermezse geçici başlık görseli gösterilir.</p>`,'about')
 }
 $('#info').onclick=$('#footInfo').onclick=info
+function showSort(){
+ const option=(value,caption)=>`<button type="button" data-sort-choice="${value}" aria-pressed="${order===value}" class="sort-choice">${caption}</button>`
+ const row=(k,first='Yüksek → düşük',second='Düşük → yüksek')=>{
+  const text=labels[k]
+  const directions=k==='title'||k==='director'?[[k+'+',first],[k+'-',second]]:[[k+'-',first],[k+'+',second]]
+  return `<div class="sort-row ${k}"><span class="sort-criterion">${text}</span><div class="sort-directions">${directions.map(([value,caption])=>option(value,caption)).join('')}</div></div>`
+ }
+ openPanel(`<h2 id="dialogTitle">Sırala</h2><div class="sort-groups">
+ <div class="sort-default recommendationScore"><button type="button" class="sort-choice" data-sort-choice="${DEFAULT_ORDER}" aria-pressed="${order===DEFAULT_ORDER}">${icon('star')} Öneri uyumu <small>Varsayılan</small></button></div>
+ <section><h3>AI değerlendirmesi</h3>${['aiScore','depth','cinema','script'].map(k=>row(k)).join('')}</section>
+ <section><h3>Film özellikleri</h3>${['scale','action','realism'].map(k=>row(k)).join('')}</section>
+ <section><h3>IMDb ve yönetmen</h3>${row('imdbRating')}${row('directorScore')}</section>
+ <section><h3>Film bilgisi</h3>${row('year','En yeni','En eski')}${row('title','A–Z','Z–A')}${row('director','A–Z','Z–A')}</section></div>
+ <button type="button" class="button outline sort-close" data-close-panel>Kapat</button>`,'sort-dialog')
+ $('#sortButton').setAttribute('aria-expanded','true')
+}
+$('#sortButton').onclick=showSort
+function showRecommendation(){
+ openAux(`<h2 id="auxTitle" class="recommendationScore">Öneri koşulları</h2><p>Yıldız, dört koşulun tamamını sağlayan filmlere verilir:</p><div class="recommendation-grid">${Object.entries(recommendationLimits).map(([k,v])=>`<div class="${k}"><span>${labels[k]}</span><strong>${v}+</strong></div>`).join('')}</div><p>Varsayılan sıralama önce bu filmleri, ardından diğerlerini AI, çap, aksiyon ve gerçekçiliğin eşit ağırlıklı ortalamasına göre diziyor. IMDb bu ortalamaya dahil değil.</p>`)
+}
+$('#recommendationHelp').onclick=showRecommendation
 function advanced(){
  const c={...criteria}
  const genre=[...new Set(films.map(f=>f.genre))].sort((a,b)=>a.localeCompare(b,'tr'))
@@ -447,6 +469,7 @@ document.addEventListener('click',e=>{
  if(!b){
   if(e.target.closest('a'))return
   const row=e.target.closest('[data-row]');if(row)details(+row.dataset.row)
+  else if(e.target.closest('#discover')&&discoveryId)details(discoveryId)
   return
  }
  const d=b.dataset
@@ -457,6 +480,9 @@ document.addEventListener('click',e=>{
  else if(d.details)details(+d.details)
  else if(d.poster)showPoster(+d.poster)
  else if(d.score)showScore(d.score)
+ else if(d.directorInfo)showDirectorScore(d.directorInfo)
+ else if(d.sortChoice&&validOrders.has(d.sortChoice)){order=d.sortChoice;modal.close();refresh();$('#sortButton').focus({preventScroll:true})}
+ else if(d.closePanel!==undefined)modal.close()
  else if(d.clearSearch!==undefined){clearSearch();refresh()}
  else if(d.clearSort!==undefined){order=DEFAULT_ORDER;refresh()}
  else if(d.toggle)toggleMovie(+d.id,d.toggle)
@@ -486,7 +512,7 @@ document.addEventListener('keydown',e=>{
 })
 function showDirectors(){
  const entries=Object.entries(directorScores).sort((a,b)=>(b[1].average??-1)-(a[1].average??-1)||a[0].localeCompare(b[0],'tr'))
- openPanel(`<h2 id="dialogTitle">Yönetmenler</h2><p>IMDb'de puanı doğrulanan araştırılmış uzun metraj kurmaca filmler içinden en yüksek puanlı beşinin ortalaması. Bu, tüm kariyerin eksiksiz IMDb sıralaması değildir. Kısa film, dizi, belgesel ve konser kaydı dahil edilmez. Puanlar 29.12.2026 tarihinde derlendi. Arşiv örneklemi etiketli yeni yönetmenlerde yalnızca arşivde doğrulanan filmler kullanıldı.</p><label class="director-search-label" for="directorQuery">Yönetmen ara</label><input id="directorQuery" class="director-search" type="search" placeholder="Yönetmen adı" autocomplete="off"><div class="director-list">${entries.map(([name,d])=>`<article class="director-entry"><div class="director-heading"><h3>${escapeText(name)}</h3>${directorBadge(d.average)}</div><small>${d.films.length}/5 film · ${d.checked} doğrulanmış aday ${d.archiveOnly?'· Arşiv örneklemi':''}</small><ol>${d.films.map(f=>`<li><a href="${f.source}" target="_blank" rel="noopener noreferrer">${escapeText(f.title)} (${f.year})</a> <b>${format(f.rating)}</b></li>`).join('')}</ol>${d.source?`<a href="${d.source}" target="_blank" rel="noopener noreferrer">IMDb kaynağı</a>`:''}<button class="button outline" data-director="${escapeText(name)}">Arşivdeki filmleri</button></article>`).join('')}</div>`,'directors')
+ openPanel(`<h2 id="dialogTitle">Yönetmenler</h2><p>IMDb'de puanı doğrulanan araştırılmış uzun metraj kurmaca filmler içinden en yüksek puanlı beşinin ortalaması. Bu, tüm kariyerin eksiksiz IMDb sıralaması değildir. Kısa film, dizi, belgesel ve konser kaydı dahil edilmez. Puanlar 29.12.2026 tarihinde derlendi. Arşiv örneklemi etiketli yeni yönetmenlerde yalnızca arşivde doğrulanan filmler kullanıldı.</p><label class="director-search-label" for="directorQuery">Yönetmen ara</label><input id="directorQuery" class="director-search" type="search" placeholder="Yönetmen adı" autocomplete="off"><div class="director-list">${entries.map(([name,d])=>`<article class="director-entry"><div class="director-heading"><h3>${escapeText(name)}</h3>${directorBadge(d.average,name)}</div><small>${d.films.length}/5 film · ${d.checked} doğrulanmış aday ${d.archiveOnly?'· Arşiv örneklemi':''}</small><ol>${d.films.map(f=>`<li><a href="${f.source}" target="_blank" rel="noopener noreferrer">${escapeText(f.title)} (${f.year})</a> <b>${format(f.rating)}</b></li>`).join('')}</ol>${d.source?`<a href="${d.source}" target="_blank" rel="noopener noreferrer">IMDb kaynağı</a>`:''}<button class="button outline" data-director="${escapeText(name)}">Arşivdeki filmleri</button></article>`).join('')}</div>`,'directors')
  const input=$('#directorQuery');input.addEventListener('input',()=>{const q=clean(input.value);document.querySelectorAll('.director-entry').forEach(el=>{el.hidden=!clean(el.querySelector('h3').textContent).includes(q)})})
 }
 $('#directorRanking').onclick=showDirectors
@@ -522,5 +548,11 @@ function openAux(html){auxBody.innerHTML=html;if(!aux.open)aux.showModal();aux.s
 $('#auxClose').onclick=()=>aux.close();
 aux.addEventListener('click',e=>{if(e.target===aux){const r=aux.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)aux.close()}});
 function showScore(k){if(!scoreDefinitions[k])return;openAux(`<h2 id="auxTitle" class="${k}">${labels[k]}</h2><p>${scoreDefinitions[k]}</p>${k==='realism'?'<p><b>9–10:</b> çok tutarlı · <b>7–8:</b> küçük kolaylıklar · <b>5–6:</b> belirgin mantık boşlukları · <b>1–4:</b> sık çelişkiler.</p>':''}<p class="muted">Kadraj editoryal puanı · 10 üzerinden</p>`)}
+function showDirectorScore(name){
+ const d=directorScores[name]
+ const list=d?.films||[]
+ openAux(`<h2 id="auxTitle" class="directorScore">Yönetmen puanı</h2><div class="director-score-summary"><strong>${escapeText(name)}</strong>${directorBadge(d?.average??null)}</div><p>IMDb puanı doğrulanan uzun metraj kurmaca filmler arasındaki en yüksek puanlı beş filmin ortalamasıdır. Beşten azı doğrulandıysa mevcut filmler kullanılır.</p>${list.length?`<p class="muted">${list.length}/5 film · ${d.checked} doğrulanmış aday${d.archiveOnly?' · Arşiv örneklemi':''}</p><ol class="director-score-films">${list.map(f=>`<li><a href="${escapeText(f.source)}" target="_blank" rel="noopener noreferrer">${escapeText(f.title)} (${f.year})</a><strong>${format(f.rating)}</strong></li>`).join('')}</ol>`:'<p>Henüz doğrulanmış yönetmen puanı bulunmuyor.</p>'}<p class="muted">Yönetmenin tüm kariyerini eksiksiz temsil etmez; Kadraj AI puanına dahil değildir.</p>`)
+}
 function showPoster(id){const f=get(id);openAux(`<h2 id="auxTitle">${escapeText(f.title)}</h2>${posterImage(f,true,true)}`)}
 function confirmIMDb(id){const f=get(id);openAux(`<h2 id="auxTitle">IMDb sayfasına geçilsin mi?</h2><p>${escapeText(f.title)} (${f.year}) · IMDb ${format(f.imdbRating)}</p><div class="aux-actions"><button type="button" class="button outline" id="cancelIMDb">Vazgeç</button><a class="button accent" href="${f.imdbUrl}" target="_blank" rel="noopener noreferrer" id="confirmIMDb">IMDb'yi aç</a></div>`);$('#cancelIMDb').onclick=()=>aux.close();$('#confirmIMDb').onclick=()=>aux.close()}
+
