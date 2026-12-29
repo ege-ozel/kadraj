@@ -2,12 +2,12 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0e0f11"><meta name="app-version" content="2026.12.29.7">
+<meta name="theme-color" content="#0e0f11"><meta name="app-version" content="2026.12.30.1">
 <title>Kadraj · Aksiyon ve Komplo Filmleri</title>
-<meta name="description" content="1935–2026 arasından 411 aksiyon, casusluk ve komplo filmini IMDb ve Kadraj değerlendirmelerine göre karşılaştır.">
+<meta name="description" content="1935–2026 arasından 411 aksiyon, komplo, savaş, bilim kurgu ve fantastik filmini IMDb ve Kadraj değerlendirmelerine göre karşılaştır.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="fonts/display.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=2026.12.29.7">
+<link rel="stylesheet" href="style.css?v=2026.12.30.1">
 </head>
 <body>
 <header class="topbar"><div class="wrap topinner">
@@ -21,6 +21,12 @@
 <button class="icon" id="info" title="Rehber ve puanlar" aria-label="Rehber ve puanlar"><i data-icon="info"></i></button></div>
 </div></header>
 <main>
+<nav id="archiveSections" class="wrap archive-sections" aria-label="Film arşivi türleri" hidden>
+<button type="button" data-archive-page="all" aria-pressed="true"><span>Aksiyon &amp; Komplo</span><small></small></button>
+<button type="button" data-archive-page="war" aria-pressed="false"><span>Savaş</span><small></small></button>
+<button type="button" data-archive-page="scifi" aria-pressed="false"><span>Bilim Kurgu</span><small></small></button>
+<button type="button" data-archive-page="fantasy" aria-pressed="false"><span>Fantastik</span><small></small></button>
+</nav>
 <section id="discover" class="wrap discover" aria-label="Film keşfet" hidden><div id="discoverFilm" aria-live="polite"></div><button id="shuffleFilm" class="shuffle-button" title="Başka film" aria-label="Başka film öner"><i data-icon="shuffle"></i><span>Başka film</span></button></section>
 <section class="wrap catalogue" id="catalogue">
 <div class="collectionTop"><div class="heading"><h1 id="pageTitle">Film arşivi</h1><span aria-live="polite" id="total"></span></div>
@@ -45,6 +51,7 @@
 <button data-filter="star" title="AI ≥ 8 · Çap ≥ 7 · Aksiyon ≥ 6 · Gerçekçilik ≥ 7"><i data-icon="star"></i>Sadece önerilenler</button>
 <button data-filter="unseen"><i data-icon="eyeOff"></i>İzlemediklerim</button>
 </div><button type="button" id="recommendationHelp" class="recommendation-help" aria-haspopup="dialog"><i data-icon="info"></i><span><b>Öneri koşulları</b> · AI 8+ · Çap 7+ · Aksiyon 6+ · Gerçekçilik 7+</span><i data-icon="right"></i></button><div class="filter-chips"><div id="active"></div><button class="button outline" id="clearFilters" hidden><i data-icon="x"></i>Filtreleri temizle</button></div>
+<div id="otherArchives" class="other-archives" hidden></div>
 <nav class="pagination" id="paginationTop" aria-label="Üst sayfalama" hidden></nav>
 <div id="results"></div>
 <nav class="pagination" id="paginationBottom" aria-label="Alt sayfalama" hidden></nav>
@@ -55,6 +62,6 @@
 <dialog id="auxDialog" aria-labelledby="auxTitle"><button id="auxClose" class="icon" aria-label="Kapat"><i data-icon="x"></i></button><div id="auxBody"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Film arşivini açmak için tarayıcında JavaScript’i etkinleştir.</noscript>
-<script src="films.js?v=2026.12.29.7"></script><script src="ratings.js?v=2026.12.29.7"></script><script src="directors.js?v=2026.12.29.7"></script><script src="app.js?v=2026.12.29.7"></script>
+<script src="films.js?v=2026.12.30.1"></script><script src="ratings.js?v=2026.12.30.1"></script><script src="directors.js?v=2026.12.30.1"></script><script src="genres.js?v=2026.12.30.1"></script><script src="app.js?v=2026.12.30.1"></script>
 </body></html>
 

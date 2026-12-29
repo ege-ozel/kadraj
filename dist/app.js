@@ -35,12 +35,16 @@ const recommendationScore=f=>(f.aiScore+f.scale+f.action+f.realism)/4
 const recommendationCompare=(a,b)=>Number(b.recommended)-Number(a.recommended)||b.recommendationScore-a.recommendationScore||b.aiScore-a.aiScore||b.realism-a.realism||b.imdbRating-a.imdbRating||a.id-b.id
 const keys=['scale','action','realism','depth','cinema','script','imdbRating','aiScore']
 const labels={scale:'Çap',action:'Aksiyon',depth:'Alt metin',cinema:'Sinematografi',script:'Senaryo',realism:'Gerçekçilik',imdbRating:'IMDb',aiScore:'AI puanı',recommendationScore:'Öneri uyumu',directorScore:'Yönetmen puanı',director:'Yönetmen',title:'Film',year:'Yıl'}
-const pageNames={all:'Film arşivi',saved:'Listem',seen:'İzlediklerim'}
+const archiveNames={all:'Aksiyon & Komplo',war:'Savaş',scifi:'Bilim Kurgu',fantasy:'Fantastik'}
+const pageNames={all:'Film arşivi',war:'Savaş filmleri',scifi:'Bilim kurgu filmleri',fantasy:'Fantastik filmler',saved:'Listem',seen:'İzlediklerim'}
+const isArchivePage=p=>Object.hasOwn(archiveNames,p)
+const inArchive=(f,p)=>p==='all'?f.archiveTags.length===0:f.archiveTags.includes(p)
 const get=id=>films[id-1]
 const minYear=Math.min(...films.map(f=>f.year)), maxYear=Math.max(...films.map(f=>f.year))
 const periods=[...new Set(films.map(f=>Math.floor(f.year/10)*10))].sort((a,b)=>a-b)
 const scoreDefinitions={aiScore:'Kadraj AI puanı, alt metin, sinematografi ve senaryonun eşit ağırlıklı ortalamasıdır. Çap, aksiyon, gerçekçilik ve IMDb bu ortalamaya dahil değildir.',scale:'Olayların coğrafi, toplumsal ve kurumsal etki alanı.',action:'Aksiyonun yoğunluğu, çeşitliliği ve sahne ölçeği.',depth:'Politik, kişisel ve felsefi alt metinlerin derinliği.',cinema:'Kadraj, ışık, renk, kamera hareketleri ve görsel anlatımın niteliği.',script:'Dramatik yapı, karakter gelişimi, diyalog, tempo ve anlatımın niteliği.',realism:'Filmin kendi kurduğu dünya içinde olayların neden-sonuç ilişkisi, karakterlerin motivasyonları, kuralların sürekliliği ve sonuçların inandırıcılığı. Gerçek hayatta mümkün olup olmaması puanlanmaz.'}
-films.forEach(f=>{Object.assign(f,imdbRatings[f.id]);[f.cinema,f.script,f.realism]=editorialRatings[f.id-1];f.directorScore=directorScores[f.director]?.average??null;f.aiScore=Math.round(editorialKeys.reduce((sum,k)=>sum+f[k],0)/editorialKeys.length*10)/10;f.recommended=isRecommended(f);f.recommendationScore=recommendationScore(f);f.titleSearch=clean([f.title,f.alias].join(' '));f.peopleSearch=clean([f.director,f.cast].join(' '));f.search=clean([f.title,f.year,f.director,f.alias,f.cast,f.genre,f.theme,f.story,f.note].join(' '))})
+films.forEach(f=>{f.archiveTags=archiveTagsById[f.id]||[];Object.assign(f,imdbRatings[f.id]);[f.cinema,f.script,f.realism]=editorialRatings[f.id-1];f.directorScore=directorScores[f.director]?.average??null;f.aiScore=Math.round(editorialKeys.reduce((sum,k)=>sum+f[k],0)/editorialKeys.length*10)/10;f.recommended=isRecommended(f);f.recommendationScore=recommendationScore(f);f.titleSearch=clean([f.title,f.alias].join(' '));f.peopleSearch=clean([f.director,f.cast].join(' '));f.search=clean([f.title,f.year,f.director,f.alias,f.cast,f.genre,f.theme,f.story,f.note].join(' '))})
+const archiveCounts=Object.fromEntries(Object.keys(archiveNames).map(p=>[p,films.filter(f=>inArchive(f,p)).length]))
 const exactTitleIndex=new Map()
 for(const f of films){
  for(const t of [f.title,...(f.alias||'').split('|')].map(clean).filter(Boolean)){
@@ -60,7 +64,7 @@ try{
 const validIds=ids=>Array.isArray(ids)?ids.filter(id=>Number.isInteger(id)&&!!get(id)):[]
 const saved=new Set(validIds(personal.saved)), seen=new Set(validIds(personal.seen))
 const blank=()=>({big:false,real:false,star:false,unseen:false,genre:'',director:'',period:'',scale:0,action:0,depth:0,cinema:0,script:0,realism:0,imdbRating:0,aiScore:0})
-const validPage=p=>Object.hasOwn(pageNames,p)?p:'all'
+const validPage=p=>Object.hasOwn(pageNames,p)&&(!isArchivePage(p)||p==='all'||archiveCounts[p]>0)?p:'all'
 let chipsExpanded=false, searchTimer=0, composing=false
 let criteria=blank(), page='all', order=DEFAULT_ORDER, view='', appliedQuery='', search='', resultPage=1, currentMovie=0
 const query=$('#query'),modal=$('#modal'), body=$('#modalBody')
@@ -122,6 +126,7 @@ function syncURL(push=false){
 }
 function persist(){
  collectionStates[page]=snapshot()
+ if(isArchivePage(page))personal.lastArchive=page
  personal={...personal,saved:[...saved],seen:[...seen],view,lastPage:page,collections:collectionStates}
  try{
   const encoded=JSON.stringify(personal)
@@ -144,10 +149,12 @@ window.addEventListener('storage',e=>{
  }catch{}
 })
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const genreText=f=>[...f.archiveTags.map(t=>archiveNames[t]),f.genre].filter((v,i,a)=>a.indexOf(v)===i).join(' · ')
 const localTitle=f=>f.titleTR&&clean(f.titleTR)!==clean(f.title)?`<span class="local-title" lang="tr">${escapeText(f.titleTR)}</span>`:''
 const toast=(s)=>{const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2500)}
-function matches(f,c=criteria,words=search.split(' ')){
- return (page==='all'||(page==='seen'?seen:saved).has(f.id))&&
+const inScope=(f,p=page)=>isArchivePage(p)?inArchive(f,p):(p==='seen'?seen:saved).has(f.id)
+function matches(f,c=criteria,words=search.split(' '),scope=page){
+ return inScope(f,scope)&&
  (!c.big||f.scale>=9)&&(!c.star||f.recommended)&&(!c.real||f.realism>=7)&&(!c.unseen||!seen.has(f.id))&&
  (!c.genre||f.genre===c.genre)&&(!c.director||f.director===c.director)&&(!c.period||f.year>=Number(c.period)&&f.year<Number(c.period)+10)&&
  keys.every(k=>!c[k]||f[k]>=c[k])&&(!search||(exactTitleIndex.has(search)?f.titleSearch.includes(search):words.every(w=>f.search.includes(w))))
@@ -179,27 +186,32 @@ function action(f,type,full=false,hero=false){
  return `<button data-toggle="${type}" data-id="${f.id}" title="${hint}" aria-label="${escapeText(f.title+' · '+hint)}" aria-pressed="${on}" class="toggle ${type} ${full?'button outline':'icon'}" data-full="${full?1:0}" data-hero="${hero?1:0}">${icon(mark?(hero&&!on?'plus':'mark'):'seen')}${full?text:''}</button>`
 }
 const controls=(f,full=false)=>`<div class="actions">${action(f,'saved',full)}${action(f,'seen',full)}</div>`
-let discoveryId=Number(personal.discovery?.id)||0
+let discoveryId=0
+const discoveries=personal.discoveries&&typeof personal.discoveries==='object'?personal.discoveries:{}
+if(!discoveries.all&&personal.discovery)discoveries.all=personal.discovery
 const localDate=()=>new Date().toLocaleDateString('sv-SE')
 function discoveryPool(){
- const unseen=films.filter(f=>!seen.has(f.id))
+ const unseen=films.filter(f=>inArchive(f,page)&&!seen.has(f.id))
  const recommended=unseen.filter(f=>f.recommended)
  return recommended.length?recommended:unseen
 }
 function updateDiscovery(force=false){
  const area=$('#discover'),pool=discoveryPool()
- const show=page==='all'&&!search&&order===DEFAULT_ORDER&&resultPage===1&&!Object.values(criteria).some(Boolean)&&pool.length>0
+ const show=isArchivePage(page)&&!search&&order===DEFAULT_ORDER&&resultPage===1&&!Object.values(criteria).some(Boolean)&&pool.length>0
  area.hidden=!show
  if(!show)return
+ const previous=discoveries[page]||{}
+ discoveryId=Number(previous.id)||0
  const date=localDate(),current=get(discoveryId)
- if(force||personal.discovery?.date!==date||!current||!pool.some(f=>f.id===current.id)){
-  const history=validIds(personal.discovery?.recent)
+ if(force||previous.date!==date||!current||!pool.some(f=>f.id===current.id)){
+  const history=validIds(previous.recent)
   let choices=pool.filter(f=>f.id!==discoveryId&&!saved.has(f.id)&&!history.includes(f.id))
   if(!choices.length)choices=pool.filter(f=>f.id!==discoveryId&&!history.includes(f.id))
   if(!choices.length)choices=pool.filter(f=>f.id!==discoveryId)
   if(!choices.length)choices=pool
   discoveryId=choices[Math.floor(Math.random()*choices.length)].id
-  personal.discovery={id:discoveryId,date,recent:[...history.filter(id=>id!==discoveryId),discoveryId].slice(-40)}
+  discoveries[page]={id:discoveryId,date,recent:[...history.filter(id=>id!==discoveryId),discoveryId].slice(-40)}
+  personal.discoveries=discoveries
  }
  const f=get(discoveryId)
  $('#discoverFilm').innerHTML=`<button type="button" class="discover-main" data-details="${f.id}" aria-label="${escapeText(f.title)} · Film detayları">${posterImage(f)}<span class="discover-info"><span class="discover-label">${icon('star')} KEŞFET</span><span class="discover-title">${escapeText(f.title)}${localTitle(f)}</span><span class="discover-meta">${f.year} · ${escapeText(f.genre)} · AI ${format(f.aiScore.toFixed(1))}</span></span></button>`+action(f,'saved')
@@ -254,12 +266,12 @@ const heading=k=>{
 }
 function table(rows,offset=0){
  return `<div class="wide-table" tabindex="0" aria-label="Film karşılaştırma tablosu"><table><caption class="sr">Film değerlendirmeleri ve IMDb puanları</caption><thead><tr><th scope="col" class="num">#</th>${heading('title')}${heading('year')}<th scope="col" class="theme">Konu</th>${keys.map(heading).join('')}<th scope="col" class="end"><span class="sr">Liste ve izleme durumu</span></th></tr></thead>
- <tbody>${rows.map((f,i)=>`<tr data-row="${f.id}"><td class="num">${offset+i+1}</td><td class="film"><div class="film-cell">${poster(f)}<div class="cell"><button type="button" class="film-title" data-details="${f.id}"><strong>${escapeText(f.title)} ${star(f)}</strong>${localTitle(f)}</button><small><span class="miniYear">${f.year} · </span>${escapeText(f.genre)} · ${escapeText(f.director)} ${directorBadge(f.directorScore,f.director)}</small></div></div></td>
+ <tbody>${rows.map((f,i)=>`<tr data-row="${f.id}"><td class="num">${offset+i+1}</td><td class="film"><div class="film-cell">${poster(f)}<div class="cell"><button type="button" class="film-title" data-details="${f.id}"><strong>${escapeText(f.title)} ${star(f)}</strong>${localTitle(f)}</button><small><span class="miniYear">${f.year} · </span>${escapeText(isArchivePage(page)?f.genre:genreText(f))} · ${escapeText(f.director)} ${directorBadge(f.directorScore,f.director)}</small></div></div></td>
  <td class="col-year">${f.year}</td><td class="theme">${f.theme}</td>${keys.map(k=>`<td class="col-${k}">${k==='imdbRating'?imdbLink(f):k==='aiScore'?aiBadge(f):score(f,k)}</td>`).join('')}<td class="end">${controls(f)}</td></tr>`).join('')}</tbody></table></div>`
 }
 function cards(rows){
  return `<div class="cards">${rows.map(f=>`<article data-row="${f.id}"><div class="cardtop">${poster(f)}<div class="cardtxt"><button type="button" class="film-title" data-details="${f.id}">${escapeText(f.title)} ${star(f)}${localTitle(f)}</button>
- <div class="meta">${f.year} · ${f.genre}</div><p>${f.director} ${directorBadge(f.directorScore,f.director)}</p><p>${f.theme}</p></div>${controls(f)}</div>${scores(f)}<div class="rating-centered">${ratingPair(f)}</div></article>`).join('')}</div>`
+ <div class="meta">${f.year} · ${escapeText(isArchivePage(page)?f.genre:genreText(f))}</div><p>${f.director} ${directorBadge(f.directorScore,f.director)}</p><p>${f.theme}</p></div>${controls(f)}</div>${scores(f)}<div class="rating-centered">${ratingPair(f)}</div></article>`).join('')}</div>`
 }
 function activeFilters(){
  const c=criteria, out=[]
@@ -292,6 +304,12 @@ function paginationMarkup(total){
   '<label class="page-select"><select data-page-select aria-label="Sayfaya git">'+Array.from({length:pages},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===resultPage?'selected':'')+'>'+(i+1)+' / '+pages+'</option>').join('')+'</select>'+icon('down')+'</label>'+
   '<button type="button" class="page-arrow" data-paginate="'+(resultPage+1)+'" aria-label="Sonraki sayfa" '+(resultPage===pages?'disabled':'')+'>'+icon('right')+'</button></div>'
 }
+function renderOtherArchives(){
+ const target=$('#otherArchives')
+ const others=search&&isArchivePage(page)?Object.keys(archiveNames).filter(p=>p!==page&&archiveCounts[p]).map(p=>[p,films.filter(f=>matches(f,blank(),search.split(' '),p)).length]).filter(([,n])=>n>0):[]
+ target.hidden=!others.length
+ target.innerHTML=others.length?`<span>Diğer arşivlerde:</span>${others.map(([p,n])=>`<button type="button" data-search-page="${p}">${archiveNames[p]} <b>${n}</b> ${icon('right')}</button>`).join('')}`:''
+}
 function render({push=false,persistState=true,keepTableScroll=false}={}){
  const style=view||(mobile.matches?'cards':'table'),rows=sorted()
  const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE))
@@ -307,10 +325,12 @@ function render({push=false,persistState=true,keepTableScroll=false}={}){
  $('.sort').classList.toggle('asc',order.endsWith('+'))
  $('#sortButton').setAttribute('data-sort-key',order.slice(0,-1))
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',style===b.dataset.view))
- $$('nav [data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===(page==='all'?'all':'saved')))
- $('#listViews').hidden=page==='all'
+ $$('.topinner nav [data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===(isArchivePage(page)?'all':'saved')))
+ $('#archiveSections').hidden=!isArchivePage(page)
+ $$('[data-archive-page]').forEach(b=>{const key=b.dataset.archivePage;b.hidden=key!=='all'&&!archiveCounts[key];b.setAttribute('aria-pressed',key===page);b.querySelector('small').textContent=archiveCounts[key]})
+ $('#listViews').hidden=isArchivePage(page)
  $$('[data-list-page]').forEach(b=>b.setAttribute('aria-pressed',page===b.dataset.listPage))
- activeFilters();updateCounters()
+ activeFilters();updateCounters();renderOtherArchives()
  const emptyTab=(page==='saved'&&!saved.size)||(page==='seen'&&!seen.size)
  const title=emptyTab?(page==='saved'?'Listen henüz boş':'Henüz film işaretlemedin'):'Eşleşen film bulunamadı'
  const desc=emptyTab?(page==='saved'?'İzlemek istediğin filmleri yer imiyle buraya ekleyebilirsin.':'İzlediğin filmleri onay simgesiyle işaretleyebilirsin.'):'Aramayı veya seçtiğin filtreleri değiştirmeyi dene.'
@@ -354,11 +374,12 @@ function scheduleSearch(){
  if(clean(query.value).length<MIN_SEARCH){commitSearch();return}
  searchTimer=setTimeout(commitSearch,SEARCH_DELAY)
 }
-function go(p){
+function go(p,carrySearch=false){
  cancelSearch();persist()
  const next=validPage(p)
  if(next===page)return
- useState(next,collectionStates[next]||{})
+ const previousQuery=appliedQuery
+ useState(next,carrySearch?{...blank(),q:previousQuery,view,sort:DEFAULT_ORDER,p:1}:collectionStates[next]||{})
  render({push:true});window.scrollTo(0,0);$('.quick').scrollLeft=0
 }
 function refresh(){
@@ -383,7 +404,7 @@ modal.addEventListener('click',e=>{
 })
 function details(id){
  const f=get(id)
- openPanel(`<div class="movieTop">${poster(f,true)}<div><div class="meta">${f.year} · ${f.genre}</div><h2 id="dialogTitle">${escapeText(f.title)} ${star(f)}${localTitle(f)}</h2><p>${f.director} ${directorBadge(f.directorScore,f.director)}</p><small>${f.cast}</small></div></div>
+ openPanel(`<div class="movieTop">${poster(f,true)}<div><div class="meta">${f.year} · ${escapeText(genreText(f))}</div><h2 id="dialogTitle">${escapeText(f.title)} ${star(f)}${localTitle(f)}</h2><p>${f.director} ${directorBadge(f.directorScore,f.director)}</p><small>${f.cast}</small></div></div>
  ${scores(f)} <div class="rating-centered">${ratingPair(f)} <span class="ratings-date">29.12.2026</span></div>
  <h3>${f.theme}</h3><p>${f.story}</p><h3>İzlerken</h3><p>${f.note}</p>
  <div class="links"><span>Senaryo içi gerçekçilik: ${format(f.realism)}/10</span>
@@ -391,7 +412,8 @@ function details(id){
  currentMovie=id
 }
 function info(){
- openPanel(`<h2 id="dialogTitle">Arşiv hakkında</h2><p>${minYear}–${maxYear} arasından seçilmiş ${films.length} aksiyon, komplo, suç ve casusluk filmi. Yıl sınırı yoktur. Puanlar 10 üzerinden. Yıldızlı filmler öneri koşullarını karşılar. IMDb puanı kullanıcıların değerlendirmesidir, turuncu AI puanı Kadraj’ın kendi ortalamasıdır.</p>
+ openPanel(`<h2 id="dialogTitle">Arşiv hakkında</h2><p>${minYear}–${maxYear} arasından seçilmiş ${films.length} film. Yıl sınırı yoktur. Puanlar 10 üzerinden. Yıldızlı filmler öneri koşullarını karşılar. IMDb puanı kullanıcıların değerlendirmesidir, turuncu AI puanı Kadraj’ın kendi ortalamasıdır.</p>
+ <h3>Arşiv türleri</h3><p>Aksiyon &amp; Komplo yalnızca savaş, bilim kurgu ve fantastik unsurlar içermeyen filmleri gösterir. Savaş sekmesi savaşın ve muharebenin konu olduğu filmleri; Bilim Kurgu hayalî bilimsel/teknolojik bir fikrin olay örgüsünü belirlediği filmleri; Fantastik ise doğaüstü unsurları barındırır. Bir film birden fazla özel türe ait olabilir. Listem ve İzlediklerim tüm türleri birlikte saklar.</p>
  <h3 class="scale">Çap</h3><p>Ekranda gördüğün olayların ne kadar geniş bir alanı ve kaç kişiyi etkilediği. “Büyük çaplı” filtresinin alt sınırı 9 puan.</p>
  <h3 class="action">Aksiyon</h3><p>Çatışmaların, takiplerin ve operasyonların yoğunluğu ile sahnelerin büyüklüğü.</p>
  <h3 class="depth">Alt metin</h3><p>Politik, kişisel ve felsefi temaların, simgelerin ve görsel anlatımın ağırlığı.</p>
@@ -422,10 +444,11 @@ function showRecommendation(){
 $('#recommendationHelp').onclick=showRecommendation
 function advanced(){
  const c={...criteria}
- const genre=[...new Set(films.map(f=>f.genre))].sort((a,b)=>a.localeCompare(b,'tr'))
+ const available=films.filter(f=>inScope(f))
+ const genre=[...new Set(available.map(f=>f.genre))].sort((a,b)=>a.localeCompare(b,'tr'))
  const choose=(key,desc,choices)=>`<label>${desc}<span class="field"><select name="${key}"><option value="">Tümü</option>${choices.map(([val,name])=>`<option value="${val}" ${String(c[key])===String(val)?'selected':''}>${name}</option>`).join('')}</select>${icon('down')}</span></label>`
  openPanel(`<h2 id="dialogTitle">Filtrele</h2><form id="filterForm">
- <div class="fields">${choose('genre','Tür',genre.map(k=>[k,k]))}${choose('period','Dönem',periods.map(y=>[y,y+'–'+(y+9)]))}${choose('director','Yönetmen',[...new Set(films.map(f=>f.director))].sort((a,b)=>a.localeCompare(b,'tr')).map(d=>[d,escapeText(d)]))}</div>
+ <div class="fields">${choose('genre','Tür',genre.map(k=>[k,k]))}${choose('period','Dönem',periods.filter(y=>available.some(f=>f.year>=y&&f.year<y+10)).map(y=>[y,y+'–'+(y+9)]))}${choose('director','Yönetmen',[...new Set(available.map(f=>f.director))].sort((a,b)=>a.localeCompare(b,'tr')).map(d=>[d,escapeText(d)]))}</div>
  <h3>En düşük puan</h3>
  ${keys.map(k=>`<label class="range ${k}">${labels[k]}<output id="out-${k}"></output><input name="${k}" type="range" min="0" max="10" step="0.5" value="${c[k]}"></label>`).join('')}
  <div class="boxes">${Object.entries({big:'Büyük çaplı (9+)',real:'Gerçekçi',star:'Önerilenler',unseen:'İzlemediklerim'}).filter(([k])=>page!=='seen'||k!=='unseen').map(([k,v])=>`<label><input type="checkbox" name="${k}" ${c[k]?'checked':''}>${v}</label>`).join('')}</div>
@@ -473,7 +496,9 @@ document.addEventListener('click',e=>{
   return
  }
  const d=b.dataset
- if(d.page)go(d.page)
+ if(d.page)go(d.page==='all'?validPage(personal.lastArchive||'all'):d.page)
+ else if(d.archivePage)go(d.archivePage)
+ else if(d.searchPage)go(d.searchPage,true)
  else if(d.listPage)go(d.listPage)
  else if(d.paginate!==undefined)changeResultPage(d.paginate,b)
  else if(d.view){view=d.view;render()}
@@ -511,7 +536,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();window.scrollTo(0,0);query.focus()}
 })
 function showDirectors(){
- const entries=Object.entries(directorScores).sort((a,b)=>(b[1].average??-1)-(a[1].average??-1)||a[0].localeCompare(b[0],'tr'))
+ const present=new Set(films.filter(f=>inScope(f)).map(f=>f.director))
+ const entries=Object.entries(directorScores).filter(([name])=>present.has(name)).sort((a,b)=>(b[1].average??-1)-(a[1].average??-1)||a[0].localeCompare(b[0],'tr'))
  openPanel(`<h2 id="dialogTitle">Yönetmenler</h2><p>IMDb'de puanı doğrulanan araştırılmış uzun metraj kurmaca filmler içinden en yüksek puanlı beşinin ortalaması. Bu, tüm kariyerin eksiksiz IMDb sıralaması değildir. Kısa film, dizi, belgesel ve konser kaydı dahil edilmez. Puanlar 29.12.2026 tarihinde derlendi. Arşiv örneklemi etiketli yeni yönetmenlerde yalnızca arşivde doğrulanan filmler kullanıldı.</p><label class="director-search-label" for="directorQuery">Yönetmen ara</label><input id="directorQuery" class="director-search" type="search" placeholder="Yönetmen adı" autocomplete="off"><div class="director-list">${entries.map(([name,d])=>`<article class="director-entry"><div class="director-heading"><h3>${escapeText(name)}</h3>${directorBadge(d.average,name)}</div><small>${d.films.length}/5 film · ${d.checked} doğrulanmış aday ${d.archiveOnly?'· Arşiv örneklemi':''}</small><ol>${d.films.map(f=>`<li><a href="${f.source}" target="_blank" rel="noopener noreferrer">${escapeText(f.title)} (${f.year})</a> <b>${format(f.rating)}</b></li>`).join('')}</ol>${d.source?`<a href="${d.source}" target="_blank" rel="noopener noreferrer">IMDb kaynağı</a>`:''}<button class="button outline" data-director="${escapeText(name)}">Arşivdeki filmleri</button></article>`).join('')}</div>`,'directors')
  const input=$('#directorQuery');input.addEventListener('input',()=>{const q=clean(input.value);document.querySelectorAll('.director-entry').forEach(el=>{el.hidden=!clean(el.querySelector('h3').textContent).includes(q)})})
 }

@@ -10,3 +10,7 @@ Arayüz: Keşfet, 16 film/sayfa, 300 ms arama gecikmesi (en az 2 karakter), URL 
 
 
 Türkçe gösterim adları mevcut arama takma adlarından ayrı `titleTR` alanında saklanır. Arama eşleşme algoritması ve eski takma adlar değişmemiştir. Aynı Türkçe ve özgün başlık tekrarlanmaz.
+
+Arşiv, 411 benzersiz filmi Aksiyon & Komplo, Savaş, Bilim Kurgu ve Fantastik koleksiyonlarına ayırır. Kategoriler `dist/genres.js` içinde film kimliğine göre çoklu üyelik olarak tutulur; özel tür etiketi olmayanlar ana arşivde kalır. Her koleksiyonun arama, filtre, sıralama, sayfa ve Keşfet durumu ayrıdır; Listem/İzlediklerim globaldir.
+
+Veritabanı ve Google giriş planı: [docs/database-plan.md](docs/database-plan.md). Tür kararları: [docs/genre-policy.md](docs/genre-policy.md).
