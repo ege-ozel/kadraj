@@ -14,3 +14,5 @@ Türkçe gösterim adları mevcut arama takma adlarından ayrı `titleTR` alanı
 Arşiv, 411 benzersiz filmi Aksiyon & Komplo, Savaş, Bilim Kurgu ve Fantastik koleksiyonlarına ayırır. Kategoriler `dist/genres.js` içinde film kimliğine göre çoklu üyelik olarak tutulur; özel tür etiketi olmayanlar ana arşivde kalır. Her koleksiyonun arama, filtre, sıralama, sayfa ve Keşfet durumu ayrıdır; Listem/İzlediklerim globaldir.
 
 Veritabanı ve Google giriş planı: [docs/database-plan.md](docs/database-plan.md). Tür kararları: [docs/genre-policy.md](docs/genre-policy.md).
+
+Her film için altı kısa editoryal puan gerekçesi `dist/reasons.js` dosyasında sabit film kimliğine göre tutulur (çap, aksiyon, gerçekçilik, alt metin, sinematografi, senaryo). Kart ve tablo puanlarına dokununca film bazlı açıklama açılır; film detaylarında tüm gerekçeler yan yana görülebilir. Kadraj rozeti klaket simgesiyle gösterilir; `aiScore` anahtarı mevcut filtre ve kayıt uyumluluğu için korunur. Gerekçeler mevcut editoryal değerlendirmelerin açıklaması olup yeni, bağımsız sahne sahne inceleme iddiası taşımaz.

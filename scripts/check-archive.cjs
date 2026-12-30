@@ -2,12 +2,12 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const base=process.argv[2]||'dist'
 const html=fs.readFileSync(path.join(base,'index.html'),'utf8'),opts=[...html.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(m=>({value:m[1],textContent:m[2]}))
 const elements=new Map()
-function node(s){if(!elements.has(s))elements.set(s,{value:'',hidden:false,innerHTML:'',textContent:'',content:'2026.12.30.1',classList:{add(){},toggle(){},remove(){}},setAttribute(){},removeAttribute(){},addEventListener(){},getBoundingClientRect(){return {top:0}},options:opts,selectedOptions:[],querySelector(){return null},focus(){},blur(){},scrollIntoView(){}});return elements.get(s)}
+function node(s){if(!elements.has(s))elements.set(s,{value:'',hidden:false,innerHTML:'',textContent:'',content:'2026.12.30.2',classList:{add(){},toggle(){},remove(){}},setAttribute(){},removeAttribute(){},addEventListener(){},getBoundingClientRect(){return {top:0}},options:opts,selectedOptions:[],querySelector(){return null},showModal(){this.open=true},close(){this.open=false},focus(){},blur(){},scrollIntoView(){}});return elements.get(s)}
 const loc={href:'https://example.test/dist/?page=all&view=table&p=2'}
 Object.defineProperty(loc,'search',{get(){return new URL(loc.href).search}})
 let local=JSON.stringify({saved:[74],seen:[1],view:'table'}),timer=0,timers=new Map()
 const context=vm.createContext({document:{querySelector:node,querySelectorAll(){return []},addEventListener(){},body:node('body')},window:{location:loc,addEventListener(){},scrollTo(){},scrollBy(){},scrollY:0},history:{replaceState(s,t,url){loc.href=url},pushState(s,t,url){loc.href=url}},URL,URLSearchParams,matchMedia:()=>({matches:false,addEventListener(){}}),localStorage:{getItem(){return local},setItem(k,v){local=v}},console,Set,clearTimeout(id){timers.delete(id)},setTimeout(fn){timers.set(++timer,fn);return timer}})
-for(const f of ['films.js','ratings.js','directors.js','genres.js','app.js'])vm.runInContext(fs.readFileSync(path.join(base,f),'utf8'),context,{filename:f})
+for(const f of ['films.js','ratings.js','directors.js','genres.js','reasons.js','app.js'])vm.runInContext(fs.readFileSync(path.join(base,f),'utf8'),context,{filename:f})
 const run=code=>vm.runInContext(code,context),rows=()=>[...node('#results').innerHTML.matchAll(/data-row="(\d+)"/g)].map(m=>Number(m[1]))
 assert.equal(run('films.length'),411)
 assert.equal(run('sorted().length'),335)
@@ -80,5 +80,20 @@ run("saved.delete(220);saved.delete(99);resultsCache.clear();go('all');resetFilt
 assert.deepEqual(JSON.parse(local).saved,[74]);assert.deepEqual(JSON.parse(local).seen,[1])
 assert.equal(run('sorted().length'),335)
 console.log('PASS: 335 main, 56 war, 20 science fiction, 1 fantasy; 411 unique films; cross-collection search; independent collection filters; global lists.')
+assert.equal(run('ratingReasons.length'),411)
+assert.equal(run('ratingReasons.every(row=>row.length===6&&row.every(r=>typeof r==="string"&&r.length>8))'),true)
+assert.equal(run('new Set(ratingReasons.map(row=>row.join("|"))).size'),411)
+assert.equal(run('films.every(f=>reasonKeys.every(k=>reasonFor(f,k).length>8))'),true)
+assert.match(run('cards([get(29)])'),/data-score-film="29"/)
+assert.match(run('table([get(99)])'),/data-score-film="99"/)
+assert.match(run('aiBadge(get(29))'),/class="kadraj-mark"/)
+assert.match(run('imdbLink(get(29))'),/class="imdb-wordmark"/)
+assert.match(run('ratingRationales(get(220))'),/Kesintisiz akış hissi/)
+assert.match(run('ratingRationales(get(114))'),/Geçici editoryal/)
+run("showScore('scale',29)");assert.match(node('#auxBody').innerHTML,/Bir metropoldeki profesyonel suç dünyası/)
+run("showScore('aiScore',99)");assert.match(node('#auxBody').innerHTML,/Zaman|zaman/);assert.match(node('#auxBody').innerHTML,/9 \+ 10 \+ 8/)
+run("details(411)");assert.match(node('#modalBody').innerHTML,/Tek mekân çevresinde sınırlı polis krizi/)
+assert.equal(run('get(29).aiScore'),10)
+console.log('PASS: 411 unique sets of six film-level reasons, Kadraj logo, IMDb mark, card, table and detail explanations, provisional notices, unchanged score math.')
 console.log('PASS: 411 records, 16/page, URL restore, global row indices, 300ms debounce, minimum query, clear, bilingual search, recommendation filter, localStorage migration and independent collection state, varied discovery, score grouping.')
 
