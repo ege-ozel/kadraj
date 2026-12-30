@@ -2,7 +2,7 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const base=process.argv[2]||'dist'
 const html=fs.readFileSync(path.join(base,'index.html'),'utf8'),opts=[...html.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(m=>({value:m[1],textContent:m[2]}))
 const elements=new Map()
-function node(s){if(!elements.has(s))elements.set(s,{value:'',hidden:false,innerHTML:'',textContent:'',content:'2026.12.30.2',classList:{add(){},toggle(){},remove(){}},setAttribute(){},removeAttribute(){},addEventListener(){},getBoundingClientRect(){return {top:0}},options:opts,selectedOptions:[],querySelector(){return null},showModal(){this.open=true},close(){this.open=false},focus(){},blur(){},scrollIntoView(){}});return elements.get(s)}
+function node(s){if(!elements.has(s))elements.set(s,{value:'',hidden:false,innerHTML:'',textContent:'',content:'2026.12.31.1',classList:{add(){},toggle(){},remove(){}},setAttribute(){},removeAttribute(){},addEventListener(){},getBoundingClientRect(){return {top:0}},options:opts,selectedOptions:[],querySelector(){return null},showModal(){this.open=true},close(){this.open=false},focus(){},blur(){},scrollIntoView(){}});return elements.get(s)}
 const loc={href:'https://example.test/dist/?page=all&view=table&p=2'}
 Object.defineProperty(loc,'search',{get(){return new URL(loc.href).search}})
 let local=JSON.stringify({saved:[74],seen:[1],view:'table'}),timer=0,timers=new Map()
@@ -92,8 +92,19 @@ assert.match(run('ratingRationales(get(220))'),/Kesintisiz akış hissi/)
 assert.match(run('ratingRationales(get(114))'),/Geçici editoryal/)
 run("showScore('scale',29)");assert.match(node('#auxBody').innerHTML,/Bir metropoldeki profesyonel suç dünyası/)
 run("showScore('aiScore',99)");assert.match(node('#auxBody').innerHTML,/Zaman|zaman/);assert.match(node('#auxBody').innerHTML,/9 \+ 10 \+ 8/)
-run("details(411)");assert.match(node('#modalBody').innerHTML,/Tek mekân çevresinde sınırlı polis krizi/)
+run("details(411)");assert.match(node('#modalBody').innerHTML,/Tek bir mekân çevresinde gelişen polis krizi/)
 assert.equal(run('get(29).aiScore'),10)
+assert.equal(run('ratingReasons.flat().length'),2466)
+assert.equal(run('ratingReasons.flat().every(r=>r.length>=20&&!r.endsWith("."))'),true)
+assert.equal(run('ratingReasons.flat().some(r=>/doğaüstü ipuçları ve kolaylıklar belirsiz|kalıplaşır|işlevsel|kolaylıklar|formüllü|değerlendirmede etkili oluyor/i.test(r))'),false)
+run('details(140)')
+assert.match(node('#modalBody').innerHTML,/doğaüstü güçlerin gerçekten var olup olmadığını/)
+assert.match(node('#modalBody').innerHTML,/yan karakterlerin kişilikleri çoğunlukla basit ve tahmin edilebilir/)
+assert.match(node('#modalBody').innerHTML,/Karayip atmosferinin/)
+run("showScore('realism',140)")
+assert.match(node('#auxBody').innerHTML,/doğaüstü güçlerin gerçekten var olup olmadığını/)
+assert.match(run("get(140).note"),/Türler arası atmosfer/)
+assert.equal(run("get(140).aiScore"),6.7)
 console.log('PASS: 411 unique sets of six film-level reasons, Kadraj logo, IMDb mark, card, table and detail explanations, provisional notices, unchanged score math.')
 console.log('PASS: 411 records, 16/page, URL restore, global row indices, 300ms debounce, minimum query, clear, bilingual search, recommendation filter, localStorage migration and independent collection state, varied discovery, score grouping.')
 
