@@ -28,17 +28,20 @@ const format=n=>String(n).replace('.',',')
 const clean=str=>str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
 const editorialKeys=['depth','cinema','script']
 const DEFAULT_ORDER='recommendationScore-'
-const recommendationLimits={aiScore:8,scale:7,action:6,realism:7}
-const recommendationText='Kadraj ≥ 8 · Çap ≥ 7 · Aksiyon ≥ 6 · Gerçekçilik ≥ 7'
-const isRecommended=f=>Object.entries(recommendationLimits).every(([k,min])=>f[k]>=min)
-const recommendationScore=f=>(f.aiScore+f.scale+f.action+f.realism)/4
-const recommendationCompare=(a,b)=>Number(b.recommended)-Number(a.recommended)||b.recommendationScore-a.recommendationScore||b.aiScore-a.aiScore||b.realism-a.realism||b.imdbRating-a.imdbRating||a.id-b.id
+const actionRecommendationLimits={aiScore:8,scale:7,action:6,realism:7}
+const qualityRecommendationLimits={aiScore:8,realism:7}
+const qualityPages=new Set(['scifi','fantasy','other'])
+const recommendationProfile=(f,p)=>qualityPages.has(p)||(!p||p==='saved'||p==='seen')&&f?.archiveTags?.some(t=>qualityPages.has(t))?qualityRecommendationLimits:actionRecommendationLimits
+const recommendationText=(p,f,short=false)=>Object.entries(recommendationProfile(f,p)).map(([k,min])=>({aiScore:'Kadraj',scale:'Çap',action:'Aksiyon',realism:'Gerçekçilik'})[k]+(short?' '+min+'+':' ≥ '+min)).join(' · ')
+const isRecommended=(f,p)=>Object.entries(recommendationProfile(f,p)).every(([k,min])=>f[k]>=min)
+const recommendationScore=(f,p)=>{const ks=Object.keys(recommendationProfile(f,p));return ks.reduce((sum,k)=>sum+f[k],0)/ks.length}
+const recommendationCompare=(a,b)=>Number(isRecommended(b,page))-Number(isRecommended(a,page))||recommendationScore(b,page)-recommendationScore(a,page)||b.aiScore-a.aiScore||b.realism-a.realism||b.imdbRating-a.imdbRating||a.id-b.id
 const keys=['scale','action','realism','depth','cinema','script','imdbRating','aiScore']
 const labels={scale:'Çap',action:'Aksiyon',depth:'Alt metin',cinema:'Sinematografi',script:'Senaryo',realism:'Gerçekçilik',imdbRating:'IMDb',aiScore:'Kadraj puanı',recommendationScore:'Öneri uyumu',directorScore:'Yönetmen puanı',director:'Yönetmen',title:'Film',year:'Yıl'}
-const archiveNames={all:'Aksiyon & Komplo',war:'Savaş',scifi:'Bilim Kurgu',fantasy:'Fantastik'}
-const pageNames={all:'Film arşivi',war:'Savaş filmleri',scifi:'Bilim kurgu filmleri',fantasy:'Fantastik filmler',saved:'Listem',seen:'İzlediklerim'}
+const archiveNames={all:'Aksiyon, Suç & Komplo',war:'Savaş',scifi:'Bilim Kurgu',fantasy:'Fantastik',other:'Diğer Gerilim'}
+const pageNames={all:'Aksiyon, Suç & Komplo',war:'Savaş filmleri',scifi:'Bilim kurgu filmleri',fantasy:'Fantastik filmler',other:'Diğer gerilim filmleri',saved:'Listem',seen:'İzlediklerim'}
 const isArchivePage=p=>Object.hasOwn(archiveNames,p)
-const inArchive=(f,p)=>p==='all'?f.archiveTags.length===0:f.archiveTags.includes(p)
+const inArchive=(f,p)=>p==='all'?(f.archiveTags.length===0||f.archiveTags.includes('all')):f.archiveTags.includes(p)
 const get=id=>films[id-1]
 const minYear=Math.min(...films.map(f=>f.year)), maxYear=Math.max(...films.map(f=>f.year))
 const periods=[...new Set(films.map(f=>Math.floor(f.year/10)*10))].sort((a,b)=>a-b)
@@ -149,22 +152,23 @@ window.addEventListener('storage',e=>{
  }catch{}
 })
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const genreText=f=>[...f.archiveTags.map(t=>archiveNames[t]),f.genre].filter((v,i,a)=>a.indexOf(v)===i).join(' · ')
+const genreText=f=>[...f.archiveTags.filter(t=>t!=='all').map(t=>archiveNames[t]),f.genre].filter((v,i,a)=>a.indexOf(v)===i).join(' · ')
 const localTitle=f=>f.titleTR&&clean(f.titleTR)!==clean(f.title)?`<span class="local-title" lang="tr">${escapeText(f.titleTR)}</span>`:''
 const toast=(s)=>{const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2500)}
 const inScope=(f,p=page)=>isArchivePage(p)?inArchive(f,p):(p==='seen'?seen:saved).has(f.id)
 function matches(f,c=criteria,words=search.split(' '),scope=page){
  return inScope(f,scope)&&
- (!c.big||f.scale>=9)&&(!c.star||f.recommended)&&(!c.real||f.realism>=7)&&(!c.unseen||!seen.has(f.id))&&
+ (!c.big||f.scale>=9)&&(!c.star||isRecommended(f,scope))&&(!c.real||f.realism>=7)&&(!c.unseen||!seen.has(f.id))&&
  (!c.genre||f.genre===c.genre)&&(!c.director||f.director===c.director)&&(!c.period||f.year>=Number(c.period)&&f.year<Number(c.period)+10)&&
  keys.every(k=>!c[k]||f[k]>=c[k])&&(!search||(exactTitleIndex.has(search)?f.titleSearch.includes(search):words.every(w=>f.search.includes(w))))
 }
 function orderedArchive(){
- if(sortCache.has(order))return sortCache.get(order)
+ const cacheKey=order===DEFAULT_ORDER?page+'|'+order:order
+ if(sortCache.has(cacheKey))return sortCache.get(cacheKey)
  const key=order.slice(0,-1),d=order.endsWith('-')?-1:1,rows=films.slice()
  if(key==='recommendationScore')rows.sort(recommendationCompare)
  else rows.sort((a,b)=>d*(key==='title'||key==='director'?a[key].localeCompare(b[key],'tr'):(a[key]??-1)-(b[key]??-1))||a.id-b.id)
- sortCache.set(order,rows);return rows
+ sortCache.set(cacheKey,rows);return rows
 }
 function sorted(){
  const signature=JSON.stringify([page,order,search,criteria])
@@ -192,7 +196,7 @@ if(!discoveries.all&&personal.discovery)discoveries.all=personal.discovery
 const localDate=()=>new Date().toLocaleDateString('sv-SE')
 function discoveryPool(){
  const unseen=films.filter(f=>inArchive(f,page)&&!seen.has(f.id))
- const recommended=unseen.filter(f=>f.recommended)
+ const recommended=unseen.filter(f=>isRecommended(f,page))
  return recommended.length?recommended:unseen
 }
 function updateDiscovery(force=false){
@@ -248,7 +252,7 @@ document.addEventListener('error',e=>{
  template.innerHTML=posterImage(f,Boolean(img.alt),img.dataset.posterLarge==='1')
  img.replaceWith(template.content)
 },true)
-const star=f=>f.recommended?`<span class="pick" title="Önerilen · ${recommendationText}" role="img" aria-label="Önerilen">${icon('star')}</span>`:''
+const star=f=>isRecommended(f,page)?`<span class="pick" title="Önerilen · ${recommendationText(page,f)}" role="img" aria-label="Önerilen">${icon('star')}</span>`:''
 const kadrajMark=()=>'<svg class="kadraj-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false" fill="currentColor"><path d="M2 9.2Q1 5.7 4 5L10 3.8 7 11 2.6 12ZM13.4 3.2 21 1.7 18 9 10.4 10.4ZM24.4 1.1 28.7.3Q31-.1 31.6 2.4L32.4 6.1 21.5 8.3Z" transform="translate(0 .7)"/><path fill-rule="evenodd" d="M3 14H34V29A5 5 0 0 1 29 34H8A5 5 0 0 1 3 29ZM15 18.7V29.3L24 24Z"/></svg>'
 const reasonKeys=keys.slice(0,6)
 const reasonFor=(f,k)=>ratingReasons[f.id-1]?.[reasonKeys.indexOf(k)]||''
@@ -332,6 +336,9 @@ function render({push=false,persistState=true,keepTableScroll=false}={}){
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',style===b.dataset.view))
  $$('.topinner nav [data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===(isArchivePage(page)?'all':'saved')))
  $('#archiveSections').hidden=!isArchivePage(page)
+ const help= $('#recommendationHelp'),recText=isArchivePage(page)?recommendationText(page,null,true):'Koleksiyonuna göre değerlendirilir'
+ help.innerHTML=icon('info')+'<span><b>Öneri koşulları</b> · '+recText+'</span>'+icon('right')
+ const starFilter=$('[data-filter="star"]');starFilter.setAttribute('title',recText)
  $$('[data-archive-page]').forEach(b=>{const key=b.dataset.archivePage;b.hidden=key!=='all'&&!archiveCounts[key];b.setAttribute('aria-pressed',key===page);b.querySelector('small').textContent=archiveCounts[key]})
  $('#listViews').hidden=isArchivePage(page)
  $$('[data-list-page]').forEach(b=>b.setAttribute('aria-pressed',page===b.dataset.listPage))
@@ -427,11 +434,11 @@ function details(id){
 }
 function info(){
  openPanel(`<h2 id="dialogTitle">Arşiv hakkında</h2><p>${minYear}–${maxYear} arasından seçilmiş ${films.length} film. Yıl sınırı yoktur. Puanlar 10 üzerinden. Yıldızlı filmler öneri koşullarını karşılar. IMDb puanı kullanıcıların değerlendirmesidir, turuncu Kadraj puanı Kadraj’ın editoryal ortalamasıdır. Puan gerekçeleri, her filmin mevcut özeti, önceki editoryal notları ve bilinen anlatı özelliklerine dayanan kısa yorumlardır; yeni bir sahne sahne doğrulama değildir.</p>
- <h3>Arşiv türleri</h3><p>Aksiyon &amp; Komplo yalnızca savaş, bilim kurgu ve fantastik unsurlar içermeyen filmleri gösterir. Savaş sekmesi savaşın ve muharebenin konu olduğu filmleri; Bilim Kurgu hayalî bilimsel/teknolojik bir fikrin olay örgüsünü belirlediği filmleri; Fantastik ise doğaüstü unsurları barındırır. Bir film birden fazla özel türe ait olabilir. Listem ve İzlediklerim tüm türleri birlikte saklar.</p>
+ <h3>Arşiv türleri</h3><p>Aksiyon, Suç &amp; Komplo ilk seçkimizi korur: casusluk, siyasi gerilim, suç, kuşatma ve operasyon. Savaşın merkezde olduğu filmler ayrı kalır; bazı operasyon filmleri iki koleksiyona da girebilir. Bilim Kurgu, hayalî bilimsel veya teknolojik bir fikre dayanan filmleri; Fantastik doğaüstü dünyaları; Diğer Gerilim ise hayatta kalma ve psikolojik gerilim gibi ilk seçkiye uymayan filmleri barındırır. Bilim kurgu ve fantastik filmler ilk koleksiyona karışmaz; uygun filmler birden fazla özel koleksiyonda yer alabilir. Listem ve İzlediklerim tüm türleri birlikte saklar.</p>
  <h3 class="scale">Çap</h3><p>Ekranda gördüğün olayların ne kadar geniş bir alanı ve kaç kişiyi etkilediği. “Büyük çaplı” filtresinin alt sınırı 9 puan.</p>
  <h3 class="action">Aksiyon</h3><p>Çatışmaların, takiplerin ve operasyonların yoğunluğu ile sahnelerin büyüklüğü.</p>
  <h3 class="depth">Alt metin</h3><p>Politik, kişisel ve felsefi temaların, simgelerin ve görsel anlatımın ağırlığı.</p>
- <h3>Önerilenler ve varsayılan sıralama</h3><p>${recommendationText}. Dört koşulu da sağlayan filmler yıldız alır. Varsayılan Öneri uyumu sıralaması önce bu filmleri, ardından diğerlerini Kadraj puanı, çap, aksiyon ve gerçekçiliğin eşit ağırlıklı ortalamasına göre sıralar. Sıralama eşitliğinde Kadraj, sonra gerçekçilik ve IMDb puanı önceliklidir.</p><h3 class="aiScore">Kadraj puanı</h3><p>${scoreDefinitions.aiScore} Turuncu alt metin, sinematografi, senaryo ve Kadraj puanı aynı grubu gösterir. Çap, aksiyon ve gerçekçilik ortalamaya girmez.</p><h3>IMDb</h3><p>IMDb film sayfalarındaki 29.12.2026 tarihli kullanıcı puanları; zamanla değişebilir. Kadraj puanları editoryal değerlendirmedir, IMDb alt puanı değildir.</p><h3>Gerçekçilik (senaryo içi)</h3><p>${scoreDefinitions.realism} 9–10: tutarlı neden-sonuç ve karakter davranışları; 7–8: bazı sorunların gereğinden kolay çözülmesi; 5–6: olayların nedenleri veya çözümlerinde belirgin tutarsızlıklar; 1–4: kendi kurallarıyla sık çelişen anlatım. Gerçekçi filtresi 7 ve üzerini gösterir.</p>
+ <h3>Önerilenler ve varsayılan sıralama</h3><p>Aksiyon, Suç &amp; Komplo ve Savaş için: ${recommendationText('all')}. Bilim Kurgu, Fantastik ve Diğer Gerilim için: ${recommendationText('scifi')}. Böylece sakin ama nitelikli bilim kurgu filmleri aksiyon eksikliği nedeniyle geriye düşmez. Önerilenler önce gelir; sonra ilgili koşullardaki puanların eşit ağırlıklı ortalaması, ardından Kadraj, gerçekçilik ve IMDb kullanılır.</p><h3 class="aiScore">Kadraj puanı</h3><p>${scoreDefinitions.aiScore} Turuncu alt metin, sinematografi, senaryo ve Kadraj puanı aynı grubu gösterir. Çap, aksiyon ve gerçekçilik ortalamaya girmez.</p><h3>IMDb</h3><p>IMDb film sayfalarındaki 29.12.2026 tarihli kullanıcı puanları; zamanla değişebilir. Kadraj puanları editoryal değerlendirmedir, IMDb alt puanı değildir.</p><h3>Gerçekçilik (senaryo içi)</h3><p>${scoreDefinitions.realism} 9–10: tutarlı neden-sonuç ve karakter davranışları; 7–8: bazı sorunların gereğinden kolay çözülmesi; 5–6: olayların nedenleri veya çözümlerinde belirgin tutarsızlıklar; 1–4: kendi kurallarıyla sık çelişen anlatım. Gerçekçi filtresi 7 ve üzerini gösterir.</p>
  <h3>Listeler ve görseller</h3><p>Listem ve İzlediklerim bu tarayıcıda saklanır. Keşfet, izlenmemiş önerilen filmler arasından günün filmini seçer; başka film seçerek seçkiyi dolaşabilirsin. Arşiv ve Listem filtreleri, görünümü ve sayfa konumu bu tarayıcıda ayrı ayrı hatırlanır. Afiş kaynaklarına film detaylarından ulaşabilirsin. Yerel afişler önceliklidir; diğer filmlerin kapakları IMDb kimlikleriyle <a href="https://stremio.github.io/stremio-addon-guide/step3" target="_blank" rel="noopener noreferrer">MetaHub / Stremio</a> görsel servisinden yüklenir. Dış servis yanıt vermezse geçici başlık görseli gösterilir.</p>`,'about')
 }
 $('#info').onclick=$('#footInfo').onclick=info
@@ -453,7 +460,9 @@ function showSort(){
 }
 $('#sortButton').onclick=showSort
 function showRecommendation(){
- openAux(`<h2 id="auxTitle" class="recommendationScore">Öneri koşulları</h2><p>Yıldız, dört koşulun tamamını sağlayan filmlere verilir:</p><div class="recommendation-grid">${Object.entries(recommendationLimits).map(([k,v])=>`<div class="${k}"><span>${labels[k]}</span><strong>${v}+</strong></div>`).join('')}</div><p>Varsayılan sıralama önce bu filmleri, ardından diğerlerini Kadraj, çap, aksiyon ve gerçekçiliğin eşit ağırlıklı ortalamasına göre diziyor. IMDb bu ortalamaya dahil değil.</p>`)
+ const mixed=!isArchivePage(page),profiles=mixed?['all','scifi']:[page]
+ const sections=profiles.map(p=>{const quality=qualityPages.has(p);return `<section>${mixed?`<h3>${quality?'Bilim kurgu, fantastik ve diğer gerilim':'Aksiyon, suç, komplo ve savaş'}</h3>`:''}<p>Yıldız, aşağıdaki koşulların tamamını sağlayan filmlere verilir.</p><div class="recommendation-grid">${Object.entries(recommendationProfile(null,p)).map(([k,v])=>`<div class="${k}"><span>${labels[k]}</span><strong>${v}+</strong></div>`).join('')}</div><p>${quality?'Bu koleksiyonda çap ve aksiyon öneri uyumuna katılmaz.':'Bu koleksiyonda çap ve aksiyon öneri uyumuna katılır.'}</p></section>`}).join('')
+ openAux(`<h2 id="auxTitle" class="recommendationScore">Öneri koşulları</h2>${sections}<p>Varsayılan sıralamada önce önerilenler, ardından ilgili ölçütlerin ortalaması gelir. IMDb bu ortalamaya dahil değildir.</p>`)
 }
 $('#recommendationHelp').onclick=showRecommendation
 function advanced(){

@@ -1,96 +1,13 @@
-# Kadraj — film türleri (30.12.2026)
+# Kadraj: editoryal koleksiyon politikası (31.12.2026)
 
-Tür sekmeleri birincil IMDb tür etiketi değildir; kullanıcının ana arşivini temiz tutan editoryal koleksiyonlardır. Önceki 411 kayıt tek tek incelendi. Film ID'leri, puanları, alias'ları ve posterleri değişmedi. Etiketler `dist/genres.js` dosyasında kayıtlıdır. Yeni her film için karar verilmelidir.
+Kadraj bir tür veritabanının kopyası değil, bağımsız ve nitelikli film seçkilerinden oluşur. Film kimlikleri değişmez. Bir film birden fazla koleksiyonda görünse de tek kayıt ve tek izleme durumu vardır.
 
-- **Aksiyon & Komplo:** Suç, gerçekçi/olası casusluk, politik veya askerî kriz ve gerilim; özel tür etiketi olmayan filmler. Askerî karakterler, savaş sonrası travma veya nükleer tehdit tek başına savaş filmi değildir.
-- **Savaş:** Silahlı çatışma, cephe, savaş esareti, savaş sırasında doğrudan direniş veya çatışmaya bağlı tahliye/operasyon merkezde. 1917 burada; Crimson Tide, The Hunt for Red October, First Blood ve The Bedford Incident savaş değil, kriz/karakter gerilimi olarak ana arşivde.
-- **Bilim Kurgu:** Hikâyenin kurgusal bilimsel/teknolojik bir varsayıma dayanması (zaman, genetik, ileri yapay zekâ, kurgusal uzay silahları); gündelik teknoloji veya sıradan casus gadget'ı yeterli değil. Bilim kurgu unsuru güçlü hallerde aksi yöndeki geleneksel tür etiketiyle çelişse bile bu koleksiyona alınır.
-- **Fantastik:** Doğaüstü/mitik unsurların olay dünyasında anlamlı rolü. Abartılı fiziki aksiyon tek başına fantastik değildir. Live and Let Die'daki kehanet ve doğaüstü ipuçları sebebiyle temkinli şekilde bu sınıfa ayrıldı; sınır örneği olarak yeniden değerlendirilebilir.
-- Çoklu etiket desteklenir. Edge of Tomorrow savaş ve bilim kurguya ait. Kesişimde film kopyalanmaz; tek ID iki görünümde yer alır.
+- **Aksiyon, Suç & Komplo:** İlk arşiv; büyük krizler, kuşatma, casusluk, organize suç, politik/askerî gerilim. Aksiyon yoğunluğu az olan nitelikli suç ve politik gerilimler de bu koleksiyonda kalabilir. Savaşın, bilim kurgunun veya fantastik dünyanın belirleyici olduğu filmler bu arşive karışmaz. Sınır örneği Act of Valor, uluslararası operasyon ve komplo odağı nedeniyle ayrıca savaş koleksiyonunda da gösterilir.
+- **Savaş:** Cephe, savaş esareti, savaş sırasında direniş veya doğrudan savaş operasyonu. 1917, Rambo: First Blood Part II, Rambo III ve Rambo bu koleksiyonda; savaş geçmişi tek başına yeterli değil (First Blood, Crimson Tide ana koleksiyonda).
+- **Bilim Kurgu:** Hikâyeyi belirleyen bilimsel/teknolojik varsayım, gelecek toplumu, uzay, yapay zekâ, zamanda yolculuk veya alternatif gerçeklik. Olağan teknolojinin varlığı veya salt aksiyon abartısı yeterli değildir. Hem yüksek tempolu hem de düşünsel bilim kurgu kabul edilir.
+- **Fantastik:** Doğaüstü güçler, mitoloji veya fantastik dünya. Live and Let Die, doğaüstü ipuçları nedeniyle sınır örneği olarak burada; casusluk türü korunur. Bilim kurgu ile fantastik birbirini dışlamaz.
+- **Diğer Gerilim:** İlk arşivin odağından uzak kalan psikolojik gerilim ve hayatta kalma gibi nitelikli filmler. The Grey ve The Game kaybedilmeden bu koleksiyona ayrıldı.
 
-## Sınıflandırılan özel koleksiyonlar
+Bilim kurgu, fantastik ve diğer gerilimde önerilen yıldızı için Kadraj ≥8 ve senaryo içi gerçekçilik ≥7 gerekir. Çap ve aksiyon bilgi amaçlıdır, sıralamalara istenirse ayrıca uygulanır. Aksiyon/Suç/Komplo ve Savaş koleksiyonlarında eski dört koşul aynı kalır (Kadraj ≥8, çap ≥7, aksiyon ≥6, gerçekçilik ≥7). İki koleksiyona ait bir filmin yıldızı seçilen koleksiyonun koşullarına göre değişebilir. Listem ve İzlediklerim tüm arşivlerde ortaktır.
 
-### Savaş (56)
-- 75: Edge of Tomorrow
-- 90: 13 Hours
-- 101: Escape from Mogadishu
-- 107: Civil War
-- 189: The Battle of Algiers
-- 190: The Quiet American
-- 204: Black Hawk Down
-- 206: The Hurt Locker
-- 207: Lone Survivor
-- 208: American Sniper
-- 209: 12 Strong
-- 210: Tears of the Sun
-- 212: Green Zone
-- 213: Act of Valor
-- 214: The Outpost
-- 215: Guy Ritchie's The Covenant
-- 216: The Wall
-- 217: The Great Raid
-- 218: Behind Enemy Lines
-- 219: The Siege of Jadotville
-- 220: 1917
-- 221: Saving Private Ryan
-- 222: Dunkirk
-- 223: Das Boot
-- 224: Where Eagles Dare
-- 225: The Guns of Navarone
-- 226: The Dirty Dozen
-- 227: The Bridge on the River Kwai
-- 228: The Great Escape
-- 229: The Eagle Has Landed
-- 230: Force 10 from Navarone
-- 231: Kelly's Heroes
-- 232: The Wild Geese
-- 233: The Dogs of War
-- 234: Three Kings
-- 235: Enemy at the Gates
-- 236: Fury
-- 237: The Thin Red Line
-- 238: Platoon
-- 239: Apocalypse Now
-- 240: Full Metal Jacket
-- 241: A Bridge Too Far
-- 242: Tora! Tora! Tora!
-- 243: The Longest Day
-- 244: The Caine Mutiny
-- 246: The Enemy Below
-- 247: Run Silent, Run Deep
-- 305: Bullet in the Head
-- 330: The Ministry of Ungentlemanly Warfare
-- 331: Valkyrie
-- 332: Anthropoid
-- 333: Defiance
-- 335: Operation Mincemeat
-- 354: Army of Shadows
-- 404: Rambo III
-- 405: Rambo
-
-### Bilim Kurgu (20)
-- 8: V for Vendetta
-- 11: GoldenEye
-- 13: Eagle Eye
-- 17: Equilibrium
-- 32: Hanna
-- 42: The Manchurian Candidate
-- 75: Edge of Tomorrow
-- 76: Captain America: The Winter Soldier
-- 99: Tenet
-- 102: No Time to Die
-- 105: Mission: Impossible – Dead Reckoning Part One
-- 112: Mission: Impossible – The Final Reckoning
-- 131: The Bourne Legacy
-- 137: You Only Live Twice
-- 139: Diamonds Are Forever
-- 141: The Man with the Golden Gun
-- 142: The Spy Who Loved Me
-- 149: Die Another Day
-- 185: The Boys from Brazil
-- 395: Face/Off
-
-### Fantastik (1)
-- 140: Live and Let Die
-
-Sınır örnekleri: The Manchurian Candidate (2004) IMDb bilim kurgu: https://www.imdb.com/title/tt0368008/; The Boys from Brazil klonlama: https://embryo.asu.edu/pages/boys-brazil-1978; Final Reckoning yapay zekâ: https://www.bfi.org.uk/sight-and-sound/reviews/mission-impossible-final-reckoning-could-this-be-ethan-hunts-last-hurrah; Live and Let Die: https://catalog.afi.com/Film/54996-LIVE-AND-LET-DIE.
+Denetim referansları: [Rambo II dağıtımcı kataloğu](https://www.rialtopictures.com/catalogue/rambo-first-blood-part-ii), [Act of Valor yapımcı türleri](https://www.relativitymedia.com/en/movie/act-of-valor), [The Grey Universal](https://www.universalpicturesathome.com/movies/the-grey), [Live and Let Die – Baron Samedi, 007 resmi sitesi](https://www.007.com/focus-of-the-week-baron-samedi/). Civil War, savaş ve distopya olarak kalır; yalnızca yakın gelecekte geçmesi bilim kurgu için yeterli değildir.

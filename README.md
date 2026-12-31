@@ -11,10 +11,12 @@ Arayüz: Keşfet, 16 film/sayfa, 300 ms arama gecikmesi (en az 2 karakter), URL 
 
 Türkçe gösterim adları mevcut arama takma adlarından ayrı `titleTR` alanında saklanır. Arama eşleşme algoritması ve eski takma adlar değişmemiştir. Aynı Türkçe ve özgün başlık tekrarlanmaz.
 
-Arşiv, 411 benzersiz filmi Aksiyon & Komplo, Savaş, Bilim Kurgu ve Fantastik koleksiyonlarına ayırır. Kategoriler `dist/genres.js` içinde film kimliğine göre çoklu üyelik olarak tutulur; özel tür etiketi olmayanlar ana arşivde kalır. Her koleksiyonun arama, filtre, sıralama, sayfa ve Keşfet durumu ayrıdır; Listem/İzlediklerim globaldir.
+Arşiv, 411 benzersiz filmi Aksiyon, Suç & Komplo, Savaş, Bilim Kurgu, Fantastik ve Diğer Gerilim koleksiyonlarına ayırır. Kategoriler `dist/genres.js` içinde film kimliğine göre çoklu üyelik olarak tutulur; özel tür etiketi olmayanlar veya açık ana arşiv üyeliği bulunanlar ana arşivde kalır. Her koleksiyonun arama, filtre, sıralama, sayfa ve Keşfet durumu ayrıdır; Listem/İzlediklerim globaldir.
 
 Veritabanı ve Google giriş planı: [docs/database-plan.md](docs/database-plan.md). Tür kararları: [docs/genre-policy.md](docs/genre-policy.md).
 
 Her film için altı kısa editoryal puan gerekçesi `dist/reasons.js` dosyasında sabit film kimliğine göre tutulur (çap, aksiyon, gerçekçilik, alt metin, sinematografi, senaryo). Kart ve tablo puanlarına dokununca film bazlı açıklama açılır; film detaylarında tüm gerekçeler yan yana görülebilir. Kadraj rozeti klaket simgesiyle gösterilir; `aiScore` anahtarı mevcut filtre ve kayıt uyumluluğu için korunur. Gerekçeler mevcut editoryal değerlendirmelerin açıklaması olup yeni, bağımsız sahne sahne inceleme iddiası taşımaz.
 
 Puan açıklamaları açık ve doğal Türkçe ile yazılır: puanın nedenini, varsa güçlü ve zayıf yönleri, hikâyeye özgü bir gözlemle anlatır. Gerçekçilik gerçek dünyada mümkün olmayı değil, filmin kendi kuralları ve olayları açıklama biçimini değerlendirir. Mevcut puanlar korunmuştur. Belirsiz İzlerken notlarının yalnızca gösterilen metni güncellenir; mevcut arama metni olduğu gibi kalır.
+
+31.12.2026 koleksiyon denetimi: The Grey (Hayatta Kalma) ve The Game (Psikolojik Gerilim) Diğer Gerilim’e; Rambo: First Blood Part II Savaş’a alındı. Act of Valor iki koleksiyondaki tek kayda bağlı. Bilim kurgu/fantastik/diğer gerilimde öneri, Kadraj ve kurgu içi gerçekçilikle belirlenir; aksiyon ve çap zorunlu değildir. Eski ana arşiv puanları ve öneri koşulları aynıdır.

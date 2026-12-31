@@ -608,3 +608,10 @@ button.director-rating:focus-visible{outline:2px solid var(--director-mid)}
  .reason-group.editorial h4{justify-content:flex-start}
  .detail-ratings .ratings-date{font-size:.7rem}
 }
+
+/* Collection navigation: full-width first selection, four compact peers on phones. */
+@media(max-width:720px){
+ .archive-sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .archive-sections button:first-child{grid-column:1/-1;flex-direction:row;min-height:38px;gap:8px}
+ .archive-sections button{min-height:44px}
+}

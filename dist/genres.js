@@ -1,4 +1,4 @@
-/* Kadraj editorial collection memberships. Empty tags = grounded action/crime/conspiracy. Multiple memberships allowed. */
+/* Kadraj editorial collection memberships. Empty tags = Aksiyon, Suç & Komplo; explicit all = overlapping action membership. Multiple memberships allowed. */
 const archiveTagsById = {
   1: [], // The Sum of All Fears
   2: [], // Live Free or Die Hard
@@ -212,7 +212,7 @@ const archiveTagsById = {
   210: ["war"], // Tears of the Sun
   211: [], // The Kingdom
   212: ["war"], // Green Zone
-  213: ["war"], // Act of Valor
+  213: ["all","war"], // Act of Valor
   214: ["war"], // The Outpost
   215: ["war"], // Guy Ritchie's The Covenant
   216: ["war"], // The Wall
@@ -291,7 +291,7 @@ const archiveTagsById = {
   289: [], // Street Kings
   290: [], // Narc
   291: [], // Smokin' Aces
-  292: [], // The Grey
+  292: ["other"], // The Grey
   293: [], // The A-Team
   294: [], // Shooter
   295: [], // The Raid: Redemption
@@ -340,7 +340,7 @@ const archiveTagsById = {
   338: [], // Captain Phillips
   339: [], // Conspiracy Theory
   340: [], // Arlington Road
-  341: [], // The Game
+  341: ["other"], // The Game
   342: [], // Absolute Power
   343: [], // Murder at 1600
   344: [], // The General's Daughter
@@ -402,7 +402,7 @@ const archiveTagsById = {
   400: [], // Lethal Weapon 3
   401: [], // Lethal Weapon 4
   402: [], // First Blood
-  403: [], // Rambo: First Blood Part II
+  403: ["war"], // Rambo: First Blood Part II
   404: ["war"], // Rambo III
   405: ["war"], // Rambo
   406: [], // Commando
