@@ -411,4 +411,141 @@ const archiveTagsById = {
   409: [], // The Secret in Their Eyes
   410: [], // The Baader Meinhof Complex
   411: [], // The Rip
+  412: ["scifi"], // Inception
+  413: ["scifi"], // Interstellar
+  414: ["scifi"], // The Matrix
+  415: ["scifi"], // Blade Runner
+  416: ["scifi"], // Blade Runner 2049
+  417: ["scifi"], // Arrival
+  418: ["scifi"], // Alien
+  419: ["scifi"], // 2001: A Space Odyssey
+  420: ["scifi"], // Aliens
+  421: ["scifi"], // The Terminator
+  422: ["scifi"], // Terminator 2: Judgment Day
+  423: ["scifi"], // Dune
+  424: ["scifi"], // Dune: Part Two
+  425: ["scifi"], // The Martian
+  426: ["scifi"], // Ex Machina
+  427: ["scifi"], // Her
+  428: ["scifi"], // Gattaca
+  429: ["scifi"], // Contact
+  430: ["scifi"], // Moon
+  431: ["scifi"], // Sunshine
+  432: ["scifi"], // District 9
+  433: ["scifi"], // Children of Men
+  434: ["scifi"], // Minority Report
+  435: ["scifi"], // A.I. Artificial Intelligence
+  436: ["scifi"], // A Scanner Darkly
+  437: ["scifi"], // Eternal Sunshine of the Spotless Mind
+  438: ["scifi"], // 12 Monkeys
+  439: ["scifi"], // Brazil
+  440: ["scifi"], // Stalker
+  441: ["scifi"], // Solaris
+  442: ["scifi"], // Solaris
+  443: ["scifi"], // Nineteen Eighty-Four
+  444: ["scifi"], // THX 1138
+  445: ["scifi"], // Metropolis
+  446: ["scifi"], // The Day the Earth Stood Still
+  447: ["scifi"], // Forbidden Planet
+  448: ["scifi"], // The War of the Worlds
+  449: ["scifi"], // Planet of the Apes
+  450: ["scifi"], // Rise of the Planet of the Apes
+  451: ["scifi"], // Dawn of the Planet of the Apes
+  452: ["scifi", "war"], // War for the Planet of the Apes
+  453: ["scifi"], // Close Encounters of the Third Kind
+  454: ["scifi"], // E.T. the Extra-Terrestrial
+  455: ["scifi"], // Back to the Future
+  456: ["scifi"], // Back to the Future Part II
+  457: ["scifi"], // Back to the Future Part III
+  458: ["scifi"], // RoboCop
+  459: ["scifi"], // Total Recall
+  460: ["scifi"], // The Thing
+  461: ["scifi"], // The Fly
+  462: ["scifi"], // Videodrome
+  463: ["scifi", "fantasy"], // Dark City
+  464: ["scifi"], // Akira
+  465: ["scifi"], // Ghost in the Shell
+  466: ["scifi"], // Paprika
+  467: ["scifi", "fantasy"], // Nausicaä of the Valley of the Wind
+  468: ["scifi"], // WALL·E
+  469: ["scifi"], // The Iron Giant
+  470: ["scifi", "fantasy"], // Star Wars: Episode IV - A New Hope
+  471: ["scifi", "fantasy"], // Star Wars: Episode V - The Empire Strikes Back
+  472: ["scifi", "fantasy"], // Star Wars: Episode VI - Return of the Jedi
+  473: ["scifi", "fantasy"], // Star Wars: Episode III - Revenge of the Sith
+  474: ["scifi", "fantasy", "war"], // Rogue One: A Star Wars Story
+  475: ["scifi"], // Star Trek II: The Wrath of Khan
+  476: ["scifi"], // Star Trek: First Contact
+  477: ["scifi"], // Star Trek
+  478: ["scifi"], // A Quiet Place
+  479: ["scifi"], // Nope
+  480: ["scifi"], // Annihilation
+  481: ["scifi"], // Under the Skin
+  482: ["scifi"], // Coherence
+  483: ["scifi"], // Primer
+  484: ["scifi"], // Predestination
+  485: ["scifi"], // Source Code
+  486: ["scifi"], // Looper
+  487: ["scifi"], // Timecrimes
+  488: ["scifi"], // Upgrade
+  489: ["scifi"], // Limitless
+  490: ["scifi"], // The Butterfly Effect
+  491: ["scifi", "fantasy"], // Donnie Darko
+  492: ["scifi"], // The Man from Earth
+  493: ["scifi"], // Possessor
+  494: ["scifi"], // Ad Astra
+  495: ["scifi"], // Europa Report
+  496: ["scifi"], // Silent Running
+  497: ["scifi", "fantasy"], // Event Horizon
+  498: ["scifi"], // Life
+  499: ["scifi"], // Oblivion
+  500: ["scifi"], // I, Robot
+  501: ["scifi", "war"], // The Creator
+  502: ["scifi"], // Snowpiercer
+  503: ["scifi"], // Soylent Green
+  504: ["scifi"], // The Andromeda Strain
+  505: ["scifi"], // Logan's Run
+  506: ["scifi"], // They Live
+  507: ["scifi"], // Invasion of the Body Snatchers
+  508: ["scifi"], // Invasion of the Body Snatchers
+  509: ["scifi"], // The Abyss
+  510: ["scifi", "fantasy"], // The Fifth Element
+  511: ["scifi", "war"], // Starship Troopers
+  512: ["scifi"], // The Time Machine
+  513: ["scifi"], // Fantastic Planet
+  514: ["scifi", "fantasy"], // Cloud Atlas
+  515: ["scifi"], // The World's End
+  516: ["scifi"], // Super 8
+  517: ["scifi"], // Bicentennial Man
+  518: ["scifi"], // Never Let Me Go
+  519: ["scifi"], // Archive
+  520: ["scifi"], // I Am Mother
+  521: ["scifi"], // The Vast of Night
+  522: ["scifi"], // Prospect
+  523: ["scifi"], // Another Earth
+  524: ["scifi"], // Dredd
+  525: ["scifi"], // Serenity
+  526: ["scifi"], // The Hitchhiker's Guide to the Galaxy
+  527: ["scifi"], // Prometheus
+  528: ["scifi"], // Alien: Romulus
+  529: ["scifi"], // Avatar
+  530: ["scifi"], // Avatar: The Way of Water
+  531: ["scifi"], // The Hunger Games
+  532: ["scifi"], // The Hunger Games: Catching Fire
+  533: ["scifi"], // The Prestige
+  534: ["scifi"], // Jurassic Park
+  535: ["scifi"], // The Artifice Girl
+  536: ["scifi"], // Robot & Frank
+  537: ["scifi"], // After Yang
+  538: ["scifi"], // Marjorie Prime
+  539: ["scifi"], // Strange Days
+  540: ["scifi"], // eXistenZ
+  541: ["scifi"], // The Thirteenth Floor
+  542: ["scifi"], // Oxygen
+  543: ["scifi"], // The Platform
+  544: ["scifi"], // Cube
+  545: ["scifi"], // A Clockwork Orange
+  546: ["scifi"], // Colossus: The Forbin Project
+  547: ["scifi"], // Westworld
+  548: ["scifi"], // Seconds
 };

@@ -4582,5 +4582,1135 @@ const directorScores = {
     "average": 7.3,
     "checked": 1,
     "archiveOnly": true
+  },
+  "Lana Wachowski, Lilly Wachowski": {
+    "films": [
+      {
+        "title": "The Matrix",
+        "year": 1999,
+        "rating": 8.7,
+        "source": "https://www.imdb.com/title/tt0133093/"
+      }
+    ],
+    "average": 8.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Spike Jonze": {
+    "films": [
+      {
+        "title": "Her",
+        "year": 2013,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt1798709/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Andrew Niccol": {
+    "films": [
+      {
+        "title": "Gattaca",
+        "year": 1997,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0119177/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Robert Zemeckis": {
+    "films": [
+      {
+        "title": "Back to the Future",
+        "year": 1985,
+        "rating": 8.5,
+        "source": "https://www.imdb.com/title/tt0088763/"
+      },
+      {
+        "title": "Back to the Future Part II",
+        "year": 1989,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt0096874/"
+      },
+      {
+        "title": "Back to the Future Part III",
+        "year": 1990,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0099088/"
+      },
+      {
+        "title": "Contact",
+        "year": 1997,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0118884/"
+      }
+    ],
+    "average": 7.83,
+    "checked": 4,
+    "archiveOnly": true
+  },
+  "Duncan Jones": {
+    "films": [
+      {
+        "title": "Moon",
+        "year": 2009,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt1182345/"
+      },
+      {
+        "title": "Source Code",
+        "year": 2011,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0945513/"
+      }
+    ],
+    "average": 7.65,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Danny Boyle": {
+    "films": [
+      {
+        "title": "Sunshine",
+        "year": 2007,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0448134/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Neill Blomkamp": {
+    "films": [
+      {
+        "title": "District 9",
+        "year": 2009,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt1136608/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Alfonso Cuarón": {
+    "films": [
+      {
+        "title": "Children of Men",
+        "year": 2006,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0206634/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Richard Linklater": {
+    "films": [
+      {
+        "title": "A Scanner Darkly",
+        "year": 2006,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0405296/"
+      }
+    ],
+    "average": 7.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Michel Gondry": {
+    "films": [
+      {
+        "title": "Eternal Sunshine of the Spotless Mind",
+        "year": 2004,
+        "rating": 8.3,
+        "source": "https://www.imdb.com/title/tt0338013/"
+      }
+    ],
+    "average": 8.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Terry Gilliam": {
+    "films": [
+      {
+        "title": "12 Monkeys",
+        "year": 1995,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0114746/"
+      },
+      {
+        "title": "Brazil",
+        "year": 1985,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt0088846/"
+      }
+    ],
+    "average": 7.85,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Andrei Tarkovsky": {
+    "films": [
+      {
+        "title": "Stalker",
+        "year": 1979,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0079944/"
+      },
+      {
+        "title": "Solaris",
+        "year": 1972,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0069293/"
+      }
+    ],
+    "average": 7.95,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Michael Radford": {
+    "films": [
+      {
+        "title": "Nineteen Eighty-Four",
+        "year": 1984,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0087803/"
+      }
+    ],
+    "average": 7.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "George Lucas": {
+    "films": [
+      {
+        "title": "Star Wars: Episode IV - A New Hope",
+        "year": 1977,
+        "rating": 8.5,
+        "source": "https://www.imdb.com/title/tt0076759/"
+      },
+      {
+        "title": "Star Wars: Episode III - Revenge of the Sith",
+        "year": 2005,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0121766/"
+      },
+      {
+        "title": "THX 1138",
+        "year": 1971,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt0066434/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "Fritz Lang": {
+    "films": [
+      {
+        "title": "Metropolis",
+        "year": 1927,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt0017136/"
+      }
+    ],
+    "average": 8.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Fred M. Wilcox": {
+    "films": [
+      {
+        "title": "Forbidden Planet",
+        "year": 1956,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0049223/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Byron Haskin": {
+    "films": [
+      {
+        "title": "The War of the Worlds",
+        "year": 1953,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0046534/"
+      }
+    ],
+    "average": 7.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Rupert Wyatt": {
+    "films": [
+      {
+        "title": "Rise of the Planet of the Apes",
+        "year": 2011,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt1318514/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Matt Reeves": {
+    "films": [
+      {
+        "title": "Dawn of the Planet of the Apes",
+        "year": 2014,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt2103281/"
+      },
+      {
+        "title": "War for the Planet of the Apes",
+        "year": 2017,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt3450958/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Paul Verhoeven": {
+    "films": [
+      {
+        "title": "RoboCop",
+        "year": 1987,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0093870/"
+      },
+      {
+        "title": "Total Recall",
+        "year": 1990,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0100802/"
+      },
+      {
+        "title": "Starship Troopers",
+        "year": 1997,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0120201/"
+      }
+    ],
+    "average": 7.47,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "John Carpenter": {
+    "films": [
+      {
+        "title": "The Thing",
+        "year": 1982,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt0084787/"
+      },
+      {
+        "title": "They Live",
+        "year": 1988,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0096256/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Alex Proyas": {
+    "films": [
+      {
+        "title": "Dark City",
+        "year": 1998,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0118929/"
+      },
+      {
+        "title": "I, Robot",
+        "year": 2004,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0343818/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Katsuhiro Ōtomo": {
+    "films": [
+      {
+        "title": "Akira",
+        "year": 1988,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0094625/"
+      }
+    ],
+    "average": 8.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Mamoru Oshii": {
+    "films": [
+      {
+        "title": "Ghost in the Shell",
+        "year": 1995,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0301344/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Satoshi Kon": {
+    "films": [
+      {
+        "title": "Paprika",
+        "year": 2006,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0851578/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Hayao Miyazaki": {
+    "films": [
+      {
+        "title": "Nausicaä of the Valley of the Wind",
+        "year": 1984,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0087544/"
+      }
+    ],
+    "average": 8.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Andrew Stanton": {
+    "films": [
+      {
+        "title": "WALL·E",
+        "year": 2008,
+        "rating": 8.4,
+        "source": "https://www.imdb.com/title/tt0910970/"
+      }
+    ],
+    "average": 8.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Richard Marquand": {
+    "films": [
+      {
+        "title": "Star Wars: Episode VI - Return of the Jedi",
+        "year": 1983,
+        "rating": 8.3,
+        "source": "https://www.imdb.com/title/tt0086190/"
+      }
+    ],
+    "average": 8.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Gareth Edwards": {
+    "films": [
+      {
+        "title": "Rogue One: A Star Wars Story",
+        "year": 2016,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt3748528/"
+      },
+      {
+        "title": "The Creator",
+        "year": 2023,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt11858890/"
+      }
+    ],
+    "average": 7.25,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Nicholas Meyer": {
+    "films": [
+      {
+        "title": "Star Trek II: The Wrath of Khan",
+        "year": 1982,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0084726/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Jonathan Frakes": {
+    "films": [
+      {
+        "title": "Star Trek: First Contact",
+        "year": 1996,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0117731/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "J.J. Abrams": {
+    "films": [
+      {
+        "title": "Star Trek",
+        "year": 2009,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0796366/"
+      },
+      {
+        "title": "Super 8",
+        "year": 2011,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt1650062/"
+      }
+    ],
+    "average": 7.45,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "John Krasinski": {
+    "films": [
+      {
+        "title": "A Quiet Place",
+        "year": 2018,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt6644200/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Jordan Peele": {
+    "films": [
+      {
+        "title": "Nope",
+        "year": 2022,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt10954984/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Jonathan Glazer": {
+    "films": [
+      {
+        "title": "Under the Skin",
+        "year": 2013,
+        "rating": 6.3,
+        "source": "https://www.imdb.com/title/tt1441395/"
+      }
+    ],
+    "average": 6.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "James Ward Byrkit": {
+    "films": [
+      {
+        "title": "Coherence",
+        "year": 2013,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt2866360/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Shane Carruth": {
+    "films": [
+      {
+        "title": "Primer",
+        "year": 2004,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0390384/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Michael Spierig, Peter Spierig": {
+    "films": [
+      {
+        "title": "Predestination",
+        "year": 2014,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt2397535/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Rian Johnson": {
+    "films": [
+      {
+        "title": "Looper",
+        "year": 2012,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt1276104/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Nacho Vigalondo": {
+    "films": [
+      {
+        "title": "Timecrimes",
+        "year": 2007,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0480669/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Leigh Whannell": {
+    "films": [
+      {
+        "title": "Upgrade",
+        "year": 2018,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt6499752/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Neil Burger": {
+    "films": [
+      {
+        "title": "Limitless",
+        "year": 2011,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt1219289/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Eric Bress, J. Mackye Gruber": {
+    "films": [
+      {
+        "title": "The Butterfly Effect",
+        "year": 2004,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0289879/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Richard Kelly": {
+    "films": [
+      {
+        "title": "Donnie Darko",
+        "year": 2001,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0246578/"
+      }
+    ],
+    "average": 8.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Richard Schenkman": {
+    "films": [
+      {
+        "title": "The Man from Earth",
+        "year": 2007,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt0756683/"
+      }
+    ],
+    "average": 7.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Brandon Cronenberg": {
+    "films": [
+      {
+        "title": "Possessor",
+        "year": 2020,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt5918982/"
+      }
+    ],
+    "average": 6.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "James Gray": {
+    "films": [
+      {
+        "title": "Ad Astra",
+        "year": 2019,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt2935510/"
+      }
+    ],
+    "average": 6.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Sebastián Cordero": {
+    "films": [
+      {
+        "title": "Europa Report",
+        "year": 2013,
+        "rating": 6.4,
+        "source": "https://www.imdb.com/title/tt2051879/"
+      }
+    ],
+    "average": 6.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Douglas Trumbull": {
+    "films": [
+      {
+        "title": "Silent Running",
+        "year": 1972,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt0067756/"
+      }
+    ],
+    "average": 6.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Paul W.S. Anderson": {
+    "films": [
+      {
+        "title": "Event Horizon",
+        "year": 1997,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt0119081/"
+      }
+    ],
+    "average": 6.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Joseph Kosinski": {
+    "films": [
+      {
+        "title": "Oblivion",
+        "year": 2013,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt1483013/"
+      }
+    ],
+    "average": 7.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Richard Fleischer": {
+    "films": [
+      {
+        "title": "Soylent Green",
+        "year": 1973,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0070723/"
+      }
+    ],
+    "average": 7.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Michael Anderson": {
+    "films": [
+      {
+        "title": "Logan's Run",
+        "year": 1976,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0074812/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Philip Kaufman": {
+    "films": [
+      {
+        "title": "Invasion of the Body Snatchers",
+        "year": 1978,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt0077745/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Don Siegel": {
+    "films": [
+      {
+        "title": "Invasion of the Body Snatchers",
+        "year": 1956,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0049366/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "George Pal": {
+    "films": [
+      {
+        "title": "The Time Machine",
+        "year": 1960,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0054387/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "René Laloux": {
+    "films": [
+      {
+        "title": "Fantastic Planet",
+        "year": 1973,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0070544/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Tom Tykwer, Lana Wachowski, Lilly Wachowski": {
+    "films": [
+      {
+        "title": "Cloud Atlas",
+        "year": 2012,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt1371111/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Edgar Wright": {
+    "films": [
+      {
+        "title": "The World's End",
+        "year": 2013,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt1213663/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Chris Columbus": {
+    "films": [
+      {
+        "title": "Bicentennial Man",
+        "year": 1999,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt0182789/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Mark Romanek": {
+    "films": [
+      {
+        "title": "Never Let Me Go",
+        "year": 2010,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt1334260/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Gavin Rothery": {
+    "films": [
+      {
+        "title": "Archive",
+        "year": 2020,
+        "rating": 6.4,
+        "source": "https://www.imdb.com/title/tt6882604/"
+      }
+    ],
+    "average": 6.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Grant Sputore": {
+    "films": [
+      {
+        "title": "I Am Mother",
+        "year": 2019,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt6292852/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Andrew Patterson": {
+    "films": [
+      {
+        "title": "The Vast of Night",
+        "year": 2019,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt6803046/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Christopher Caldwell, Zeek Earl": {
+    "films": [
+      {
+        "title": "Prospect",
+        "year": 2018,
+        "rating": 6.3,
+        "source": "https://www.imdb.com/title/tt7946422/"
+      }
+    ],
+    "average": 6.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Mike Cahill": {
+    "films": [
+      {
+        "title": "Another Earth",
+        "year": 2011,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt1549572/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Pete Travis": {
+    "films": [
+      {
+        "title": "Dredd",
+        "year": 2012,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt1343727/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Joss Whedon": {
+    "films": [
+      {
+        "title": "Serenity",
+        "year": 2005,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt0379786/"
+      }
+    ],
+    "average": 7.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Garth Jennings": {
+    "films": [
+      {
+        "title": "The Hitchhiker's Guide to the Galaxy",
+        "year": 2005,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0371724/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Fede Alvarez": {
+    "films": [
+      {
+        "title": "Alien: Romulus",
+        "year": 2024,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt18412256/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Gary Ross": {
+    "films": [
+      {
+        "title": "The Hunger Games",
+        "year": 2012,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt1392170/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Franklin Ritch": {
+    "films": [
+      {
+        "title": "The Artifice Girl",
+        "year": 2022,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt20859464/"
+      }
+    ],
+    "average": 6.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Jake Schreier": {
+    "films": [
+      {
+        "title": "Robot & Frank",
+        "year": 2012,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt1990314/"
+      }
+    ],
+    "average": 7.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Kogonada": {
+    "films": [
+      {
+        "title": "After Yang",
+        "year": 2021,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt8633464/"
+      }
+    ],
+    "average": 6.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Michael Almereyda": {
+    "films": [
+      {
+        "title": "Marjorie Prime",
+        "year": 2017,
+        "rating": 6.3,
+        "source": "https://www.imdb.com/title/tt4978710/"
+      }
+    ],
+    "average": 6.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Josef Rusnak": {
+    "films": [
+      {
+        "title": "The Thirteenth Floor",
+        "year": 1999,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0139809/"
+      }
+    ],
+    "average": 7.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Alexandre Aja": {
+    "films": [
+      {
+        "title": "Oxygen",
+        "year": 2021,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt6341832/"
+      }
+    ],
+    "average": 6.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Galder Gaztelu-Urrutia": {
+    "films": [
+      {
+        "title": "The Platform",
+        "year": 2019,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt8228288/"
+      }
+    ],
+    "average": 7.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Vincenzo Natali": {
+    "films": [
+      {
+        "title": "Cube",
+        "year": 1997,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0123755/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Michael Crichton": {
+    "films": [
+      {
+        "title": "Westworld",
+        "year": 1973,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt0070909/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
   }
 };
