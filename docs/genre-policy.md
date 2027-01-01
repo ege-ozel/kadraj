@@ -15,3 +15,7 @@ Denetim referansları: [Rambo II dağıtımcı kataloğu](https://www.rialtopict
 ## Bilim kurgu genişletmesi
 
 Bilim Kurgu koleksiyonuna 137 yeni film eklendi (toplam 157). Seçki 1927 Metropolis ile başlayan tarihsel klasikleri, uzayı, siberpunkı, distopyayı, ilk teması, biyoteknolojiyi, yapay zekâyı, alternatif gerçekliği ve felsefi bilim kurguyu içerir. Her başlık için 31.12.2026 IMDb puanı ve kimliği kaydedildi; puan gerekçeleri film hakkında editoryal değerlendirmedir, yeniden sahne sahne izlenmiş olduğu iddia edilmez. Yıldız Savaşları, Beşinci Element, Donnie Darko gibi bilim-fantastik örnekler iki koleksiyonda görünür. Askerî çatışmanın baskın olduğu Rogue One, War for the Planet of the Apes, The Creator ve Starship Troopers ayrıca Savaş koleksiyonundadır. Bilim kurgu filmlerinin hiçbiri ana aksiyon koleksiyonuna eklenmemiştir. İlk 411 kaydın kimliği, puanları ve kayıtlı liste uyumluluğu korunmuştur.
+
+## 01.01.2027 güncellemesi
+
+Beş görünür seçim: dört tematik tür (Aksiyon, Suç & Komplo; Savaş; Bilim Kurgu; Fantastik) ve türden bağımsız **Derin Sinema**. Derin Sinema sanatsal birikim, fikir yoğunluğu, özgün sinema dili ve güçlü karakter/tema incelemesi üzerinden elle seçilir. Aksiyon, çap ve gerçekçilik zorunlu değildir. Öneri eşiği Kadraj ≥8, alt metin ≥9. The Grey ve The Game ana koleksiyonda; Act of Valor sadece Savaş. Önceki Diğer Gerilim sayfası ana arşive yönlenir. Savaş/bilim kurgu/fantastik ile ana koleksiyon örtüşmez; Derin Sinema diğer koleksiyonlarla örtüşebilir.

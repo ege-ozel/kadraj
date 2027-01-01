@@ -30,16 +30,25 @@ const editorialKeys=['depth','cinema','script']
 const DEFAULT_ORDER='recommendationScore-'
 const actionRecommendationLimits={aiScore:8,scale:7,action:6,realism:7}
 const qualityRecommendationLimits={aiScore:8,realism:7}
-const qualityPages=new Set(['scifi','fantasy','other'])
-const recommendationProfile=(f,p)=>qualityPages.has(p)||(!p||p==='saved'||p==='seen')&&f?.archiveTags?.some(t=>qualityPages.has(t))?qualityRecommendationLimits:actionRecommendationLimits
-const recommendationText=(p,f,short=false)=>Object.entries(recommendationProfile(f,p)).map(([k,min])=>({aiScore:'Kadraj',scale:'Çap',action:'Aksiyon',realism:'Gerçekçilik'})[k]+(short?' '+min+'+':' ≥ '+min)).join(' · ')
+const deepRecommendationLimits={aiScore:8,depth:9}
+const qualityPages=new Set(['scifi','fantasy'])
+const recommendationProfile=(f,p)=>{
+ if(p==='deep')return deepRecommendationLimits
+ if(qualityPages.has(p))return qualityRecommendationLimits
+ if(!p||p==='saved'||p==='seen'){
+  if(f?.archiveTags?.some(t=>qualityPages.has(t)))return qualityRecommendationLimits
+  if(f?.archiveTags?.includes('deep')&&!f.archiveTags.some(t=>t==='all'||t==='war'))return deepRecommendationLimits
+ }
+ return actionRecommendationLimits
+}
+const recommendationText=(p,f,short=false)=>Object.entries(recommendationProfile(f,p)).map(([k,min])=>({aiScore:'Kadraj',scale:'Çap',action:'Aksiyon',realism:'Gerçekçilik',depth:'Alt metin'})[k]+(short?' '+min+'+':' ≥ '+min)).join(' · ')
 const isRecommended=(f,p)=>Object.entries(recommendationProfile(f,p)).every(([k,min])=>f[k]>=min)
 const recommendationScore=(f,p)=>{const ks=Object.keys(recommendationProfile(f,p));return ks.reduce((sum,k)=>sum+f[k],0)/ks.length}
 const recommendationCompare=(a,b)=>Number(isRecommended(b,page))-Number(isRecommended(a,page))||recommendationScore(b,page)-recommendationScore(a,page)||b.aiScore-a.aiScore||b.realism-a.realism||b.imdbRating-a.imdbRating||a.id-b.id
 const keys=['scale','action','realism','depth','cinema','script','imdbRating','aiScore']
 const labels={scale:'Çap',action:'Aksiyon',depth:'Alt metin',cinema:'Sinematografi',script:'Senaryo',realism:'Gerçekçilik',imdbRating:'IMDb',aiScore:'Kadraj puanı',recommendationScore:'Öneri uyumu',directorScore:'Yönetmen puanı',director:'Yönetmen',title:'Film',year:'Yıl'}
-const archiveNames={all:'Aksiyon, Suç & Komplo',war:'Savaş',scifi:'Bilim Kurgu',fantasy:'Fantastik',other:'Diğer Gerilim'}
-const pageNames={all:'Aksiyon, Suç & Komplo',war:'Savaş filmleri',scifi:'Bilim kurgu filmleri',fantasy:'Fantastik filmler',other:'Diğer gerilim filmleri',saved:'Listem',seen:'İzlediklerim'}
+const archiveNames={all:'Aksiyon, Suç & Komplo',war:'Savaş',scifi:'Bilim Kurgu',fantasy:'Fantastik',deep:'Derin Sinema'}
+const pageNames={all:'Aksiyon, Suç & Komplo',war:'Savaş filmleri',scifi:'Bilim kurgu filmleri',fantasy:'Fantastik filmler',deep:'Derin Sinema',saved:'Listem',seen:'İzlediklerim'}
 const isArchivePage=p=>Object.hasOwn(archiveNames,p)
 const inArchive=(f,p)=>p==='all'?(f.archiveTags.length===0||f.archiveTags.includes('all')):f.archiveTags.includes(p)
 const get=id=>films[id-1]
@@ -67,7 +76,7 @@ try{
 const validIds=ids=>Array.isArray(ids)?ids.filter(id=>Number.isInteger(id)&&!!get(id)):[]
 const saved=new Set(validIds(personal.saved)), seen=new Set(validIds(personal.seen))
 const blank=()=>({big:false,real:false,star:false,unseen:false,genre:'',director:'',period:'',scale:0,action:0,depth:0,cinema:0,script:0,realism:0,imdbRating:0,aiScore:0})
-const validPage=p=>Object.hasOwn(pageNames,p)&&(!isArchivePage(p)||p==='all'||archiveCounts[p]>0)?p:'all'
+const validPage=p=>p==='other'?'all':Object.hasOwn(pageNames,p)&&(!isArchivePage(p)||p==='all'||archiveCounts[p]>0)?p:'all'
 let chipsExpanded=false, searchTimer=0, composing=false
 let criteria=blank(), page='all', order=DEFAULT_ORDER, view='', appliedQuery='', search='', resultPage=1, currentMovie=0
 const query=$('#query'),modal=$('#modal'), body=$('#modalBody')
@@ -138,7 +147,7 @@ function persist(){
  }catch{memoryOnly=true}
 }
 restoreURL()
-window.addEventListener('popstate',()=>{restoreURL();render()})
+window.addEventListener('popstate',()=>{closeGenreMenu();restoreURL();render()})
 window.addEventListener('storage',e=>{
  if(e.key!==storage||!e.newValue)return
  try{
@@ -336,6 +345,10 @@ function render({push=false,persistState=true,keepTableScroll=false}={}){
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',style===b.dataset.view))
  $$('.topinner nav [data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===(isArchivePage(page)?'all':'saved')))
  $('#archiveSections').hidden=!isArchivePage(page)
+ if(isArchivePage(page)){
+  $('#genreLabel').textContent=archiveNames[page]
+  $('#genreCount').textContent=archiveCounts[page]+' film'
+ }else closeGenreMenu()
  const help= $('#recommendationHelp'),recText=isArchivePage(page)?recommendationText(page,null,true):'Koleksiyonuna göre değerlendirilir'
  help.innerHTML=icon('info')+'<span><b>Öneri koşulları</b> · '+recText+'</span>'+icon('right')
  const starFilter=$('[data-filter="star"]');starFilter.setAttribute('title',recText)
@@ -386,8 +399,30 @@ function scheduleSearch(){
  if(clean(query.value).length<MIN_SEARCH){commitSearch();return}
  searchTimer=setTimeout(commitSearch,SEARCH_DELAY)
 }
+function setGenreMenu(open,focus=false){
+ const trigger=$('#genreToggle'),options=$('#genreOptions')
+ options.hidden=!open
+ trigger.setAttribute('aria-expanded',String(open))
+ if(focus){
+  if(open)($('[data-archive-page="'+page+'"]')||$('[data-archive-page="all"]'))?.focus({preventScroll:true})
+  else trigger.focus({preventScroll:true})
+ }
+}
+function closeGenreMenu(focus=false){setGenreMenu(false,focus)}
+$('#genreToggle').onclick=()=>setGenreMenu($('#genreOptions').hidden)
+$('#genreToggle').onkeydown=e=>{
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();setGenreMenu(true,true)}
+}
+$('#genreOptions').onkeydown=e=>{
+ if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return
+ const options=$$('[data-archive-page]').filter(b=>!b.hidden)
+ if(!options.length)return
+ e.preventDefault()
+ const i=options.indexOf(document.activeElement)
+ options[e.key==='Home'?0:e.key==='End'?options.length-1:(i+(e.key==='ArrowDown'?1:-1)+options.length)%options.length]?.focus({preventScroll:true})
+}
 function go(p,carrySearch=false){
- cancelSearch();persist()
+ closeGenreMenu();cancelSearch();persist()
  const next=validPage(p)
  if(next===page)return
  const previousQuery=appliedQuery
@@ -434,11 +469,11 @@ function details(id){
 }
 function info(){
  openPanel(`<h2 id="dialogTitle">Arşiv hakkında</h2><p>${minYear}–${maxYear} arasından seçilmiş ${films.length} film. Yıl sınırı yoktur. Puanlar 10 üzerinden. Yıldızlı filmler öneri koşullarını karşılar. IMDb puanı kullanıcıların değerlendirmesidir, turuncu Kadraj puanı Kadraj’ın editoryal ortalamasıdır. Puan gerekçeleri, her filmin mevcut özeti, önceki editoryal notları ve bilinen anlatı özelliklerine dayanan kısa yorumlardır; yeni bir sahne sahne doğrulama değildir.</p>
- <h3>Arşiv türleri</h3><p>Aksiyon, Suç &amp; Komplo ilk seçkimizi korur: casusluk, siyasi gerilim, suç, kuşatma ve operasyon. Savaşın merkezde olduğu filmler ayrı kalır; bazı operasyon filmleri iki koleksiyona da girebilir. Bilim Kurgu, hayalî bilimsel veya teknolojik bir fikre dayanan filmleri; Fantastik doğaüstü dünyaları; Diğer Gerilim ise hayatta kalma ve psikolojik gerilim gibi ilk seçkiye uymayan filmleri barındırır. Bilim kurgu ve fantastik filmler ilk koleksiyona karışmaz; uygun filmler birden fazla özel koleksiyonda yer alabilir. Listem ve İzlediklerim tüm türleri birlikte saklar.</p>
+ <h3>Arşiv türleri</h3><p>Aksiyon, Suç &amp; Komplo ilk seçkimizi korur: casusluk, siyasi gerilim, suç, kuşatma ve operasyon. Savaşın merkezde olduğu filmler Savaş koleksiyonunda kalır. Bilim Kurgu, bilimsel veya teknolojik bir fikre dayanan filmleri; Fantastik, doğaüstü dünyaları içerir. Derin Sinema ise türden bağımsız, fikir yoğunluğu, özgün sinema dili ve güçlü anlatımıyla öne çıkan yapımların editoryal seçkisidir. Bilim kurgu, savaş ve fantastik filmler ilk koleksiyona karışmaz; Derin Sinema diğer türlerle örtüşebilir. Listem ve İzlediklerim tüm türleri birlikte saklar.</p>
  <h3 class="scale">Çap</h3><p>Ekranda gördüğün olayların ne kadar geniş bir alanı ve kaç kişiyi etkilediği. “Büyük çaplı” filtresinin alt sınırı 9 puan.</p>
  <h3 class="action">Aksiyon</h3><p>Çatışmaların, takiplerin ve operasyonların yoğunluğu ile sahnelerin büyüklüğü.</p>
  <h3 class="depth">Alt metin</h3><p>Politik, kişisel ve felsefi temaların, simgelerin ve görsel anlatımın ağırlığı.</p>
- <h3>Önerilenler ve varsayılan sıralama</h3><p>Aksiyon, Suç &amp; Komplo ve Savaş için: ${recommendationText('all')}. Bilim Kurgu, Fantastik ve Diğer Gerilim için: ${recommendationText('scifi')}. Böylece sakin ama nitelikli bilim kurgu filmleri aksiyon eksikliği nedeniyle geriye düşmez. Önerilenler önce gelir; sonra ilgili koşullardaki puanların eşit ağırlıklı ortalaması, ardından Kadraj, gerçekçilik ve IMDb kullanılır.</p><h3 class="aiScore">Kadraj puanı</h3><p>${scoreDefinitions.aiScore} Turuncu alt metin, sinematografi, senaryo ve Kadraj puanı aynı grubu gösterir. Çap, aksiyon ve gerçekçilik ortalamaya girmez.</p><h3>IMDb</h3><p>IMDb film sayfalarında 29 ve 31.12.2026 tarihlerinde kontrol edilen kullanıcı puanları; zamanla değişebilir. Kadraj puanları editoryal değerlendirmedir, IMDb alt puanı değildir.</p><h3>Gerçekçilik (senaryo içi)</h3><p>${scoreDefinitions.realism} 9–10: tutarlı neden-sonuç ve karakter davranışları; 7–8: bazı sorunların gereğinden kolay çözülmesi; 5–6: olayların nedenleri veya çözümlerinde belirgin tutarsızlıklar; 1–4: kendi kurallarıyla sık çelişen anlatım. Gerçekçi filtresi 7 ve üzerini gösterir.</p>
+ <h3>Önerilenler ve varsayılan sıralama</h3><p>Aksiyon, Suç &amp; Komplo ve Savaş için: ${recommendationText('all')}. Bilim Kurgu ve Fantastik için: ${recommendationText('scifi')}. Derin Sinema için: ${recommendationText('deep')}. Böylece sakin ama nitelikli bilim kurgu filmleri aksiyon eksikliği nedeniyle geriye düşmez. Önerilenler önce gelir; sonra ilgili koşullardaki puanların eşit ağırlıklı ortalaması, ardından Kadraj, gerçekçilik ve IMDb kullanılır.</p><h3 class="aiScore">Kadraj puanı</h3><p>${scoreDefinitions.aiScore} Turuncu alt metin, sinematografi, senaryo ve Kadraj puanı aynı grubu gösterir. Çap, aksiyon ve gerçekçilik ortalamaya girmez.</p><h3>IMDb</h3><p>IMDb film sayfalarında 29 ve 31.12.2026 tarihlerinde kontrol edilen kullanıcı puanları; zamanla değişebilir. Kadraj puanları editoryal değerlendirmedir, IMDb alt puanı değildir.</p><h3>Gerçekçilik (senaryo içi)</h3><p>${scoreDefinitions.realism} 9–10: tutarlı neden-sonuç ve karakter davranışları; 7–8: bazı sorunların gereğinden kolay çözülmesi; 5–6: olayların nedenleri veya çözümlerinde belirgin tutarsızlıklar; 1–4: kendi kurallarıyla sık çelişen anlatım. Gerçekçi filtresi 7 ve üzerini gösterir.</p>
  <h3>Listeler ve görseller</h3><p>Listem ve İzlediklerim bu tarayıcıda saklanır. Keşfet, izlenmemiş önerilen filmler arasından günün filmini seçer; başka film seçerek seçkiyi dolaşabilirsin. Arşiv ve Listem filtreleri, görünümü ve sayfa konumu bu tarayıcıda ayrı ayrı hatırlanır. Afiş kaynaklarına film detaylarından ulaşabilirsin. Yerel afişler önceliklidir; diğer filmlerin kapakları IMDb kimlikleriyle <a href="https://stremio.github.io/stremio-addon-guide/step3" target="_blank" rel="noopener noreferrer">MetaHub / Stremio</a> görsel servisinden yüklenir. Dış servis yanıt vermezse geçici başlık görseli gösterilir.</p>`,'about')
 }
 $('#info').onclick=$('#footInfo').onclick=info
@@ -510,6 +545,7 @@ function toggleMovie(id,type){
  if(!modal.open||memoryOnly)toast(memoryOnly?'Tarayıcı kayda izin vermedi. Değişiklik bu oturumda geçerli.':type==='saved'?(add?'Listeme eklendi':'Listemden çıkarıldı'):(add?'İzlendi olarak işaretlendi':'İzlendi işareti kaldırıldı'))
 }
 document.addEventListener('click',e=>{
+ if(!$('#genreOptions').hidden&&!e.target.closest('.genre-picker'))closeGenreMenu()
  const imdb=e.target.closest('[data-imdb]');if(imdb){e.preventDefault();confirmIMDb(+imdb.dataset.imdb);return}
  const b=e.target.closest('button')
  if(!b){
@@ -520,7 +556,7 @@ document.addEventListener('click',e=>{
  }
  const d=b.dataset
  if(d.page)go(d.page==='all'?validPage(personal.lastArchive||'all'):d.page)
- else if(d.archivePage)go(d.archivePage)
+ else if(d.archivePage){go(d.archivePage);closeGenreMenu(true)}
  else if(d.searchPage)go(d.searchPage,true)
  else if(d.listPage)go(d.listPage)
  else if(d.paginate!==undefined)changeResultPage(d.paginate,b)
@@ -554,6 +590,7 @@ $('#clearQuery').onclick=()=>{clearSearch();render();query.focus()}
 document.addEventListener('change',e=>{if(e.target.matches('[data-page-select]'))changeResultPage(e.target.value,e.target)})
 document.addEventListener('keydown',e=>{
  if(modal.open)return
+ if(e.key==='Escape'&&!$('#genreOptions').hidden){e.preventDefault();closeGenreMenu(true);return}
  if(e.key==='Escape'&&(query.value||document.activeElement===query)){clearSearch();render();query.blur()}
  if(e.target.matches('input,select'))return
  if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();window.scrollTo(0,0);query.focus()}

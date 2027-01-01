@@ -21,14 +21,14 @@ const archiveTagsById = {
   19: [], // Salt
   20: [], // Air Force One
   21: [], // Body of Lies
-  22: [], // Munich
+  22: ["all","deep"], // Munich
   23: [], // Executive Decision
   24: [], // The Bourne Ultimatum
   25: [], // The Berlin File
   26: [], // Enemy of the State
   27: [], // The Bourne Supremacy
   28: [], // The International
-  29: [], // Heat
+  29: ["all","deep"], // Heat
   30: [], // Crimson Tide
   31: [], // Spy Game
   32: ["scifi"], // Hanna
@@ -38,36 +38,36 @@ const archiveTagsById = {
   36: [], // Patriot Games
   37: [], // The Package
   38: [], // In the Line of Fire
-  39: [], // Syriana
+  39: ["all","deep"], // Syriana
   40: [], // Spartan
   41: [], // The Day of the Jackal
   42: ["scifi"], // The Manchurian Candidate
-  43: [], // The Parallax View
+  43: ["all","deep"], // The Parallax View
   44: [], // No Way Out
   45: [], // Three Days of the Condor
   46: [], // Man on Fire
   47: [], // The Killer
   48: [], // The Man from Nowhere
-  49: [], // A Bittersweet Life
-  50: [], // Collateral
-  51: [], // Road to Perdition
-  52: [], // Ghost Dog: The Way of the Samurai
+  49: ["all","deep"], // A Bittersweet Life
+  50: ["all","deep"], // Collateral
+  51: ["all","deep"], // Road to Perdition
+  52: ["all","deep"], // Ghost Dog: The Way of the Samurai
   53: [], // Drive
-  54: [], // Le Samouraï
-  55: [], // Tinker Tailor Soldier Spy
+  54: ["all","deep"], // Le Samouraï
+  55: ["all","deep"], // Tinker Tailor Soldier Spy
   56: [], // State of Play
   57: [], // The Ghost Writer
-  58: [], // The Conversation
+  58: ["all","deep"], // The Conversation
   59: [], // The 39 Steps
   60: [], // Notorious
-  61: [], // The Third Man
+  61: ["all","deep"], // The Third Man
   62: [], // North by Northwest
-  63: [], // The Manchurian Candidate
+  63: ["all","deep"], // The Manchurian Candidate
   64: [], // Le Doulos
   65: [], // Seven Days in May
-  66: [], // Fail Safe
-  67: [], // Dr. Strangelove
-  68: [], // The Spy Who Came in from the Cold
+  66: ["all","deep"], // Fail Safe
+  67: ["all","deep"], // Dr. Strangelove
+  68: ["all","deep"], // The Spy Who Came in from the Cold
   69: [], // The Ipcress File
   70: [], // Le Deuxième Souffle
   71: [], // Casino Royale
@@ -79,7 +79,7 @@ const archiveTagsById = {
   77: [], // The Equalizer
   78: [], // The Raid 2
   79: [], // John Wick
-  80: [], // Sicario
+  80: ["all","deep"], // Sicario
   81: [], // Mission: Impossible – Rogue Nation
   82: [], // Spectre
   83: [], // Bridge of Spies
@@ -160,17 +160,17 @@ const archiveTagsById = {
   158: [], // Transporter 3
   159: [], // The Italian Job
   160: [], // The Italian Job
-  161: [], // All the President's Men
+  161: ["all","deep"], // All the President's Men
   162: [], // JFK
-  163: [], // The Insider
-  164: [], // Michael Clayton
+  163: ["all","deep"], // The Insider
+  164: ["all","deep"], // Michael Clayton
   165: [], // The Pelican Brief
   166: [], // The Firm
   167: [], // The Constant Gardener
   168: [], // The Interpreter
   169: [], // The Contender
   170: [], // The Good Shepherd
-  171: [], // The Lives of Others
+  171: ["all","deep"], // The Lives of Others
   172: [], // A Most Wanted Man
   173: [], // The Debt
   174: [], // The Tailor of Panama
@@ -186,9 +186,9 @@ const archiveTagsById = {
   184: [], // Marathon Man
   185: ["scifi"], // The Boys from Brazil
   186: [], // The China Syndrome
-  187: [], // Z
-  188: [], // Missing
-  189: ["war"], // The Battle of Algiers
+  187: ["all","deep"], // Z
+  188: ["all","deep"], // Missing
+  189: ["war","deep"], // The Battle of Algiers
   190: ["war"], // The Quiet American
   191: [], // The Fourth Protocol
   192: [], // The Little Drummer Girl
@@ -205,14 +205,14 @@ const archiveTagsById = {
   203: [], // The American
   204: ["war"], // Black Hawk Down
   205: [], // Zero Dark Thirty
-  206: ["war"], // The Hurt Locker
+  206: ["war","deep"], // The Hurt Locker
   207: ["war"], // Lone Survivor
   208: ["war"], // American Sniper
   209: ["war"], // 12 Strong
   210: ["war"], // Tears of the Sun
   211: [], // The Kingdom
   212: ["war"], // Green Zone
-  213: ["all","war"], // Act of Valor
+  213: ["war"], // Act of Valor
   214: ["war"], // The Outpost
   215: ["war"], // Guy Ritchie's The Covenant
   216: ["war"], // The Wall
@@ -222,11 +222,11 @@ const archiveTagsById = {
   220: ["war"], // 1917
   221: ["war"], // Saving Private Ryan
   222: ["war"], // Dunkirk
-  223: ["war"], // Das Boot
+  223: ["war","deep"], // Das Boot
   224: ["war"], // Where Eagles Dare
   225: ["war"], // The Guns of Navarone
   226: ["war"], // The Dirty Dozen
-  227: ["war"], // The Bridge on the River Kwai
+  227: ["war","deep"], // The Bridge on the River Kwai
   228: ["war"], // The Great Escape
   229: ["war"], // The Eagle Has Landed
   230: ["war"], // Force 10 from Navarone
@@ -236,10 +236,10 @@ const archiveTagsById = {
   234: ["war"], // Three Kings
   235: ["war"], // Enemy at the Gates
   236: ["war"], // Fury
-  237: ["war"], // The Thin Red Line
-  238: ["war"], // Platoon
-  239: ["war"], // Apocalypse Now
-  240: ["war"], // Full Metal Jacket
+  237: ["war","deep"], // The Thin Red Line
+  238: ["war","deep"], // Platoon
+  239: ["war","deep"], // Apocalypse Now
+  240: ["war","deep"], // Full Metal Jacket
   241: ["war"], // A Bridge Too Far
   242: ["war"], // Tora! Tora! Tora!
   243: ["war"], // The Longest Day
@@ -253,15 +253,15 @@ const archiveTagsById = {
   251: [], // The Town
   252: [], // L.A. Confidential
   253: [], // The Usual Suspects
-  254: [], // Se7en
-  255: [], // Zodiac
-  256: [], // Prisoners
-  257: [], // No Country for Old Men
+  254: ["all","deep"], // Se7en
+  255: ["all","deep"], // Zodiac
+  256: ["all","deep"], // Prisoners
+  257: ["all","deep"], // No Country for Old Men
   258: [], // The French Connection
   259: [], // French Connection II
   260: [], // Bullitt
-  261: [], // Serpico
-  262: [], // Dog Day Afternoon
+  261: ["all","deep"], // Serpico
+  262: ["all","deep"], // Dog Day Afternoon
   263: [], // Thief
   264: [], // Miami Vice
   265: [], // Blackhat
@@ -291,7 +291,7 @@ const archiveTagsById = {
   289: [], // Street Kings
   290: [], // Narc
   291: [], // Smokin' Aces
-  292: ["other"], // The Grey
+  292: ["all","deep"], // The Grey
   293: [], // The A-Team
   294: [], // Shooter
   295: [], // The Raid: Redemption
@@ -314,7 +314,7 @@ const archiveTagsById = {
   312: [], // Drug War
   313: [], // The Yellow Sea
   314: [], // The Chaser
-  315: [], // Memories of Murder
+  315: ["all","deep"], // Memories of Murder
   316: [], // New World
   317: [], // The Outlaws
   318: [], // The Roundup
@@ -340,7 +340,7 @@ const archiveTagsById = {
   338: [], // Captain Phillips
   339: [], // Conspiracy Theory
   340: [], // Arlington Road
-  341: ["other"], // The Game
+  341: [], // The Game
   342: [], // Absolute Power
   343: [], // Murder at 1600
   344: [], // The General's Daughter
@@ -353,33 +353,33 @@ const archiveTagsById = {
   351: [], // Saboteur
   352: [], // The Lady Vanishes
   353: [], // Torn Curtain
-  354: ["war"], // Army of Shadows
+  354: ["war","deep"], // Army of Shadows
   355: [], // Le Cercle Rouge
   356: [], // Rififi
   357: [], // The Killing
   358: [], // The Asphalt Jungle
   359: [], // Touch of Evil
-  360: [], // Chinatown
+  360: ["all","deep"], // Chinatown
   361: [], // The Friends of Eddie Coyle
   362: [], // The Getaway
   363: [], // The Driver
   364: [], // To Live and Die in L.A.
   365: [], // Carlito's Way
   366: [], // Scarface
-  367: [], // Goodfellas
+  367: ["all","deep"], // Goodfellas
   368: [], // Casino
-  369: [], // The Godfather
-  370: [], // The Godfather Part II
+  369: ["all","deep"], // The Godfather
+  370: ["all","deep"], // The Godfather Part II
   371: [], // Eastern Promises
-  372: [], // A History of Violence
+  372: ["all","deep"], // A History of Violence
   373: [], // Léon: The Professional
   374: [], // Nikita
-  375: [], // A Prophet
-  376: [], // Gomorrah
+  375: ["all","deep"], // A Prophet
+  376: ["all","deep"], // Gomorrah
   377: [], // Suburra
   378: [], // Elite Squad
   379: [], // Elite Squad: The Enemy Within
-  380: [], // City of God
+  380: ["all","deep"], // City of God
   381: [], // Tell No One
   382: [], // Wind River
   383: [], // Hell or High Water
@@ -408,47 +408,47 @@ const archiveTagsById = {
   406: [], // Commando
   407: [], // The Expendables
   408: [], // The Expendables 2
-  409: [], // The Secret in Their Eyes
+  409: ["all","deep"], // The Secret in Their Eyes
   410: [], // The Baader Meinhof Complex
   411: [], // The Rip
-  412: ["scifi"], // Inception
-  413: ["scifi"], // Interstellar
-  414: ["scifi"], // The Matrix
-  415: ["scifi"], // Blade Runner
-  416: ["scifi"], // Blade Runner 2049
-  417: ["scifi"], // Arrival
+  412: ["scifi","deep"], // Inception
+  413: ["scifi","deep"], // Interstellar
+  414: ["scifi","deep"], // The Matrix
+  415: ["scifi","deep"], // Blade Runner
+  416: ["scifi","deep"], // Blade Runner 2049
+  417: ["scifi","deep"], // Arrival
   418: ["scifi"], // Alien
-  419: ["scifi"], // 2001: A Space Odyssey
+  419: ["scifi","deep"], // 2001: A Space Odyssey
   420: ["scifi"], // Aliens
   421: ["scifi"], // The Terminator
   422: ["scifi"], // Terminator 2: Judgment Day
   423: ["scifi"], // Dune
-  424: ["scifi"], // Dune: Part Two
+  424: ["scifi","deep"], // Dune: Part Two
   425: ["scifi"], // The Martian
-  426: ["scifi"], // Ex Machina
-  427: ["scifi"], // Her
-  428: ["scifi"], // Gattaca
-  429: ["scifi"], // Contact
-  430: ["scifi"], // Moon
+  426: ["scifi","deep"], // Ex Machina
+  427: ["scifi","deep"], // Her
+  428: ["scifi","deep"], // Gattaca
+  429: ["scifi","deep"], // Contact
+  430: ["scifi","deep"], // Moon
   431: ["scifi"], // Sunshine
-  432: ["scifi"], // District 9
-  433: ["scifi"], // Children of Men
+  432: ["scifi","deep"], // District 9
+  433: ["scifi","deep"], // Children of Men
   434: ["scifi"], // Minority Report
-  435: ["scifi"], // A.I. Artificial Intelligence
-  436: ["scifi"], // A Scanner Darkly
-  437: ["scifi"], // Eternal Sunshine of the Spotless Mind
-  438: ["scifi"], // 12 Monkeys
-  439: ["scifi"], // Brazil
-  440: ["scifi"], // Stalker
-  441: ["scifi"], // Solaris
+  435: ["scifi","deep"], // A.I. Artificial Intelligence
+  436: ["scifi","deep"], // A Scanner Darkly
+  437: ["scifi","deep"], // Eternal Sunshine of the Spotless Mind
+  438: ["scifi","deep"], // 12 Monkeys
+  439: ["scifi","deep"], // Brazil
+  440: ["scifi","deep"], // Stalker
+  441: ["scifi","deep"], // Solaris
   442: ["scifi"], // Solaris
-  443: ["scifi"], // Nineteen Eighty-Four
+  443: ["scifi","deep"], // Nineteen Eighty-Four
   444: ["scifi"], // THX 1138
-  445: ["scifi"], // Metropolis
+  445: ["scifi","deep"], // Metropolis
   446: ["scifi"], // The Day the Earth Stood Still
   447: ["scifi"], // Forbidden Planet
   448: ["scifi"], // The War of the Worlds
-  449: ["scifi"], // Planet of the Apes
+  449: ["scifi","deep"], // Planet of the Apes
   450: ["scifi"], // Rise of the Planet of the Apes
   451: ["scifi"], // Dawn of the Planet of the Apes
   452: ["scifi", "war"], // War for the Planet of the Apes
@@ -460,13 +460,13 @@ const archiveTagsById = {
   458: ["scifi"], // RoboCop
   459: ["scifi"], // Total Recall
   460: ["scifi"], // The Thing
-  461: ["scifi"], // The Fly
-  462: ["scifi"], // Videodrome
+  461: ["scifi","deep"], // The Fly
+  462: ["scifi","deep"], // Videodrome
   463: ["scifi", "fantasy"], // Dark City
-  464: ["scifi"], // Akira
-  465: ["scifi"], // Ghost in the Shell
-  466: ["scifi"], // Paprika
-  467: ["scifi", "fantasy"], // Nausicaä of the Valley of the Wind
+  464: ["scifi","deep"], // Akira
+  465: ["scifi","deep"], // Ghost in the Shell
+  466: ["scifi","deep"], // Paprika
+  467: ["scifi", "fantasy","deep"], // Nausicaä of the Valley of the Wind
   468: ["scifi"], // WALL·E
   469: ["scifi"], // The Iron Giant
   470: ["scifi", "fantasy"], // Star Wars: Episode IV - A New Hope
@@ -479,21 +479,21 @@ const archiveTagsById = {
   477: ["scifi"], // Star Trek
   478: ["scifi"], // A Quiet Place
   479: ["scifi"], // Nope
-  480: ["scifi"], // Annihilation
-  481: ["scifi"], // Under the Skin
-  482: ["scifi"], // Coherence
-  483: ["scifi"], // Primer
-  484: ["scifi"], // Predestination
+  480: ["scifi","deep"], // Annihilation
+  481: ["scifi","deep"], // Under the Skin
+  482: ["scifi","deep"], // Coherence
+  483: ["scifi","deep"], // Primer
+  484: ["scifi","deep"], // Predestination
   485: ["scifi"], // Source Code
   486: ["scifi"], // Looper
   487: ["scifi"], // Timecrimes
   488: ["scifi"], // Upgrade
   489: ["scifi"], // Limitless
   490: ["scifi"], // The Butterfly Effect
-  491: ["scifi", "fantasy"], // Donnie Darko
-  492: ["scifi"], // The Man from Earth
-  493: ["scifi"], // Possessor
-  494: ["scifi"], // Ad Astra
+  491: ["scifi", "fantasy","deep"], // Donnie Darko
+  492: ["scifi","deep"], // The Man from Earth
+  493: ["scifi","deep"], // Possessor
+  494: ["scifi","deep"], // Ad Astra
   495: ["scifi"], // Europa Report
   496: ["scifi"], // Silent Running
   497: ["scifi", "fantasy"], // Event Horizon
@@ -501,28 +501,28 @@ const archiveTagsById = {
   499: ["scifi"], // Oblivion
   500: ["scifi"], // I, Robot
   501: ["scifi", "war"], // The Creator
-  502: ["scifi"], // Snowpiercer
-  503: ["scifi"], // Soylent Green
+  502: ["scifi","deep"], // Snowpiercer
+  503: ["scifi","deep"], // Soylent Green
   504: ["scifi"], // The Andromeda Strain
   505: ["scifi"], // Logan's Run
-  506: ["scifi"], // They Live
-  507: ["scifi"], // Invasion of the Body Snatchers
+  506: ["scifi","deep"], // They Live
+  507: ["scifi","deep"], // Invasion of the Body Snatchers
   508: ["scifi"], // Invasion of the Body Snatchers
   509: ["scifi"], // The Abyss
   510: ["scifi", "fantasy"], // The Fifth Element
   511: ["scifi", "war"], // Starship Troopers
   512: ["scifi"], // The Time Machine
-  513: ["scifi"], // Fantastic Planet
-  514: ["scifi", "fantasy"], // Cloud Atlas
+  513: ["scifi","deep"], // Fantastic Planet
+  514: ["scifi", "fantasy","deep"], // Cloud Atlas
   515: ["scifi"], // The World's End
   516: ["scifi"], // Super 8
   517: ["scifi"], // Bicentennial Man
-  518: ["scifi"], // Never Let Me Go
+  518: ["scifi","deep"], // Never Let Me Go
   519: ["scifi"], // Archive
   520: ["scifi"], // I Am Mother
   521: ["scifi"], // The Vast of Night
   522: ["scifi"], // Prospect
-  523: ["scifi"], // Another Earth
+  523: ["scifi","deep"], // Another Earth
   524: ["scifi"], // Dredd
   525: ["scifi"], // Serenity
   526: ["scifi"], // The Hitchhiker's Guide to the Galaxy
@@ -532,20 +532,20 @@ const archiveTagsById = {
   530: ["scifi"], // Avatar: The Way of Water
   531: ["scifi"], // The Hunger Games
   532: ["scifi"], // The Hunger Games: Catching Fire
-  533: ["scifi"], // The Prestige
+  533: ["scifi","deep"], // The Prestige
   534: ["scifi"], // Jurassic Park
-  535: ["scifi"], // The Artifice Girl
+  535: ["scifi","deep"], // The Artifice Girl
   536: ["scifi"], // Robot & Frank
-  537: ["scifi"], // After Yang
-  538: ["scifi"], // Marjorie Prime
-  539: ["scifi"], // Strange Days
-  540: ["scifi"], // eXistenZ
+  537: ["scifi","deep"], // After Yang
+  538: ["scifi","deep"], // Marjorie Prime
+  539: ["scifi","deep"], // Strange Days
+  540: ["scifi","deep"], // eXistenZ
   541: ["scifi"], // The Thirteenth Floor
   542: ["scifi"], // Oxygen
-  543: ["scifi"], // The Platform
+  543: ["scifi","deep"], // The Platform
   544: ["scifi"], // Cube
-  545: ["scifi"], // A Clockwork Orange
-  546: ["scifi"], // Colossus: The Forbin Project
+  545: ["scifi","deep"], // A Clockwork Orange
+  546: ["scifi","deep"], // Colossus: The Forbin Project
   547: ["scifi"], // Westworld
-  548: ["scifi"], // Seconds
+  548: ["scifi","deep"], // Seconds
 };

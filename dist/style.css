@@ -546,25 +546,36 @@ button.director-rating:focus-visible{outline:2px solid var(--director-mid)}
  .sort-criterion{font-size:.78rem}
 }
 
-/* Independent editorial collections */
-.archive-sections{display:flex;align-items:stretch;gap:6px;margin-top:14px;padding:4px;border:1px solid var(--line);background:var(--panel);border-radius:11px}
-.archive-sections button{flex:1 1 0;min-width:0;justify-content:center;gap:8px;padding:10px 12px;border:1px solid transparent;border-radius:8px;color:var(--muted);font-size:.88rem;line-height:1.25;text-align:center}
-.archive-sections button small{font-size:.75rem;color:#aeb1ba;font-variant-numeric:tabular-nums;white-space:nowrap}
-.archive-sections button[aria-pressed=true]{background:#32261f;border-color:#a46b42;color:var(--orange)}
-.archive-sections button[aria-pressed=true] small{color:#ffc295}
-.archive-sections button:hover{border-color:#9b633c;color:var(--text)}
-.archive-sections button[aria-pressed=true]:hover{color:var(--orange)}
+/* Editorial collections: a single disclosure, matched trigger and option widths. */
+.archive-sections{margin-top:14px;position:relative;z-index:6}
+.genre-picker{width:min(100%,420px);position:relative}
+.genre-toggle{display:flex;justify-content:space-between;text-align:left;gap:12px;width:100%;min-height:52px;border:1px solid #785232;border-radius:10px;padding:8px 13px;background:var(--panel);color:var(--text)}
+.genre-selection{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.genre-selection small{font-size:.67rem;line-height:1.1;color:var(--muted);font-weight:500}
+.genre-selection strong{font-size:.9rem;line-height:1.25;color:var(--orange);overflow-wrap:anywhere}
+.genre-toggle-right{display:flex;align-items:center;gap:9px;flex:none;color:var(--muted)}
+.genre-count{font-size:.77rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.genre-toggle-right .svg{width:17px;height:17px;transition:transform .16s ease}
+.genre-toggle[aria-expanded=true]{border-color:var(--orange)}
+.genre-toggle[aria-expanded=true] .genre-toggle-right .svg{transform:rotate(180deg)}
+.genre-options{position:absolute;top:calc(100% + 6px);left:0;right:0;display:flex;flex-direction:column;gap:3px;padding:5px;background:#1a1c20;border:1px solid #725039;border-radius:11px;box-shadow:0 14px 30px #0008;max-height:calc(100dvh - 130px);overflow:auto}
+.genre-options button{width:100%;min-height:45px;justify-content:space-between;text-align:left;gap:10px;padding:9px 12px;border:1px solid transparent;border-radius:7px;font-size:.88rem;color:var(--text)}
+.genre-options button small{flex:none;color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums}
+.genre-options button[aria-pressed=true]{background:#32261f;border-color:#a46b42;color:var(--orange)}
+.genre-options button[aria-pressed=true] small{color:#ffc295}
+@media(hover:hover){.genre-toggle:hover,.genre-options button:hover{border-color:var(--orange);background:#27221f}}
 #archiveSections:not([hidden])+#discover:not([hidden]){margin-top:10px}
 .other-archives{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.78rem;margin:0 0 12px}
 .other-archives button{padding:6px 9px;min-height:36px;border:1px solid #62432d;border-radius:7px;color:var(--orange);background:#251d18;font-size:.78rem;gap:5px}
 .other-archives button:hover{border-color:var(--orange);background:#36261d}
 .other-archives .svg{width:13px;height:13px}
 @media(max-width:720px){
- .archive-sections{gap:3px;padding:3px;margin-top:10px}
- .archive-sections button{flex-direction:column;gap:3px;min-height:48px;font-size:.76rem;padding:6px 4px}
- .archive-sections button:first-child{flex-grow:1.45}
- .archive-sections button small{font-size:.68rem}
+ .archive-sections{margin-top:10px}
+ .genre-picker{width:100%}
+ .genre-toggle{min-height:48px;padding:7px 12px}
+ .genre-options button{min-height:48px}
 }
+
 
 /* Brand marks and film-specific editorial score reasoning. */
 .kadraj-mark{display:inline-block;width:18px;height:18px;flex:none;vertical-align:middle}
@@ -607,11 +618,4 @@ button.director-rating:focus-visible{outline:2px solid var(--director-mid)}
  .reason-group h4{justify-content:space-between}
  .reason-group.editorial h4{justify-content:flex-start}
  .detail-ratings .ratings-date{font-size:.7rem}
-}
-
-/* Collection navigation: full-width first selection, four compact peers on phones. */
-@media(max-width:720px){
- .archive-sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
- .archive-sections button:first-child{grid-column:1/-1;flex-direction:row;min-height:38px;gap:8px}
- .archive-sections button{min-height:44px}
 }

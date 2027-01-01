@@ -1,6 +1,6 @@
 # Kadraj · Seçkili film arşivi
 
-548 film içeren seçkili aksiyon, suç, komplo, savaş, bilim kurgu, fantastik ve diğer gerilim arşivi. Türkçe/İngilizce arama, URL ile kalıcı filtreleme, yerel izleme listesi, IMDb kaynak bağlantıları ve editoryal puanlar.
+548 film içeren seçkili aksiyon, suç, komplo, savaş, bilim kurgu, fantastik ve derin sinema arşivi. Türkçe/İngilizce arama, URL ile kalıcı filtreleme, yerel izleme listesi, IMDb kaynak bağlantıları ve editoryal puanlar.
 
 IMDb puanları 29 ve 31.12.2026 tarihli anlık değerlerdir. Kadraj AI puanı alt metin, sinematografi ve senaryonun ortalamasıdır; gerçekçilik, çap ve aksiyon ayrı değerlendirilir. 79 yerel afiş önceliklidir. Kalan 469 film, Stremio geliştirici kılavuzunda belgelenen [MetaHub görsel adresi](https://stremio.github.io/stremio-addon-guide/step3) üzerinden tam IMDb kimliğiyle afiş yükler. Uzak servise bağımlıdır; yüklenemeyen afişlerde tipografik yer tutucu gösterilir. API anahtarı gerekmez. Yerel afiş stokuna ekleme yapılırsa `posterMissing: false` ve `posterPath` yeterlidir. Yeni eklenen filmlerin yönetmen derecelendirmeleri arşiv örneklemiyle sınırlı olabilir.
 
@@ -11,7 +11,7 @@ Arayüz: Keşfet, 16 film/sayfa, 300 ms arama gecikmesi (en az 2 karakter), URL 
 
 Türkçe gösterim adları mevcut arama takma adlarından ayrı `titleTR` alanında saklanır. Arama eşleşme algoritması ve eski takma adlar değişmemiştir. Aynı Türkçe ve özgün başlık tekrarlanmaz.
 
-Arşiv, 548 benzersiz filmi Aksiyon, Suç & Komplo, Savaş, Bilim Kurgu, Fantastik ve Diğer Gerilim koleksiyonlarına ayırır. Kategoriler `dist/genres.js` içinde film kimliğine göre çoklu üyelik olarak tutulur; özel tür etiketi olmayanlar veya açık ana arşiv üyeliği bulunanlar ana arşivde kalır. Her koleksiyonun arama, filtre, sıralama, sayfa ve Keşfet durumu ayrıdır; Listem/İzlediklerim globaldir.
+Arşiv, 548 benzersiz filmi Aksiyon, Suç & Komplo, Savaş, Bilim Kurgu, Fantastik ve Derin Sinema koleksiyonlarına ayırır. Kategoriler `dist/genres.js` içinde film kimliğine göre çoklu üyelik olarak tutulur; özel tür etiketi olmayanlar veya açık ana arşiv üyeliği bulunanlar ana arşivde kalır. Her koleksiyonun arama, filtre, sıralama, sayfa ve Keşfet durumu ayrıdır; Listem/İzlediklerim globaldir.
 
 Veritabanı ve Google giriş planı: [docs/database-plan.md](docs/database-plan.md). Tür kararları: [docs/genre-policy.md](docs/genre-policy.md).
 
@@ -22,3 +22,5 @@ Puan açıklamaları açık ve doğal Türkçe ile yazılır: puanın nedenini, 
 31.12.2026 koleksiyon denetimi: The Grey (Hayatta Kalma) ve The Game (Psikolojik Gerilim) Diğer Gerilim’e; Rambo: First Blood Part II Savaş’a alındı. Act of Valor iki koleksiyondaki tek kayda bağlı. Bilim kurgu/fantastik/diğer gerilimde öneri, Kadraj ve kurgu içi gerçekçilikle belirlenir; aksiyon ve çap zorunlu değildir. Eski ana arşiv puanları ve öneri koşulları aynıdır.
 
 31.12.2026 bilim kurgu genişletmesi: 137 yeni, tekil IMDb kimliği doğrulanmış film; her filmde altı editoryal puan, altı gerekçe, özet, izleme notu ve afiş adresi. İlk 411 filmin kimliği ve puanları korunmuştur. Yeni filmler 412–548 kimliklerine sahiptir. Mevcut yönetmen profilleri korunmuş, yeni yönetmenler için doğrulanmış arşiv örneklemi kullanılmıştır.
+
+01.01.2027: dört tür ve türden bağımsız Derin Sinema seçkisi tek Türler açılır menüsündedir. Savaş/kurgu/fantastik yapımlar ana arşive dahil edilmez. The Grey ve The Game, aksiyon/hayatta kalma ve psikolojik komplo alt türleri olarak ana arşive geri alındı; Act of Valor yalnızca Savaş altında yer alır. Önceki Diğer Gerilim URL’leri ana arşive yönlenir. Derin Sinema, türler arasında ortak üyelik destekler; öneri koşulu Kadraj ≥8 ve alt metin ≥9.
