@@ -548,4 +548,182 @@ const archiveTagsById = {
   546: ["scifi","deep"], // Colossus: The Forbin Project
   547: ["scifi"], // Westworld
   548: ["scifi","deep"], // Seconds
+  549: ["deep"], // The Neon Demon
+  550: ["deep"], // Persona
+  551: ["deep"], // Irreversible
+  552: ["deep"], // Enter the Void
+  553: ["deep"], // Climax
+  554: ["deep"], // I Stand Alone
+  555: ["deep"], // Vortex
+  556: ["deep"], // Love
+  557: ["deep"], // Caché
+  558: ["deep"], // Funny Games
+  559: ["deep"], // The Piano Teacher
+  560: ["deep"], // The White Ribbon
+  561: ["deep"], // Amour
+  562: ["deep"], // The Seventh Continent
+  563: ["deep"], // Benny's Video
+  564: ["deep"], // 71 Fragments of a Chronology of Chance
+  565: ["deep"], // Code Unknown
+  566: ["deep"], // Time of the Wolf
+  567: ["deep"], // Happy End
+  568: ["deep"], // Hayat
+  569: ["deep"], // Masumiyet
+  570: ["deep"], // Kader
+  571: ["deep"], // Yazgı
+  572: ["deep"], // İtiraf
+  573: ["deep"], // Üçüncü Sayfa
+  574: ["deep"], // Bekleme Odası
+  575: ["deep"], // Yeraltı
+  576: ["deep"], // Bulantı
+  577: ["deep"], // Kor
+  578: ["deep"], // Kış Uykusu
+  579: ["all","deep"], // Bir Zamanlar Anadolu'da
+  580: ["deep"], // Uzak
+  581: ["deep"], // Ahlat Ağacı
+  582: ["deep"], // Kuru Otlar Üstüne
+  583: ["deep"], // Üç Maymun
+  584: ["deep"], // İklimler
+  585: ["deep"], // Mayıs Sıkıntısı
+  586: ["deep"], // Kasaba
+  587: ["deep"], // Yol
+  588: ["deep"], // Sürü
+  589: ["deep"], // Umut
+  590: ["all","deep"], // Il traditore
+  591: ["deep"], // Fists in the Pocket
+  592: ["fantasy","deep"], // The Seventh Seal
+  593: ["deep"], // Wild Strawberries
+  594: ["deep"], // Cries and Whispers
+  595: ["deep"], // Winter Light
+  596: ["deep"], // Through a Glass Darkly
+  597: ["deep"], // Autumn Sonata
+  598: ["deep"], // Hour of the Wolf
+  599: ["deep"], // Andrei Rublev
+  600: ["deep"], // Mirror
+  601: ["deep"], // Nostalghia
+  602: ["deep"], // The Sacrifice
+  603: ["war","deep"], // Ivan's Childhood
+  604: ["deep"], // Three Colors: Blue
+  605: ["deep"], // Three Colors: White
+  606: ["deep"], // Three Colors: Red
+  607: ["fantasy","deep"], // The Double Life of Véronique
+  608: ["deep"], // Mulholland Drive
+  609: ["deep"], // Lost Highway
+  610: ["deep"], // Eraserhead
+  611: ["deep"], // Blue Velvet
+  612: ["deep"], // Inland Empire
+  613: ["deep"], // Eyes Wide Shut
+  614: ["deep"], // Barry Lyndon
+  615: ["war","deep"], // Paths of Glory
+  616: ["deep"], // Dogville
+  617: ["scifi","deep"], // Melancholia
+  618: ["deep"], // Breaking the Waves
+  619: ["deep"], // Dancer in the Dark
+  620: ["deep"], // Antichrist
+  621: ["deep"], // Werckmeister Harmonies
+  622: ["deep"], // The Turin Horse
+  623: ["deep"], // Satantango
+  624: ["deep"], // Pickpocket
+  625: ["deep"], // Au Hasard Balthazar
+  626: ["deep"], // L'Argent
+  627: ["deep"], // 8½
+  628: ["deep"], // La Dolce Vita
+  629: ["deep"], // L'Avventura
+  630: ["deep"], // Blow-Up
+  631: ["deep"], // Red Desert
+  632: ["deep"], // There Will Be Blood
+  633: ["deep"], // The Master
+  634: ["deep"], // The Tree of Life
+  635: ["deep"], // Requiem for a Dream
+  636: ["deep"], // Black Swan
+  637: ["all","deep"], // Oldboy
+  638: ["deep"], // Burning
+  639: ["deep"], // The Handmaiden
+  640: ["deep"], // Parasite
+  641: ["deep"], // A Separation
+  642: ["deep"], // Taste of Cherry
+  643: ["deep"], // Close-Up
+  644: ["war","deep"], // Incendies
+  645: ["deep"], // Enemy
+  646: ["deep"], // Perfect Blue
+  647: ["all","deep"], // Taxi Driver
+  648: ["deep"], // Fight Club
+  649: ["deep"], // Network
+  650: ["war","deep"], // Come and See
+  651: ["deep"], // 12 Angry Men
+  652: ["deep"], // Synecdoche, New York
+  653: ["fantasy","deep"], // Being John Malkovich
+  654: ["scifi","fantasy","deep"], // The Lobster
+  655: ["deep"], // Dogtooth
+  656: ["scifi","fantasy","deep"], // Poor Things
+  657: ["fantasy","deep"], // The Lighthouse
+  658: ["war","deep"], // The Zone of Interest
+  659: ["deep"], // Perfect Days
+  660: ["deep"], // Drive My Car
+  661: ["deep"], // Shoplifters
+  662: ["deep"], // Tokyo Story
+  663: ["deep"], // Ikiru
+  664: ["deep"], // Rashomon
+  665: ["deep"], // Harakiri
+  666: ["deep"], // Woman in the Dunes
+  667: ["deep"], // The Hunt
+  668: ["deep"], // Festen
+  669: ["scifi"], // The Matrix Reloaded
+  670: ["scifi"], // The Matrix Revolutions
+  671: ["scifi"], // Tron
+  672: ["scifi"], // Tron: Legacy
+  673: ["scifi"], // Predator
+  674: ["scifi"], // Prey
+  675: ["scifi"], // Mad Max
+  676: ["scifi"], // Mad Max 2
+  677: ["scifi","deep"], // Mad Max: Fury Road
+  678: ["scifi"], // Furiosa: A Mad Max Saga
+  679: ["scifi"], // War of the Worlds
+  680: ["scifi","war"], // Independence Day
+  681: ["scifi"], // Men in Black
+  682: ["scifi"], // Gravity
+  683: ["scifi","fantasy","deep"], // Everything Everywhere All at Once
+  684: ["scifi","deep"], // The Substance
+  685: ["scifi"], // Mickey 17
+  686: ["scifi"], // Project Hail Mary
+  687: ["scifi","deep"], // Godzilla
+  688: ["scifi","deep"], // Shin Godzilla
+  689: ["scifi","deep"], // Godzilla Minus One
+  690: ["scifi","war"], // Pacific Rim
+  691: ["scifi"], // Ready Player One
+  692: ["scifi"], // Alita: Battle Angel
+  693: ["scifi","deep"], // The Road
+  694: ["scifi"], // I Am Legend
+  695: ["scifi"], // 28 Days Later
+  696: ["scifi"], // 28 Weeks Later
+  697: ["scifi"], // 28 Years Later
+  698: ["scifi"], // Cloverfield
+  699: ["scifi"], // 10 Cloverfield Lane
+  700: ["scifi"], // The Host
+  701: ["scifi"], // Starman
+  702: ["scifi"], // Escape from New York
+  703: ["scifi","deep"], // Fahrenheit 451
+  704: ["scifi","deep"], // The Man Who Fell to Earth
+  705: ["scifi","deep"], // Tetsuo: The Iron Man
+  706: ["scifi"], // The Invisible Man
+  707: ["scifi","deep"], // Frankenstein
+  708: ["scifi","deep"], // Bride of Frankenstein
+  709: ["scifi","deep"], // The Incredible Shrinking Man
+  710: ["scifi"], // The Thing from Another World
+  711: ["scifi","war","deep"], // Things to Come
+  712: ["scifi"], // The Island
+  713: ["scifi"], // In Time
+  714: ["scifi"], // Star Trek IV: The Voyage Home
+  715: ["scifi"], // Star Trek VI: The Undiscovered Country
+  716: ["scifi","fantasy"], // Star Wars: Episode VII - The Force Awakens
+  717: ["scifi","fantasy"], // Star Wars: Episode I - The Phantom Menace
+  718: ["scifi"], // Mars Attacks!
+  719: ["scifi","fantasy"], // Spaceballs
+  720: ["scifi"], // The Running Man
+  721: ["scifi"], // Kingdom of the Planet of the Apes
+  722: ["scifi"], // A Quiet Place Part II
+  723: ["scifi"], // WarGames
+  724: ["scifi"], // Dune
+  725: ["scifi"], // 2010: The Year We Make Contact
+  726: ["scifi"], // The Last Starfighter
 };

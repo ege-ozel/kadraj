@@ -5712,5 +5712,1149 @@ const directorScores = {
     "average": 6.9,
     "checked": 1,
     "archiveOnly": true
+  },
+  "Ingmar Bergman": {
+    "films": [
+      {
+        "title": "The Seventh Seal",
+        "year": 1957,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0050976/"
+      },
+      {
+        "title": "Wild Strawberries",
+        "year": 1957,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0050986/"
+      },
+      {
+        "title": "Autumn Sonata",
+        "year": 1978,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0077711/"
+      },
+      {
+        "title": "Winter Light",
+        "year": 1963,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0057358/"
+      },
+      {
+        "title": "Persona",
+        "year": 1966,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0060827/"
+      }
+    ],
+    "average": 8.06,
+    "checked": 8,
+    "archiveOnly": true
+  },
+  "Gaspar Noé": {
+    "films": [
+      {
+        "title": "Vortex",
+        "year": 2021,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt14821150/"
+      },
+      {
+        "title": "Irreversible",
+        "year": 2002,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0290673/"
+      },
+      {
+        "title": "I Stand Alone",
+        "year": 1998,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0157016/"
+      },
+      {
+        "title": "Enter the Void",
+        "year": 2009,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt1191111/"
+      },
+      {
+        "title": "Climax",
+        "year": 2018,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt8359848/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 6,
+    "archiveOnly": true
+  },
+  "Michael Haneke": {
+    "films": [
+      {
+        "title": "Amour",
+        "year": 2012,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt1602620/"
+      },
+      {
+        "title": "The White Ribbon",
+        "year": 2009,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt1149362/"
+      },
+      {
+        "title": "The Seventh Continent",
+        "year": 1989,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0098327/"
+      },
+      {
+        "title": "Funny Games",
+        "year": 1997,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0119167/"
+      },
+      {
+        "title": "The Piano Teacher",
+        "year": 2001,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0254686/"
+      }
+    ],
+    "average": 7.66,
+    "checked": 11,
+    "archiveOnly": true
+  },
+  "Zeki Demirkubuz": {
+    "films": [
+      {
+        "title": "Masumiyet",
+        "year": 1997,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0128332/"
+      },
+      {
+        "title": "Kader",
+        "year": 2006,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0875595/"
+      },
+      {
+        "title": "Yazgı",
+        "year": 2001,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0287803/"
+      },
+      {
+        "title": "Üçüncü Sayfa",
+        "year": 1999,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0208606/"
+      },
+      {
+        "title": "Yeraltı",
+        "year": 2012,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt1961675/"
+      }
+    ],
+    "average": 7.48,
+    "checked": 10,
+    "archiveOnly": true
+  },
+  "Nuri Bilge Ceylan": {
+    "films": [
+      {
+        "title": "Kış Uykusu",
+        "year": 2014,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt2758880/"
+      },
+      {
+        "title": "Ahlat Ağacı",
+        "year": 2018,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt6628102/"
+      },
+      {
+        "title": "Bir Zamanlar Anadolu'da",
+        "year": 2011,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt1827487/"
+      },
+      {
+        "title": "Kuru Otlar Üstüne",
+        "year": 2023,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt13231544/"
+      },
+      {
+        "title": "Uzak",
+        "year": 2002,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0346094/"
+      }
+    ],
+    "average": 7.8,
+    "checked": 9,
+    "archiveOnly": true
+  },
+  "Şerif Gören, Yılmaz Güney": {
+    "films": [
+      {
+        "title": "Yol",
+        "year": 1982,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0084934/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Zeki Ökten": {
+    "films": [
+      {
+        "title": "Sürü",
+        "year": 1978,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0078355/"
+      }
+    ],
+    "average": 8.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Yılmaz Güney": {
+    "films": [
+      {
+        "title": "Umut",
+        "year": 1970,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0066500/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Marco Bellocchio": {
+    "films": [
+      {
+        "title": "Fists in the Pocket",
+        "year": 1965,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0059619/"
+      },
+      {
+        "title": "Il traditore",
+        "year": 2019,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt7736478/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Krzysztof Kieślowski": {
+    "films": [
+      {
+        "title": "Three Colors: Red",
+        "year": 1994,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0111495/"
+      },
+      {
+        "title": "Three Colors: Blue",
+        "year": 1993,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt0108394/"
+      },
+      {
+        "title": "The Double Life of Véronique",
+        "year": 1991,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0101765/"
+      },
+      {
+        "title": "Three Colors: White",
+        "year": 1994,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0111507/"
+      }
+    ],
+    "average": 7.75,
+    "checked": 4,
+    "archiveOnly": true
+  },
+  "David Lynch": {
+    "films": [
+      {
+        "title": "Mulholland Drive",
+        "year": 2001,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0166924/"
+      },
+      {
+        "title": "Blue Velvet",
+        "year": 1986,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0090756/"
+      },
+      {
+        "title": "Lost Highway",
+        "year": 1997,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0116922/"
+      },
+      {
+        "title": "Eraserhead",
+        "year": 1977,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0074486/"
+      },
+      {
+        "title": "Inland Empire",
+        "year": 2006,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0460829/"
+      }
+    ],
+    "average": 7.44,
+    "checked": 6,
+    "archiveOnly": true
+  },
+  "Lars von Trier": {
+    "films": [
+      {
+        "title": "Dogville",
+        "year": 2003,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0276919/"
+      },
+      {
+        "title": "Dancer in the Dark",
+        "year": 2000,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0168629/"
+      },
+      {
+        "title": "Breaking the Waves",
+        "year": 1996,
+        "rating": 7.8,
+        "source": "https://www.imdb.com/title/tt0115751/"
+      },
+      {
+        "title": "Melancholia",
+        "year": 2011,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt1527186/"
+      },
+      {
+        "title": "Antichrist",
+        "year": 2009,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt0870984/"
+      }
+    ],
+    "average": 7.46,
+    "checked": 5,
+    "archiveOnly": true
+  },
+  "Béla Tarr, Ágnes Hranitzky": {
+    "films": [
+      {
+        "title": "Werckmeister Harmonies",
+        "year": 2000,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt0249241/"
+      },
+      {
+        "title": "The Turin Horse",
+        "year": 2011,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt1316540/"
+      }
+    ],
+    "average": 7.8,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Béla Tarr": {
+    "films": [
+      {
+        "title": "Satantango",
+        "year": 1994,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0111341/"
+      }
+    ],
+    "average": 8.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Robert Bresson": {
+    "films": [
+      {
+        "title": "Au Hasard Balthazar",
+        "year": 1966,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0060138/"
+      },
+      {
+        "title": "Pickpocket",
+        "year": 1959,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0053168/"
+      },
+      {
+        "title": "L'Argent",
+        "year": 1983,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0085180/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "Federico Fellini": {
+    "films": [
+      {
+        "title": "La Dolce Vita",
+        "year": 1960,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0053779/"
+      },
+      {
+        "title": "8½",
+        "year": 1963,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0056801/"
+      }
+    ],
+    "average": 8.0,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Michelangelo Antonioni": {
+    "films": [
+      {
+        "title": "L'Avventura",
+        "year": 1960,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0053619/"
+      },
+      {
+        "title": "Red Desert",
+        "year": 1964,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt0058003/"
+      },
+      {
+        "title": "Blow-Up",
+        "year": 1966,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt0060176/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "Paul Thomas Anderson": {
+    "films": [
+      {
+        "title": "There Will Be Blood",
+        "year": 2007,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt0469494/"
+      },
+      {
+        "title": "The Master",
+        "year": 2012,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt1560747/"
+      }
+    ],
+    "average": 7.65,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Darren Aronofsky": {
+    "films": [
+      {
+        "title": "Requiem for a Dream",
+        "year": 2000,
+        "rating": 8.3,
+        "source": "https://www.imdb.com/title/tt0180093/"
+      },
+      {
+        "title": "Black Swan",
+        "year": 2010,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0947798/"
+      }
+    ],
+    "average": 8.15,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Park Chan-wook": {
+    "films": [
+      {
+        "title": "Oldboy",
+        "year": 2003,
+        "rating": 8.3,
+        "source": "https://www.imdb.com/title/tt0364569/"
+      },
+      {
+        "title": "The Handmaiden",
+        "year": 2016,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt4016934/"
+      }
+    ],
+    "average": 8.2,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Lee Chang-dong": {
+    "films": [
+      {
+        "title": "Burning",
+        "year": 2018,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt7282468/"
+      }
+    ],
+    "average": 7.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Asghar Farhadi": {
+    "films": [
+      {
+        "title": "A Separation",
+        "year": 2011,
+        "rating": 8.3,
+        "source": "https://www.imdb.com/title/tt1832382/"
+      }
+    ],
+    "average": 8.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Abbas Kiarostami": {
+    "films": [
+      {
+        "title": "Close-Up",
+        "year": 1990,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt0100234/"
+      },
+      {
+        "title": "Taste of Cherry",
+        "year": 1997,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0120265/"
+      }
+    ],
+    "average": 7.95,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Elem Klimov": {
+    "films": [
+      {
+        "title": "Come and See",
+        "year": 1985,
+        "rating": 8.3,
+        "source": "https://www.imdb.com/title/tt0091251/"
+      }
+    ],
+    "average": 8.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Charlie Kaufman": {
+    "films": [
+      {
+        "title": "Synecdoche, New York",
+        "year": 2008,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt0383028/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Yorgos Lanthimos": {
+    "films": [
+      {
+        "title": "Poor Things",
+        "year": 2023,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt14230458/"
+      },
+      {
+        "title": "Dogtooth",
+        "year": 2009,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt1379182/"
+      },
+      {
+        "title": "The Lobster",
+        "year": 2015,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt3464902/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "Robert Eggers": {
+    "films": [
+      {
+        "title": "The Lighthouse",
+        "year": 2019,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt7984734/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Wim Wenders": {
+    "films": [
+      {
+        "title": "Perfect Days",
+        "year": 2023,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt27503384/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Ryūsuke Hamaguchi": {
+    "films": [
+      {
+        "title": "Drive My Car",
+        "year": 2021,
+        "rating": 7.5,
+        "source": "https://www.imdb.com/title/tt14039582/"
+      }
+    ],
+    "average": 7.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Hirokazu Kore-eda": {
+    "films": [
+      {
+        "title": "Shoplifters",
+        "year": 2018,
+        "rating": 7.9,
+        "source": "https://www.imdb.com/title/tt8075192/"
+      }
+    ],
+    "average": 7.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Yasujirō Ozu": {
+    "films": [
+      {
+        "title": "Tokyo Story",
+        "year": 1953,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0046438/"
+      }
+    ],
+    "average": 8.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Akira Kurosawa": {
+    "films": [
+      {
+        "title": "Ikiru",
+        "year": 1952,
+        "rating": 8.3,
+        "source": "https://www.imdb.com/title/tt0044741/"
+      },
+      {
+        "title": "Rashomon",
+        "year": 1950,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt0042876/"
+      }
+    ],
+    "average": 8.2,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Masaki Kobayashi": {
+    "films": [
+      {
+        "title": "Harakiri",
+        "year": 1962,
+        "rating": 8.6,
+        "source": "https://www.imdb.com/title/tt0056058/"
+      }
+    ],
+    "average": 8.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Hiroshi Teshigahara": {
+    "films": [
+      {
+        "title": "Woman in the Dunes",
+        "year": 1964,
+        "rating": 8.4,
+        "source": "https://www.imdb.com/title/tt0058625/"
+      }
+    ],
+    "average": 8.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Thomas Vinterberg": {
+    "films": [
+      {
+        "title": "The Hunt",
+        "year": 2012,
+        "rating": 8.3,
+        "source": "https://www.imdb.com/title/tt2106476/"
+      },
+      {
+        "title": "Festen",
+        "year": 1998,
+        "rating": 8,
+        "source": "https://www.imdb.com/title/tt0154420/"
+      }
+    ],
+    "average": 8.15,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "Steven Lisberger": {
+    "films": [
+      {
+        "title": "Tron",
+        "year": 1982,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0084827/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Dan Trachtenberg": {
+    "films": [
+      {
+        "title": "10 Cloverfield Lane",
+        "year": 2016,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt1179933/"
+      },
+      {
+        "title": "Prey",
+        "year": 2022,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt11866324/"
+      }
+    ],
+    "average": 7.15,
+    "checked": 2,
+    "archiveOnly": true
+  },
+  "George Miller": {
+    "films": [
+      {
+        "title": "Mad Max: Fury Road",
+        "year": 2015,
+        "rating": 8.1,
+        "source": "https://www.imdb.com/title/tt1392190/"
+      },
+      {
+        "title": "Mad Max 2",
+        "year": 1981,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0082694/"
+      },
+      {
+        "title": "Furiosa: A Mad Max Saga",
+        "year": 2024,
+        "rating": 7.4,
+        "source": "https://www.imdb.com/title/tt12037194/"
+      },
+      {
+        "title": "Mad Max",
+        "year": 1979,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0079501/"
+      }
+    ],
+    "average": 7.48,
+    "checked": 4,
+    "archiveOnly": true
+  },
+  "Barry Sonnenfeld": {
+    "films": [
+      {
+        "title": "Men in Black",
+        "year": 1997,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0119654/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Daniel Kwan, Daniel Scheinert": {
+    "films": [
+      {
+        "title": "Everything Everywhere All at Once",
+        "year": 2022,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt6710474/"
+      }
+    ],
+    "average": 7.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Coralie Fargeat": {
+    "films": [
+      {
+        "title": "The Substance",
+        "year": 2024,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt17526714/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Phil Lord, Christopher Miller": {
+    "films": [
+      {
+        "title": "Project Hail Mary",
+        "year": 2026,
+        "rating": 8.2,
+        "source": "https://www.imdb.com/title/tt12042730/"
+      }
+    ],
+    "average": 8.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Ishirō Honda": {
+    "films": [
+      {
+        "title": "Godzilla",
+        "year": 1954,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0047034/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Hideaki Anno, Shinji Higuchi": {
+    "films": [
+      {
+        "title": "Shin Godzilla",
+        "year": 2016,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt4262980/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Takashi Yamazaki": {
+    "films": [
+      {
+        "title": "Godzilla Minus One",
+        "year": 2023,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt23289160/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Guillermo del Toro": {
+    "films": [
+      {
+        "title": "Pacific Rim",
+        "year": 2013,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt1663662/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Robert Rodriguez": {
+    "films": [
+      {
+        "title": "Alita: Battle Angel",
+        "year": 2019,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0437086/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "John Hillcoat": {
+    "films": [
+      {
+        "title": "The Road",
+        "year": 2009,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0898367/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Juan Carlos Fresnadillo": {
+    "films": [
+      {
+        "title": "28 Weeks Later",
+        "year": 2007,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt0463854/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "François Truffaut": {
+    "films": [
+      {
+        "title": "Fahrenheit 451",
+        "year": 1966,
+        "rating": 7.2,
+        "source": "https://www.imdb.com/title/tt0060390/"
+      }
+    ],
+    "average": 7.2,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Nicolas Roeg": {
+    "films": [
+      {
+        "title": "The Man Who Fell to Earth",
+        "year": 1976,
+        "rating": 6.5,
+        "source": "https://www.imdb.com/title/tt0074851/"
+      }
+    ],
+    "average": 6.5,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Shin'ya Tsukamoto": {
+    "films": [
+      {
+        "title": "Tetsuo: The Iron Man",
+        "year": 1989,
+        "rating": 6.9,
+        "source": "https://www.imdb.com/title/tt0096251/"
+      }
+    ],
+    "average": 6.9,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "James Whale": {
+    "films": [
+      {
+        "title": "Frankenstein",
+        "year": 1931,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0021884/"
+      },
+      {
+        "title": "Bride of Frankenstein",
+        "year": 1935,
+        "rating": 7.7,
+        "source": "https://www.imdb.com/title/tt0026138/"
+      },
+      {
+        "title": "The Invisible Man",
+        "year": 1933,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0024184/"
+      }
+    ],
+    "average": 7.67,
+    "checked": 3,
+    "archiveOnly": true
+  },
+  "Jack Arnold": {
+    "films": [
+      {
+        "title": "The Incredible Shrinking Man",
+        "year": 1957,
+        "rating": 7.6,
+        "source": "https://www.imdb.com/title/tt0050539/"
+      }
+    ],
+    "average": 7.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Christian Nyby": {
+    "films": [
+      {
+        "title": "The Thing from Another World",
+        "year": 1951,
+        "rating": 7,
+        "source": "https://www.imdb.com/title/tt0044121/"
+      }
+    ],
+    "average": 7.0,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "William Cameron Menzies": {
+    "films": [
+      {
+        "title": "Things to Come",
+        "year": 1936,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt0028358/"
+      }
+    ],
+    "average": 6.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Leonard Nimoy": {
+    "films": [
+      {
+        "title": "Star Trek IV: The Voyage Home",
+        "year": 1986,
+        "rating": 7.3,
+        "source": "https://www.imdb.com/title/tt0092007/"
+      }
+    ],
+    "average": 7.3,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Tim Burton": {
+    "films": [
+      {
+        "title": "Mars Attacks!",
+        "year": 1996,
+        "rating": 6.4,
+        "source": "https://www.imdb.com/title/tt0116996/"
+      }
+    ],
+    "average": 6.4,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Mel Brooks": {
+    "films": [
+      {
+        "title": "Spaceballs",
+        "year": 1987,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0094012/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Paul Michael Glaser": {
+    "films": [
+      {
+        "title": "The Running Man",
+        "year": 1987,
+        "rating": 6.6,
+        "source": "https://www.imdb.com/title/tt0093894/"
+      }
+    ],
+    "average": 6.6,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Wes Ball": {
+    "films": [
+      {
+        "title": "Kingdom of the Planet of the Apes",
+        "year": 2024,
+        "rating": 6.8,
+        "source": "https://www.imdb.com/title/tt11389872/"
+      }
+    ],
+    "average": 6.8,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "John Badham": {
+    "films": [
+      {
+        "title": "WarGames",
+        "year": 1983,
+        "rating": 7.1,
+        "source": "https://www.imdb.com/title/tt0086567/"
+      }
+    ],
+    "average": 7.1,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Peter Hyams": {
+    "films": [
+      {
+        "title": "2010: The Year We Make Contact",
+        "year": 1984,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0086837/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
+  },
+  "Nick Castle": {
+    "films": [
+      {
+        "title": "The Last Starfighter",
+        "year": 1984,
+        "rating": 6.7,
+        "source": "https://www.imdb.com/title/tt0087597/"
+      }
+    ],
+    "average": 6.7,
+    "checked": 1,
+    "archiveOnly": true
   }
 };

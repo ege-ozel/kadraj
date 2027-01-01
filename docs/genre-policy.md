@@ -19,3 +19,5 @@ Bilim Kurgu koleksiyonuna 137 yeni film eklendi (toplam 157). Seçki 1927 Metrop
 ## 01.01.2027 güncellemesi
 
 Beş görünür seçim: dört tematik tür (Aksiyon, Suç & Komplo; Savaş; Bilim Kurgu; Fantastik) ve türden bağımsız **Derin Sinema**. Derin Sinema sanatsal birikim, fikir yoğunluğu, özgün sinema dili ve güçlü karakter/tema incelemesi üzerinden elle seçilir. Aksiyon, çap ve gerçekçilik zorunlu değildir. Öneri eşiği Kadraj ≥8, alt metin ≥9. The Grey ve The Game ana koleksiyonda; Act of Valor sadece Savaş. Önceki Diğer Gerilim sayfası ana arşive yönlenir. Savaş/bilim kurgu/fantastik ile ana koleksiyon örtüşmez; Derin Sinema diğer koleksiyonlarla örtüşebilir.
+
+01.01.2027 genişletmesi: Derin Sinema için 120 yeni film ve arşivden 107 mevcut kayıt; 58 yeni bilim kurgu başlığı arasında seçkin klasik, kült ve tür için tarihsel önemi olan yapımlar. Derin Sinema, yeni bilim kurgu seçkisinden de 14 başlıkla örtüşür. Il traditore, Oldboy, Taxi Driver ve Bir Zamanlar Anadolu’da aynı zamanda suç/komplo koleksiyonuna uygun görüldü. Bilim kurgu ve fantastikle örtüşen yeni filmler aynı IMDb kimliğiyle tek kayıt olarak tutulur.
